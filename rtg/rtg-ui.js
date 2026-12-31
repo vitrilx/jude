@@ -359,15 +359,51 @@
     return h + BACK('tab', 'home');
   }
   function player() {
-    var L = myLook(), school = mySchool(), cost = R.upgradeCost(S), yr = S.phase === 'hs' ? 'SENIOR, HIGH SCHOOL' : 'YEAR ' + S.year;
+    R.ensure(S);
+    var L = myLook(), school = mySchool(), yr = S.phase === 'hs' ? 'SENIOR, HIGH SCHOOL' : 'YEAR ' + S.year;
     var h = field() + top(S.name.toUpperCase(), 'QB  &middot;  ' + yr, S.points + ' SKILL POINTS');
     h += panel(20, 84, 270, 378, '#' + L.num + '  &middot;  ' + S.ovr + ' OVR', OR) + turf(36, 128, 238, 208) + face(L, school, 42, 140, 5) + shade(238, 262, 56) + body(L, school, 212, 210, 3) + B('CUSTOMIZE', 'tab', 'custom', 52, 344, 206, 40, GOLD, INK, 14) + T(20, 398, 270, short(school, 20), 13, INK, 'center') + T(20, 424, 270, stars(S.stars), 16, INK, 'center');
-    h += panel(306, 84, 330, 378, 'DEVELOPMENT') + T(306, 134, 330, S.ovr, 80, INK, 'center') + T(306, 228, 330, 'OVERALL', 12, DIM, 'center') + T(322, 268, 300, 'NEXT SKILL POINT', 11, DIM) + bar(322, 290, 298, S.xp, GOLD) + T(306, 340, 330, 'POINTS: ' + S.points, 18, INK, 'center') + B(cost ? 'UPGRADE (' + cost + ')' : 'MAXED OUT', 'up', '', 356, 384, 230, 52, GREEN, '#fff', 16, !cost || S.points < cost);
+    h += panel(306, 84, 330, 378, 'DEVELOPMENT') + T(306, 126, 330, S.ovr, 72, INK, 'center') + T(306, 208, 330, 'OVERALL', 12, DIM, 'center') + T(306, 232, 330, R.archetype(S), 18, OR, 'center') + T(322, 264, 300, 'NEXT SKILL POINT', 11, DIM) + bar(322, 284, 298, S.xp / R.XPN * 100, GOLD) + T(306, 312, 330, 'SKILL POINTS: ' + S.points, 16, INK, 'center') + B('SKILLS', 'tab', 'skills', 356, 344, 230, 48, GREEN, '#fff', 16) + B('ABILITIES', 'tab', 'abilities', 356, 400, 230, 48, GOLD, INK, 16);
     var c = totals(function () { return true; });
     h += panel(652, 84, 288, 184, 'CAREER') + statrow(660, 132, 272, [['GAMES', c.games], ['YARDS', c.yds], ['TD', c.td]]) + line(668, 188, 256) + statrow(660, 204, 272, [['COMP', c.comp], ['ATT', c.att], ['INT', c.int]]);
     var st = S.phase === 'hs' ? 0 : R.stock(S), rd = R.round(st);
     h += panel(652, 284, 288, 178, 'DRAFT STOCK', OR) + T(652, 334, 288, S.phase === 'hs' ? 'TOO EARLY' : rd ? 'ROUND ' + rd : 'UNDRAFTED', 22, INK, 'center') + bar(668, 376, 256, st, GREEN) + T(652, 412, 288, st + ' OF 100', 11, DIM, 'center');
     return h + BACK('tab', 'home') + B('SETTINGS', 'tab', 'settings', 416, 478, 220, 52, PAPER, INK, 14) + (S.phase === 'college' ? B('CAREER BOOK', 'tab', 'book', 186, 478, 220, 52, PAPER, INK, 14) : '') + B(asked ? 'TAP AGAIN TO ERASE' : 'ERASE CAREER', 'ask', '', 660, 478, 280, 52, PAPER, BAD, 14);
+  }
+  function skills() {
+    R.ensure(S);
+    var h = field() + top('SKILLS', R.archetype(S) + '  &middot;  ' + S.ovr + ' OVR', S.points + ' SKILL POINTS') + panel(20, 84, 920, 378, 'ATTRIBUTES  &middot;  EACH UPGRADE IS +3');
+    R.ATTRS.forEach(function (a, i) {
+      var x = i < 5 ? 36 : 494, y = 128 + (i % 5) * 65, k = a[0], v = S.attr[k], why = R.blocked(S, k), c = R.attrCost(v);
+      h += T(x, y + 2, 250, a[1], 14) + T(x + 250, y, 50, v, 18, INK, 'right') + bar(x, y + 24, 302, (v - 40) / 59 * 100, v >= 85 ? GOLD : GREEN) + T(x, y + 46, 310, a[2].toUpperCase(), 9, DIM);
+      h += B(why || '+3  (' + c + ')', 'up', k, x + 312, y + 4, 122, 44, GREEN, '#fff', 13, !!why || S.points < c);
+    });
+    return h + BACK('tab', 'player') + B('ABILITIES', 'tab', 'abilities', 640, 478, 300, 52, GOLD, INK, 18);
+  }
+  function abilities() {
+    R.ensure(S);
+    var h = field() + top('ABILITIES', R.archetype(S) + '  &middot;  ' + S.ovr + ' OVR', S.points + ' SKILL POINTS');
+    var names = {}; R.ATTRS.forEach(function (a) { names[a[0]] = a[1]; });
+    var metal = ['#b9b9b2', '#c9854a', '#dfe6ee', GOLD, '#8fe3ff'];
+    R.ABILITIES.forEach(function (ab, i) {
+      var x = i % 2 ? 484 : 20, y = 80 + Math.floor(i / 2) * 97, t = R.tier(S, ab[0]), next = R.TIERS[t], have = S.attr[ab[2]];
+      h += frame(x, y, 456, 91, PAPER, '', 3, 4) + frame(x + 8, y + 10, 96, 34, metal[t], t ? R.TIERS[t - 1][0] : 'LOCKED', 2, 0, 'text-align:center;line-height:28px;font-size:11px;');
+      h += T(x + 114, y + 10, 200, ab[1], 15) + T(x + 114, y + 34, 215, ab[3].toUpperCase(), 9, DIM);
+      if (ab[0] === 'general') h += T(x + 114, y + 50, 215, 'NEEDS 2.8 GPA IN COLLEGE', 9, t && !R.activeTier(S, ab[0]) ? BAD : DIM);
+      h += T(x + 10, y + 66, 320, next ? next[0] + ' NEEDS ' + next[1] + ' ' + names[ab[2]] + ' (' + have + ')' : 'FULLY UPGRADED', 9, next && have < next[1] ? BAD : GOOD);
+      if (next) h += B(have < next[1] ? 'LOCKED' : 'BUY (' + next[2] + ')', 'abil', ab[0], x + 336, y + 22, 110, 46, GOLD, INK, 13, have < next[1] || S.points < next[2]);
+    });
+    return h + BACK('tab', 'player') + B('SKILLS', 'tab', 'skills', 640, 478, 300, 52, GREEN, '#fff', 18);
+  }
+  function goalScreen() {
+    var p = S.post, list = p.goals || [], done = list.filter(function (g) { return g.done; }).length;
+    var h = field() + top('DRIVE GOALS', p.label, done + ' OF ' + list.length, mark(p.mine, 16, 6, 50)) + panel(20, 84, 920, 378, 'EVERY DRIVE HAD ONE JOB');
+    if (!list.length) h += T(20, 260, 920, 'YOU HAD NO DRIVES THIS GAME.', 16, DIM, 'center');
+    list.slice(-7).forEach(function (g, i) {
+      var y = 130 + i * 46;
+      h += T(40, y + 10, 100, 'DRIVE ' + (list.length - Math.min(7, list.length) + i + 1), 11, DIM) + T(160, y + 8, 520, g.text, 15) + frame(760, y, 164, 36, g.done ? GREEN : RED, g.done ? 'COMPLETE' : 'MISSED', 2, 0, 'color:#fff;text-align:center;line-height:30px;font-size:13px;');
+    });
+    return h + T(180, 496, 440, 'EACH ONE: SKILL XP + ' + (p.hs ? 'TAPE SCORE' : 'COACH TRUST'), 11, '#fff', 'center') + BACK('tab', 'home') + GO('CONTINUE', 'cont');
   }
   function book() {
     var h = field() + top('CAREER BOOK', S.name.toUpperCase() + '  &middot;  QB', S.career.seasons.length + ' SEASONS') + panel(20, 84, 920, 378, 'SEASON BY SEASON');
@@ -387,6 +423,8 @@
     if (l) h += statrow(32, 372, 306, [['COMP', l.comp + '/' + l.att], ['YARDS', l.yds], ['TD', l.td], ['INT', l.int]]);
     h += line(36, 420, 298) + T(20, 436, 330, short(headline(p), 30), 10, INK, 'center');
     h += panel(366, 210, 190, 252, 'GRADE', OR) + T(366, 270, 190, p.grade, 72, p.grade === '-' ? DIM : /^[AB]/.test(p.grade) ? GOOD : /^C/.test(p.grade) ? INK : BAD, 'center');
+    var gl = p.goals || [];
+    if (gl.length) h += B('GOALS ' + gl.filter(function (g) { return g.done; }).length + '/' + gl.length, 'tab', 'goals', 382, 398, 158, 48, GOLD, INK, 14);
     h += panel(572, 210, 368, 252, 'WHAT CHANGED');
     p.changes.forEach(function (c, i) { var y = 256 + i * 50; h += T(590, y, 220, c[0], 12) + T(800, y, 120, (c[1] > 0 ? '+' : '') + c[1], 14, c[1] < 0 ? BAD : GOOD, 'right') + bar(590, y + 20, 332, c[2], c[1] < 0 ? '#d99a00' : GREEN); });
     return h + GO('CONTINUE', 'cont');
@@ -421,7 +459,9 @@
     var html;
     if (tab === 'settings') html = settings();
     else if (!S) html = tab === 'custom' ? custom() : creation();
-    else if (S.post) html = postGame();
+    else if (S.post) html = tab === 'goals' ? goalScreen() : postGame();
+    else if (tab === 'skills') html = skills();
+    else if (tab === 'abilities') html = abilities();
     else if (tab === 'custom') html = custom();
     else if (tab === 'player') html = player();
     else if (tab === 'book') html = book();
@@ -438,7 +478,9 @@
   function click() { if (!prefs().sound) return; try { var a = new Audio('html5game/snd_click.ogg'); a.volume = 0.5; a.play().catch(function () {}); } catch (e) {} }
 
   /* turn a stat line into the film score the rules use */
-  function record(opp, line, win, watched) {
+  function record(opp, line, win, watched, goals) {
+    R.ensure(S);
+    if (!goals) { goals = []; if (!watched) { var sim = window.RBC27CareerSenior.performance(line); ['SCORE A TOUCHDOWN', 'GET 2 FIRST DOWNS', 'HIT ONE PASS OF 15+ YARDS', 'COMPLETE 2 PASSES'].forEach(function (t) { goals.push({text: t, done: Math.random() < (sim - 3) / 12}); }); } }
     var mins = (!watched && S.pending && S.pending.mins) || 2, rated = line;
     if (mins !== 2) { rated = {}; Object.keys(line).forEach(function (k) { rated[k] = typeof line[k] === 'number' ? line[k] * 2 / mins : line[k]; }); }
     var grade = window.RBC27CareerSenior.performance(rated);
@@ -451,14 +493,15 @@
       score: out || watched ? 0 : score, made: grade >= 9 ? 3 : 0,
       big: watched ? 0 : (line.td || 0) + (line.rushTd || 0), bad: (line.int || 0) + (line.fumbles || 0)};
     if (S.phase === 'college') g.rating = Math.round(57 + (S.next ? S.next.p : S.prest) * 5.6);
+    if (!g.out && !watched) R.goalRewards(S, goals);
     S.game = g;
     if (S.phase === 'hs') R.hsFinish(S, C); else R.finishWeek(S);
     var played = !g.out;
     if (played) { var st = (S.stats = S.stats || {}), t = st[lv] || (st[lv] = {games: 0, comp: 0, att: 0, yds: 0, td: 0, int: 0}); t.games++; ['comp', 'att', 'yds', 'td', 'int'].forEach(function (k) { t[k] += line[k] || 0; }); }
     var ch = [], add = function (n, a, b, pct) { var v = Math.round(b - a); if (v) ch.push([n, v, pct]); };
-    if (lv === 'HS') { add('TAPE SCORE', before.tape, S.tape, S.tape / 25); add('STAR RATING', before.stars, S.stars, S.stars * 20); add('SCHOLARSHIP OFFERS', before.offers, S.offers.length, S.offers.length * 12); add('OVERALL', before.ovr, S.ovr, S.ovr); }
-    else { add('COACH TRUST', before.trust, S.trust, S.trust); add('HEALTH', before.health, S.health, S.health); add('NEXT SKILL POINT', before.pts * 100 + before.xp, (S.points || 0) * 100 + S.xp, S.xp); add('OVERALL', before.ovr, S.ovr, S.ovr); }
-    S.post = {mine: mine, opp: opp, win: win, label: label, wl: wl(lv), score: null, line: played ? {comp: line.comp || 0, att: line.att || 0, yds: line.yds || 0, td: line.td || 0, int: line.int || 0} : null,
+    if (lv === 'HS') { add('TAPE SCORE', before.tape, S.tape, S.tape / 25); add('STAR RATING', before.stars, S.stars, S.stars * 20); add('SCHOLARSHIP OFFERS', before.offers, S.offers.length, S.offers.length * 12); add('SKILL XP', before.pts * R.XPN + before.xp, (S.points || 0) * R.XPN + S.xp, S.xp / R.XPN * 100); }
+    else { add('COACH TRUST', before.trust, S.trust, S.trust); add('HEALTH', before.health, S.health, S.health); add('SKILL XP', before.pts * R.XPN + before.xp, (S.points || 0) * R.XPN + S.xp, S.xp / R.XPN * 100); }
+    S.post = {goals: played ? goals : [], hs: lv === 'HS', mine: mine, opp: opp, win: win, label: label, wl: wl(lv), score: null, line: played ? {comp: line.comp || 0, att: line.att || 0, yds: line.yds || 0, td: line.td || 0, int: line.int || 0} : null,
       grade: !played ? '-' : grade >= 12 ? 'A+' : grade >= 10 ? 'A' : grade >= 8.5 ? 'B' : grade >= 6.5 ? 'C' : grade >= 4.5 ? 'D' : 'F', changes: ch.slice(0, 4)};
     S.news.unshift('WK ' + label.split('WEEK ')[1] + ': ' + headline(S.post)); S.news.length = Math.min(S.news.length, 12);
     last = {win: win, text: (win ? 'WIN' : 'LOSS') + ' vs ' + opp + (g.out ? ' · you did not play' : ' · ' + window.RBC27CareerSenior.lineText(line))};
@@ -466,7 +509,7 @@
   }
   window.JudeRTG = {
     state: function () { return S; },
-    result: function (line, us, them) { record(S.pending.opp, line, us > them, false); S.last.text += ' · ' + us + '-' + them; if (S.post) S.post.score = [us, them]; if (S.log.length) S.log[S.log.length - 1].pts = [us, them]; delete S.pending; save(); },
+    result: function (line, us, them, goals) { record(S.pending.opp, line, us > them, false, goals || []); S.last.text += ' · ' + us + '-' + them; if (S.post) S.post.score = [us, them]; if (S.log.length) S.log[S.log.length - 1].pts = [us, them]; delete S.pending; save(); },
     abandoned: function () { delete S.pending; save(); }
   };
 
@@ -474,6 +517,8 @@
     menu: function () { location.search = ''; return 'wait'; },
     stars: function (v) { form.stars = +v; },
     cont: function () { delete S.post; tab = 'home'; },
+    up: function (v) { R.upgrade(S, v); },
+    abil: function (v) { R.buyAbility(S, v); },
     opt: function (v) { var p = v.split(':'); setPref(p[0], +p[1]); },
     skin: function (v) { var L = myLook(); L.sheet = TONES[+v][0]; L.k = 0; page = 0; },
     face: function (v) { var L = myLook(), p = v.split('.'); L.sheet = +p[0]; L.k = +p[1]; },
@@ -484,7 +529,6 @@
     tab: function (v) { tab = v; page = 0; if (v !== 'practice') last = null; },
     page: function (v) { page += +v; },
     target: function (v) { R.toggleTarget(S, +v); },
-    up: function () { R.upgrade(S); },
     play: function (v) { S.pending = {mine: mySchool(), opp: v, pos: S.pos, name: S.name, ovr: S.ovr}; save(); window.JudeMatch(S.pending); return 'wait'; },
     sim: function (v) {
       var d = S.phase === 'college' ? R.depth(S) : null, watched = !!d && d.role !== 'STARTER';

@@ -66,9 +66,76 @@
       phase: 'hs', week: 0, ovr: t.ovr, xp: 0, points: 0, tape: t.tape, targets: [], offers: [], school: null, news: [], log: []};
     s.cap = int(s, t.cap[0], t.cap[1]); s.dev = 0.55 + rnd(s) * 0.9; /* hidden: busts and late bloomers */
     s.opps = o.opponents.slice(0, 5);
-    return s;
+    return ensure(s);
   }
   function news(s, t) { s.news.unshift(t); s.news.length = Math.min(s.news.length, 12); }
+
+  /* ----- QB ratings, archetypes, abilities (CFB 27 style) ----- */
+  var XPN = 35; /* XP for one skill point */
+  /* key, name, what it does on the field, weight in OVR, starting offset from OVR */
+  var ATTRS = [
+    ['thp', 'THROW POWER', 'longer, faster passes', 0.14, 2],
+    ['sac', 'SHORT ACCURACY', 'short throws go where you aim', 0.13, 3],
+    ['mac', 'MEDIUM ACCURACY', 'medium throws go where you aim', 0.13, 0],
+    ['dac', 'DEEP ACCURACY', 'deep balls go where you aim', 0.11, -4],
+    ['tor', 'THROW ON RUN', 'stay accurate while moving', 0.09, -2],
+    ['spd', 'SPEED', 'run faster', 0.10, 0],
+    ['agi', 'AGILITY', 'hurdle and cut away from tacklers', 0.07, 0],
+    ['btk', 'BREAK TACKLE', 'stiff arm your way through', 0.05, -3],
+    ['sta', 'STAMINA', 'tire out slower', 0.06, 2],
+    ['awr', 'AWARENESS', 'clearer routes, more audibles', 0.12, -3]
+  ];
+  /* rating needed and point cost for each tier */
+  var TIERS = [['BRONZE', 70, 1], ['SILVER', 78, 2], ['GOLD', 85, 3], ['PLATINUM', 92, 4]];
+  var ABILITIES = [
+    ['dot', 'DOT!', 'dac', 'tighter deep balls'],
+    ['ontime', 'ON TIME', 'sac', 'tighter short throws'],
+    ['deadeye', 'MOBILE DEADEYE', 'tor', 'tighter on the run'],
+    ['cannon', 'CANNON', 'thp', 'extra arm strength'],
+    ['downhill', 'DOWNHILL', 'spd', 'extra burst as a runner'],
+    ['magician', 'MAGICIAN', 'agi', 'extra hurdle'],
+    ['extender', 'EXTENDER', 'btk', 'extra stiff arm'],
+    ['general', 'FIELD GENERAL', 'awr', 'bright route lines']
+  ];
+  function ensure(s) {
+    if (!s.attr) {
+      s.attr = {};
+      ATTRS.forEach(function (a) { s.attr[a[0]] = clamp(s.ovr + a[4], 40, 99); });
+      s.abil = {}; s.points = (s.points || 0) + 6; s.xp = Math.min(s.xp || 0, XPN - 1);
+      s.off = s.ovr - rawOvr(s);
+    }
+    return s;
+  }
+  function rawOvr(s) { return ATTRS.reduce(function (t, a) { return t + s.attr[a[0]] * a[3]; }, 0); }
+  function attrCost(v) { return v >= 90 ? 4 : v >= 80 ? 3 : v >= 70 ? 2 : 1; }
+  /* why an attribute cannot go up, or '' */
+  function blocked(s, k) { return s.attr[k] >= 99 ? 'MAX' : s.ovr >= s.cap || s.attr[k] >= s.cap + 6 ? 'CEILING' : ''; }
+  function upgrade(s, k) {
+    var c = attrCost(s.attr[k]);
+    if (blocked(s, k) || s.points < c) return false;
+    s.points -= c; s.attr[k] = Math.min(99, s.attr[k] + 3);
+    s.ovr = clamp(Math.round(rawOvr(s) + s.off), 40, s.cap);
+    return true;
+  }
+  function archetype(s) {
+    var a = s.attr, pass = (a.thp + a.sac + a.mac + a.dac) / 4, run = (a.spd + a.agi + a.btk) / 3, d = run - pass;
+    return d >= 9 ? 'PURE RUNNER' : d >= 2.5 ? 'DUAL THREAT' : d > -6 && a.tor >= pass - 1 ? 'BACKFIELD CREATOR' : 'POCKET PASSER';
+  }
+  function tier(s, id) { return (s.abil && s.abil[id]) || 0; }
+  function buyAbility(s, id) {
+    var ab = ABILITIES.filter(function (x) { return x[0] === id; })[0], t = TIERS[tier(s, id)];
+    if (!ab || !t || s.attr[ab[2]] < t[1] || s.points < t[2]) return false;
+    s.points -= t[2]; s.abil[id] = tier(s, id) + 1; return true;
+  }
+  /* Field General is a mental ability: in college it switches off under a 2.8 GPA */
+  function activeTier(s, id) { return id === 'general' && s.phase !== 'hs' && s.phase !== 'signing' && s.gpa < 2.8 ? 0 : tier(s, id); }
+  /* drive goals pay out here, played or simulated */
+  function goalRewards(s, goals) {
+    var done = goals.filter(function (g) { return g.done; }).length, miss = goals.length - done;
+    addXp(s, done * 20);
+    if (s.phase !== 'hs') s.trust = clamp(s.trust + done * 3 - miss, 0, 100);
+    else s.tape = Math.max(0, s.tape + Math.round(done * 60 * hardness(s).tape));
+  }
 
   /* ----- gameday (both levels): 4 moments ----- */
   function newGame(s, opp, oppRating, count) {
@@ -105,7 +172,7 @@
     s.tape = Math.max(0, Math.round(s.tape + gain * 0.8 - g.bad * h.pick));
     s.log.push({lv: 'HS', opp: g.opp, win: win, score: g.score});
     var wins = s.log.filter(function (l) { return l.lv === 'HS' && l.win; }).length;
-    s.ovr = Math.min(s.cap, s.ovr + (g.made >= 3 ? 1 : 0));
+    addXp(s, 20 + Math.max(0, g.score) / 12);
     var stars = s.tape >= 2300 ? 5 : s.tape >= 1650 ? 4 : s.tape >= 1000 ? 3 : s.tape >= 500 ? 2 : 1;
     stars = clamp(stars, s.startStars - 1, s.startStars + 2);
     if (s.week < 4) stars = Math.max(stars, s.stars); /* no drop until the season is done */
@@ -163,11 +230,8 @@
   }
   function addXp(s, x) {
     s.xp += x * STARS[s.startStars].xp * (s.dev || 1);
-    while (s.xp >= 100) { s.xp -= 100; s.points++; }
+    while (s.xp >= XPN) { s.xp -= XPN; s.points++; }
   }
-  /* one skill point; gets expensive near your ceiling */
-  function upgradeCost(s) { return s.ovr >= s.cap ? 0 : s.ovr >= 90 ? 3 : s.ovr >= 80 ? 2 : 1; }
-  function upgrade(s) { var c = upgradeCost(s); if (c && s.points >= c) { s.points -= c; s.ovr++; return true; } return false; }
 
   function practice(s, how) {
     var a = APPROACH[how], ok = rnd(s) < clamp(0.55 + (s.ovr - (60 + s.prest * 5)) * 0.012 + a.odds, 0.1, 0.9);
@@ -268,7 +332,7 @@
   }
 
   var api = {hardness: hardness, winsNeeded: winsNeeded, dilemma: dilemma, choose: choose, STARS: STARS, POS: POS, APPROACH: APPROACH, ENERGY: ENERGY, prepare: prepare, create: create, hsGame: hsGame, moment: moment, odds: odds, toggleTarget: toggleTarget,
-    hsFinish: hsFinish, assessed: assessed, enroll: enroll, depth: depth, setPlan: setPlan, practice: practice, upgrade: upgrade, upgradeCost: upgradeCost,
+    hsFinish: hsFinish, assessed: assessed, enroll: enroll, depth: depth, setPlan: setPlan, practice: practice, upgrade: upgrade, XPN: XPN, ATTRS: ATTRS, TIERS: TIERS, ABILITIES: ABILITIES, ensure: ensure, attrCost: attrCost, blocked: blocked, archetype: archetype, tier: tier, activeTier: activeTier, buyAbility: buyAbility, goalRewards: goalRewards,
     startWeek: startWeek, finishWeek: finishWeek, stock: stock, round: round, nextYear: nextYear, portal: portal, declare: declare, rnd: rnd};
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.RTG = api;
 })(this);
