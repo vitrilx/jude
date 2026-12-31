@@ -8,6 +8,7 @@
     var p = {len: 0, diff: 2, sound: 1, weather: 1, drag: 1, dir: 1};
     try { var saved = JSON.parse(localStorage.getItem('jude_rtg_settings')); for (var k in saved) if (k in p && typeof saved[k] === 'number') p[k] = saved[k]; } catch (e) {}
     if (!own) own = {len: m.gmlop_matchlength, diff: m.gmlop_difficulty, autorun: m.gmlop_autorun, dir: get(m.gmlmap_options, 'exh_op_drivedir'), sound: get(m.gmlmap_options, 'op_soundfx'), weather: get(m.gmlmap_options, 'op_weather')};
+    if (job.battle) p.len = -1; /* camp scrimmages are short */
     m.gmlop_matchlength = p.len; m.gmlop_difficulty = Math.max(p.diff, hard.level); m.gmlop_autorun = 1; root.RBC27DragRun = p.drag !== 0;
     set(m.gmlmap_options, 'exh_op_drivedir', p.dir);
     set(m.gmlmap_options, 'op_soundfx', p.sound); set(m.gmlmap_options, 'op_weather', p.weather);

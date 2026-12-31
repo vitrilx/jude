@@ -139,9 +139,10 @@
   }
   function line(x, y, w) { return d(x, y, w, 3, '', 'background:#c9c9c2'); }
   function depthList() {
-    return S.rivals.map(function (r) { return {n: r.name, o: r.ovr, y: ['FR', 'SO', 'JR', 'SR'][Math.min(3, r.yr - 1)]}; })
-      .concat([{n: S.name, o: S.ovr, y: ['FR', 'SO', 'JR', 'SR'][Math.min(3, S.year - 1)], me: 1, v: S.ovr + (S.trust - 50) / 8}])
-      .sort(function (a, b) { return (b.v || b.o) - (a.v || a.o); });
+    var yrs = ['FR', 'SO', 'JR', 'SR'];
+    var list = S.rivals.map(function (r) { return {n: r.name, o: r.ovr, y: yrs[Math.min(3, r.yr - 1)]}; }).sort(function (a, b) { return b.o - a.o; });
+    list.splice(Math.min(list.length, R.depth(S).rank - 1), 0, {n: S.name, o: S.ovr, y: yrs[Math.min(3, S.year - 1)], me: 1});
+    return list;
   }
   function schedule() {
     if (!S.sched || S.sched.key !== S.year + ':' + S.school) {
@@ -314,7 +315,8 @@
     var h = field() + top(mine.toUpperCase(), 'YEAR ' + S.year + '  &middot;  WEEK ' + S.week + '  &middot;  ' + wl('C' + S.year), 'NIL $' + S.money.toLocaleString('en-US'));
     h += panel(20, 84, 452, 244, 'GAME DAY' + toughness(), OR) + mark(mine, 56, 130, 100) + mark(opp, 336, 130, 100) + T(196, 160, 100, 'VS', 30, INK, 'center') + T(20, 238, 226, short(mine, 15), 12, INK, 'center') + T(246, 238, 226, short(opp, 15), 12, INK, 'center') + line(36, 262, 420) + T(36, 272, 200, 'OPPONENT', 11, DIM) + T(236, 270, 220, stars(S.next.p, true), 16, INK, 'right') + T(36, 298, 420, can ? 'YOU ARE STARTING' : 'YOU ARE NOT PLAYING: ' + why, 12, can ? GOOD : BAD);
     var all = depthList(), at = all.findIndex(function (r) { return r.me; }), from = at >= 3 ? at - 2 : 0;
-    h += panel(488, 84, 452, 244, 'QB ROOM  &middot;  ' + why);
+    var b = S.battle, hint = b ? b.w + '-' + b.l : S.verdict ? why : dp.role !== 'STARTER' && !S.lock && S.ovr < R.battleNeed(S) ? why + '  &middot;  BATTLE AT ' + R.battleNeed(S) + ' OVR' : why;
+    h += panel(488, 84, 452, 244, 'QB ROOM  &middot;  ' + hint, b ? RED : null);
     all.slice(from, from + 4).forEach(function (r, k) {
       var y = 128 + k * 49;
       if (r.me) h += frame(500, y - 1, 428, 49, GOLD, '', 2);
@@ -324,8 +326,29 @@
     h += panel(488, 344, 452, 118, 'COACH TRUST  ' + Math.round(S.trust) + '%', OR) + bar(508, 392, 412, S.trust, S.trust < 30 ? RED : S.trust < 60 ? '#d99a00' : GREEN) + T(488, 424, 452, 'HEALTH ' + Math.round(S.health) + '  &middot;  GPA ' + S.gpa.toFixed(1) + '  &middot;  ' + S.ovr + ' OVR', 11, DIM, 'center');
     h += B('BACK', 'menu', '', 20, 478, 100, 52, PAPER, INK, 13);
     [['AGENDA', 'agenda'], ['PRACTICE', 'practice'], ['MY QB', 'player'], ['SEASON', 'schedule']].forEach(function (b, i) { h += B(b[0], 'tab', b[1], 124 + i * (can ? 100 : 128), 478, can ? 98 : 124, 52, PAPER, INK, 11); });
+    if (b && !b.done && !S.hurtWeeks) can = false;
+    else if (b || S.verdict) h += B(b ? 'BATTLE' : 'RESULT', 'tab', 'battle', 832, 84, 108, 34, GOLD, INK, 12);
     if (can) h += B('SIM', 'sim', opp, 528, 478, 108, 52);
+    if (b && !b.done && !S.hurtWeeks) return h + GO('POSITION BATTLE', 'tab', 'battle');
     return h + GO(can ? 'PLAY GAME' : 'WATCH GAME', can ? 'play' : 'sim', opp);
+  }
+  function battleScreen() {
+    var b = S.battle, v = !b && S.verdict, mine = C[S.school].n;
+    if (!b && !v) { tab = 'home'; return collegeHome(); }
+    var name = b ? b.name : v.name, last = b ? b.last : v.last, w = b ? b.w : v.w, l = b ? b.l : v.l, def = b ? b.defending : v.defending;
+    var rival = S.rivals.filter(function (r) { return r.name === name; })[0] || {ovr: S.ovr};
+    var h = field() + top('POSITION BATTLE', mine.toUpperCase() + '  &middot;  WEEK ' + S.week, def ? 'DEFEND YOUR JOB' : 'WIN THE JOB');
+    [[20, 'YOU', myLook(), S.name, S.ovr, w, GREEN], [590, def ? 'CHALLENGER' : 'STARTER', teamFace(name), name, rival.ovr, l, RED]].forEach(function (p) {
+      h += panel(p[0], 84, 350, 290, p[1], p[6]) + head(p[2], mine, p[0] + 111, 130, 128) + T(p[0], 270, 350, short(p[3], 18), 17, INK, 'center') + T(p[0], 298, 350, p[4] + ' OVR', 13, DIM, 'center');
+      for (var i = 0; i < 2; i++) h += frame(p[0] + 123 + i * 56, 328, 48, 32, i < p[5] ? GOLD : '#b9b9b2', i < p[5] ? 'WIN' : '', 2, 0, 'text-align:center;line-height:26px;font-size:11px;');
+    });
+    h += T(380, 190, 200, 'VS', 40, '#fff', 'center') + T(380, 250, 200, 'FIRST TO 2', 14, GOLD, 'center');
+    var msg = v ? (v.won ? (def ? 'YOU KEPT THE JOB' : 'YOU ARE THE NEW STARTER') : 'YOU ARE THE BACKUP') : b.done ? 'NEXT REP IS NEXT WEEK' : 'THIS WEEK: ONE SCRIMMAGE. BEAT HIS SCORE.';
+    h += panel(20, 388, 920, 74, last ? (last.won ? 'YOU WON THE REP' : 'HE WON THE REP') + ':  ' + last.you + ' &middot; ' + last.him : 'HOW IT IS SCORED', last ? (last.won ? GREEN : RED) : NAVY);
+    h += T(20, 432, 920, last || v ? msg : 'YOUR GRADE + DRIVE GOALS + PRACTICE  vs  HIS RATING', 13, v ? (v.won ? GOOD : BAD) : INK, 'center');
+    if (v) return h + GO('CONTINUE', 'closeBattle', '');
+    if (b.done || S.hurtWeeks) return h + BACK('tab', 'home');
+    return h + BACK('tab', 'home') + B('PRACTICE', 'tab', 'practice', 186, 478, 180, 52, PAPER, INK, 14, S.practiced) + B('SIM REP', 'simRep', '', 450, 478, 170, 52) + GO('PLAY SCRIMMAGE', 'scrim', nextOpp());
   }
   function agenda() {
     var used = Object.keys(S.plan).reduce(function (t, k) { return t + S.plan[k]; }, 0);
@@ -457,6 +480,7 @@
   function render() {
     if (S && S.last && !last) { last = S.last; delete S.last; save(); }
     var html;
+    if (S && S.showBattle) { tab = 'battle'; delete S.showBattle; save(); }
     if (tab === 'settings') html = settings();
     else if (!S) html = tab === 'custom' ? custom() : creation();
     else if (S.post) html = tab === 'goals' ? goalScreen() : postGame();
@@ -467,7 +491,7 @@
     else if (tab === 'book') html = book();
     else if (S.phase === 'hs') html = tab === 'recruit' ? recruiting() : hsHome();
     else if (S.phase === 'signing') html = signing();
-    else if (S.phase === 'college') { R.dilemma(S, window.RTG_EVENTS); html = tab === 'agenda' ? agenda() : tab === 'practice' ? practice() : tab === 'schedule' ? scheduleScreen() : tab === 'legacy' ? legacy() : collegeHome(); save(); }
+    else if (S.phase === 'college') { R.dilemma(S, window.RTG_EVENTS); html = tab === 'agenda' ? agenda() : tab === 'practice' ? practice() : tab === 'battle' ? battleScreen() : tab === 'schedule' ? scheduleScreen() : tab === 'legacy' ? legacy() : collegeHome(); save(); }
     else if (S.phase === 'offseason') html = offseason();
     else html = done();
     app.innerHTML = html;
@@ -507,9 +531,14 @@
     last = {win: win, text: (win ? 'WIN' : 'LOSS') + ' vs ' + opp + (g.out ? ' · you did not play' : ' · ' + window.RBC27CareerSenior.lineText(line))};
     S.last = last; tab = 'home';
   }
+  /* a battle rep never touches your season record or stats */
+  function repDone(line, mins, goals) {
+    var rated = {}; Object.keys(line).forEach(function (k) { rated[k] = typeof line[k] === 'number' ? line[k] * 2 / mins : line[k]; });
+    R.battleRep(S, window.RBC27CareerSenior.performance(rated), goals); tab = 'battle';
+  }
   window.JudeRTG = {
     state: function () { return S; },
-    result: function (line, us, them, goals) { record(S.pending.opp, line, us > them, false, goals || []); S.last.text += ' · ' + us + '-' + them; if (S.post) S.post.score = [us, them]; if (S.log.length) S.log[S.log.length - 1].pts = [us, them]; delete S.pending; save(); },
+    result: function (line, us, them, goals) { if (S.pending.battle) { var done = (goals || []).filter(function (g) { return g.done; }).length; R.goalRewards(S, goals || []); repDone(line, S.pending.mins || 1, done); S.showBattle = true; delete S.pending; save(); return; } record(S.pending.opp, line, us > them, false, goals || []); S.last.text += ' · ' + us + '-' + them; if (S.post) S.post.score = [us, them]; if (S.log.length) S.log[S.log.length - 1].pts = [us, them]; delete S.pending; save(); },
     abandoned: function () { delete S.pending; save(); }
   };
 
@@ -518,6 +547,11 @@
     stars: function (v) { form.stars = +v; },
     cont: function () { delete S.post; tab = 'home'; },
     up: function (v) { R.upgrade(S, v); },
+    closeBattle: function () { delete S.verdict; tab = 'home'; },
+    simRep: function () {
+      if (S.battle) R.battleRep(S, 8 + (S.ovr - S.battle.ovr) / 4 + Math.random() * 4 - 2, Math.random() < 0.4 ? 1 : 0);
+    },
+    scrim: function (v) { S.pending = {mine: mySchool(), opp: v, pos: S.pos, name: S.name, ovr: S.ovr, battle: true}; save(); window.JudeMatch(S.pending); return 'wait'; },
     abil: function (v) { R.buyAbility(S, v); },
     opt: function (v) { var p = v.split(':'); setPref(p[0], +p[1]); },
     skin: function (v) { var L = myLook(); L.sheet = TONES[+v][0]; L.k = 0; page = 0; },
