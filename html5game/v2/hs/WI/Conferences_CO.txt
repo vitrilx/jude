@@ -1,0 +1,18 @@
+﻿uid	name	tla	div_0_name	div_1_name	tier	divisions	active	real_life_tier_name	real_life_name	prestige	completion
+2	WI Region 0	R0	A	C	1	2	0	HS	WI Region 0	3	champ
+3	WI Region 1	R1	American	Not Used	1	1	1	HS	WI Region 1	2	champ
+4	WI Region 2	R2	C12	Not Used	1	1	1	HS	WI Region 2	3	champ
+5	WI Region 0	R0	West	East	1	2	0	HS	WI Region 0	3	champ
+6	WI Region 3	R3	East	West	1	1	1	HS	WI Region 3	2	champ
+7	WI Region 4	R4	Independents	Not Used	1	1	1	HS	WI Region 4	0	no_completion
+8	WI Region 0	R0	East	West	1	2	0	HS	WI Region 0	2	champ
+9	WI Region 0	R0	East	West	1	2	0	HS	WI Region 0	2	champ
+10	WI Region 5	R5	Pacific	Not Used	1	1	1	HS	WI Region 5	2	champ
+11	WI Region 0	R0	East	West	1	2	0	HS	WI Region 0	3	champ
+12	WI Region 6	R6	East	West	1	2	1	HS	WI Region 6	2	champ
+13	WI Region 7	R7	Mountain	Not Used	1	1	1	HS	WI Region 7	2	champ
+14	WI Region 8	R8	Atlantic	Not Used	1	1	1	HS	WI Region 8	3	champ
+15	WI Region 9	R9	Midwest	Not Used	1	1	1	HS	WI Region 9	2	champ
+16	WI Region 10	R10	Large X	Not Used	1	1	1	HS	WI Region 10	3	champ
+17	WI Region 11	R11	East South	Not Used	1	1	1	HS	WI Region 11	3	champ
+//18	WI Region 0	R0	Pacific	Not Used	1	1	1	HS	WI Region 0	0	no_completion

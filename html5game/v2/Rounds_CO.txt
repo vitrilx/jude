@@ -1,0 +1,1 @@
+﻿scheme	type	awd	mid	time	cat	src1	src2	show	notify	reputation	history_rec	victory_show	reward

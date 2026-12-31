@@ -1,0 +1,18 @@
+﻿uid	name	tla	div_0_name	div_1_name	tier	divisions	active	real_life_tier_name	real_life_name	prestige	completion
+2	TN Region 0	R0	A	C	1	2	0	HS	TN Region 0	3	champ
+3	TN Region 1	R1	American	Not Used	1	1	1	HS	TN Region 1	2	champ
+4	TN Region 2	R2	C12	Not Used	1	1	1	HS	TN Region 2	3	champ
+5	TN Region 0	R0	West	East	1	2	0	HS	TN Region 0	3	champ
+6	TN Region 3	R3	East	West	1	1	1	HS	TN Region 3	2	champ
+7	TN Region 4	R4	Independents	Not Used	1	1	1	HS	TN Region 4	0	no_completion
+8	TN Region 0	R0	East	West	1	2	0	HS	TN Region 0	2	champ
+9	TN Region 0	R0	East	West	1	2	0	HS	TN Region 0	2	champ
+10	TN Region 5	R5	Pacific	Not Used	1	1	1	HS	TN Region 5	2	champ
+11	TN Region 0	R0	East	West	1	2	0	HS	TN Region 0	3	champ
+12	TN Region 6	R6	East	West	1	2	1	HS	TN Region 6	2	champ
+13	TN Region 7	R7	Mountain	Not Used	1	1	1	HS	TN Region 7	2	champ
+14	TN Region 8	R8	Atlantic	Not Used	1	1	1	HS	TN Region 8	3	champ
+15	TN Region 9	R9	Midwest	Not Used	1	1	1	HS	TN Region 9	2	champ
+16	TN Region 10	R10	Large X	Not Used	1	1	1	HS	TN Region 10	3	champ
+17	TN Region 11	R11	East South	Not Used	1	1	1	HS	TN Region 11	3	champ
+//18	TN Region 0	R0	Pacific	Not Used	1	1	1	HS	TN Region 0	0	no_completion

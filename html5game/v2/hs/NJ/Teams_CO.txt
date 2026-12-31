@@ -1,0 +1,139 @@
+﻿uid	name	tla	conference	division	active	starting	colhelmet	colshirt	colpants	coltertiary	defense	offense	wins	losses	ties	roof	rainfall	snowfall	helmet	rival	academics	type	state	reputation
+32	Kennedy	Kenn	14	0	1	0	$c8102e	$c8102e	$000000	$000000	5	1	0	0	0	0	40	89	0	33	1	0	NJ	y:1:0000
+33	Ferris	Ferr	14	0	1	0	$00843d	$00843d	$ffd700	$ffd700	6	6	0	0	0	0	44	2	0	148	0	0	NJ	y:1:0000
+34	Cliffside Par.	CPRM	14	0	1	0	$c8102e	$c8102e	$000000	$000000	7	2	0	0	0	0	44	2	0	40	2	0	NJ	y:1:0000
+35	Dickinson	Dick	14	0	1	0	$800000	$800000	$ffffff	$ffffff	8	7	0	0	0	0	50	0	0	38	0	0	NJ	y:1:0000
+36	Kearny	Kear	14	0	1	0	$c8102e	$c8102e	$000000	$000000	9	3	0	0	0	0	51	1	0	142	1	0	NJ	y:1:0000
+37	Dwight Morrow	Dwig	14	0	1	0	$800000	$800000	$ffffff	$ffffff	6	8	0	0	0	0	30	0	0	143	0	0	NJ	y:1:0000
+38	Fort Lee	Fort	14	0	1	0	$f56600	$f56600	$000000	$000000	6	9	0	0	0	0	59	0	0	35	0	0	NJ	y:1:0000
+39	Chatham	Chat	14	0	1	0	$003da5	$003da5	$ffffff	$ffffff	6	3	0	0	0	0	44	2	0	40	0	0	NJ	y:1:0000
+40	Cedar Grove	Ceda	14	0	1	0	$ffd700	$ffd700	$000000	$000000	3	7	0	0	0	0	44	2	0	34	0	0	NJ	y:1:0000
+41	Glen Ridge	Glen	14	0	1	0	$c8102e	$c8102e	$ffffff	$ffffff	5	7	0	0	0	0	38	27	0	77	1	0	NJ	y:1:0000
+42	Hoboken	Hobo	14	0	1	0	$c8102e	$c8102e	$ffffff	$ffffff	2	1	0	0	0	2	40	65	0	217	0	0	NJ	y:1:0000
+43	Boonton	Boon	14	0	1	0	$c8102e	$c8102e	$000000	$000000	5	7	0	0	0	0	43	1	0	44	1	0	NJ	y:1:0000
+44	Hopatcong	Hopa	14	0	1	0	$00843d	$00843d	$ffffff	$ffffff	5	3	0	0	0	0	38	1	0	43	0	0	NJ	y:1:0000
+45	Indian Hills	Indi	14	0	1	0	$003da5	$003da5	$ffd700	$ffd700	6	8	0	0	0	0	44	1	0	40	1	0	NJ	y:1:0000
+46	Hunterdon Cen.	Hunt	4	0	1	0	$c8102e	$c8102e	$000000	$000000	9	4	0	0	0	0	42	14	0	109	0	0	NJ	y:1:0001
+47	Blair Academy	Blai	3	0	1	0	$003da5	$003da5	$ffffff	$ffffff	6	6	0	0	0	0	50	0	0	79	0	0	NJ	y:1:0000
+48	East Brunswick	East	4	0	1	0	$00843d	$00843d	$ffffff	$ffffff	6	6	0	0	0	0	51	0	0	89	0	0	NJ	y:1:0000
+49	Hun	Hun	3	0	1	0	$c8102e	$c8102e	$000000	$000000	6	5	0	0	0	0	46	1	0	91	0	0	NJ	y:1:0000
+50	St. Joseph	St	3	0	1	0	$00843d	$00843d	$ffffff	$ffffff	8	4	0	0	0	0	43	13	0	96	2	Military	NJ	y:1:0000
+51	Fair Lawn	Fair	14	0	1	0	$9e1b32	$9e1b32	$808080	$808080	8	6	0	0	0	0	31	1	0	101	0	Religious	NJ	y:1:0000
+52	Elizabeth	Eliz	3	0	1	0	$cc0022	$cc0022	$000000	$000000	9	6	0	0	0	0	50	0	0	56	0	0	NJ	y:1:0000
+53	Bridgewater	Brid	3	0	1	0	$cc0022	$cc0022	$000000	$000000	4	2	0	0	0	0	47	15	0	55	1	0	NJ	y:1:0000
+54	Hillsborough	Hill	3	0	1	0	$cc0022	$cc0022	$ffd700	$ffd700	7	5	0	0	0	0	50	0	0	144	2	0	NJ	y:1:0010
+55	Brearley	Brea	3	0	1	0	$003da5	$003da5	$ffd700	$ffd700	4	5	0	0	0	0	35	1	0	53	0	Religious	NJ	y:1:0000
+56	Franklin	Fran	4	0	1	0	$003da5	$003da5	$ffd700	$ffd700	5	6	0	0	0	0	50	0	0	52	0	0	NJ	y:1:0000
+57	Edison	Edis	4	0	1	0	$cc0022	$cc0022	$ffd700	$ffd700	6	4	0	0	0	0	43	0	0	63	0	Religious	NJ	y:1:0001
+58	Hillside	Hill	4	0	1	0	$800000	$800000	$808080	$808080	5	4	0	0	0	0	36	29	0	69	0	0	NJ	y:1:0000
+59	Delaware Vall.	Dela	4	0	1	0	$003da5	$003da5	$ffd700	$ffd700	6	3	0	0	0	0	36	15	0	60	0	0	NJ	y:1:0000
+60	Johnson	John	4	0	1	0	$003da5	$003da5	$ffffff	$ffffff	6	6	0	0	0	0	36	15	0	59	0	0	NJ	y:1:0000
+61	Atlantic Coun.	ACIo	17	0	1	0	$ffd700	$ffd700	$000000	$000000	4	10	0	0	0	0	33	4	0	64	0	0	NJ	y:1:0000
+62	Cranford	Cran	4	0	1	0	$003da5	$003da5	$ffd700	$ffd700	2	2	0	0	0	0	34	4	0	61	0	0	NJ	y:1:0001
+63	Carteret	Cart	4	0	1	0	$003da5	$003da5	$ffffff	$ffffff	6	5	0	0	0	0	31	1	0	57	0	Religious	NJ	y:1:0000
+64	Egg Harbor Tw.	EHT	17	0	1	0	$000000	$000000	$c0c0c0	$c0c0c0	6	8	0	0	0	0	30	0	0	61	0	0	NJ	y:1:1100
+65	Bernards	Bern	4	0	1	0	$c8102e	$c8102e	$ffffff	$ffffff	6	10	0	0	0	0	24	1	0	64	0	0	NJ	y:1:0010
+66	Kennedy Mem.	Kenn	4	0	1	0	$00843d	$00843d	$ffffff	$ffffff	3	4	0	0	0	0	45	15	0	41	0	0	NJ	y:1:0000
+67	Burlington Tw.	Burl	16	0	1	0	$ffd700	$ffd700	$ffffff	$ffffff	6	5	0	0	0	0	38	31	0	75	0	0	NJ	y:1:0000
+68	Delsea	Dels	16	0	1	0	$c8102e	$c8102e	$ffffff	$ffffff	9	9	0	0	0	0	38	31	0	78	0	0	NJ	y:1:0000
+69	Cherokee	Cher	16	0	1	0	$5c4033	$5c4033	$f56600	$f56600	5	8	0	0	0	0	36	29	0	58	0	0	NJ	y:1:0000
+70	Delran	Delr	16	0	1	0	$5c4033	$5c4033	$ffd700	$ffd700	5	5	0	0	0	0	47	17	0	74	0	0	NJ	y:1:0000
+71	Cherry Hill E.	CHE	16	0	1	0	$c8102e	$c8102e	$ffffff	$ffffff	7	7	0	0	0	0	40	50	0	76	1	0	NJ	y:1:0111
+72	Eastern	East	16	0	1	0	$003da5	$003da5	$cc0022	$cc0022	4	3	0	0	0	0	40	50	0	71	0	0	NJ	y:1:0001
+73	Burlington Ci.	Burl	16	0	1	0	$003da5	$003da5	$ffffff	$ffffff	3	5	0	0	0	0	50	50	0	80	1	0	NJ	y:1:0000
+74	Eastside Cam	East	16	0	1	0	$f56600	$f56600	$000000	$000000	5	5	0	0	0	0	32	30	0	70	0	0	NJ	y:1:0000
+75	Gloucester Ci.	Glou	16	0	1	0	$003da5	$003da5	$ffd700	$ffd700	4	4	0	0	0	0	38	35	0	67	3	0	NJ	y:1:0000
+76	Cinnaminson	Cinn	16	0	1	0	$c8102e	$c8102e	$000000	$000000	8	10	0	0	0	0	40	20	0	71	0	0	NJ	y:1:1011
+77	Cherry Hill W.	CHW	16	0	1	0	$582c83	$582c83	$ffffff	$ffffff	6	6	0	0	0	0	45	45	2	41	1	0	NJ	y:1:1010
+78	Buena	Buen	16	0	1	0	$003da5	$003da5	$ffd700	$ffd700	5	1	0	0	0	0	38	31	0	68	0	0	NJ	y:1:0000
+79	Clayton	Clay	16	0	1	0	$003da5	$003da5	$ffd700	$ffd700	5	1	0	0	0	0	47	25	0	47	0	0	NJ	y:1:0000
+80	Highland Regi.	High	16	0	1	0	$0000ff	$0000ff	$ffffff	$ffffff	2	6	0	0	0	0	33	48	0	73	1	0	NJ	y:1:0000
+81	Dayton	Dayt	3	0	1	0	$003da5	$003da5	$f56600	$f56600	1	2	0	0	0	0	44	2	0	87	0	0	NJ	y:1:0000
+82	Hightstown	High	6	0	1	0	$003da5	$003da5	$ffffff	$ffffff	6	4	0	0	0	0	50	0	0	83	0	0	NJ	y:1:0000
+83	J.P. Stevens	JPS	3	0	1	0	$00843d	$00843d	$ffd700	$ffd700	6	3	0	0	0	0	50	0	0	82	0	0	NJ	y:1:0000
+84	Freehold Boro	Free	12	1	1	0	$003da5	$003da5	$ffd700	$ffd700	5	5	0	0	0	0	60	0	0	157	0	0	NJ	y:1:0000
+85	Asbury Park	Asbu	12	0	1	0	$003da5	$003da5	$000000	$000000	6	3	0	0	0	0	40	13	0	88	0	0	NJ	y:1:0000
+86	Becton	Bect	6	0	1	0	$800000	$800000	$ffffff	$ffffff	6	3	0	0	0	0	45	2	0	94	0	0	NJ	y:1:0000
+87	Highland Park	High	3	0	1	0	$cc0022	$cc0022	$ffffff	$ffffff	10	5	0	0	0	0	32	1	0	81	0	0	NJ	y:1:0000
+88	Barnegat	Barn	12	0	1	0	$f56600	$f56600	$000000	$000000	8	8	0	0	0	0	39	1	0	85	0	0	NJ	y:1:0000
+89	Belvidere	Belv	3	0	1	0	$cc0022	$cc0022	$ffffff	$ffffff	2	2	0	0	0	0	51	0	0	48	2	0	NJ	y:1:0000
+90	Colts Neck	Colt	12	1	1	0	$00843d	$00843d	$73000a	$73000a	6	6	0	0	0	0	55	0	0	153	0	0	NJ	y:1:0000
+91	Dunellen	Dune	3	0	1	0	$003da5	$003da5	$cc0022	$cc0022	5	2	0	0	0	0	40	0	0	49	0	0	NJ	y:1:0000
+92	Columbia	Colu	13	0	1	0	$c8102e	$c8102e	$000000	$000000	3	6	0	0	0	0	10	1	0	98	0	0	NJ	y:1:0000
+93	Bound Brook	Boun	3	0	1	0	$c8102e	$c8102e	$ffffff	$ffffff	7	4	0	0	0	2	20	0	0	160	0	0	NJ	y:1:0000
+94	Garfield	Garf	6	0	1	0	$582c83	$582c83	$ffd700	$ffd700	6	4	0	0	0	0	35	2	0	86	0	0	NJ	y:1:0000
+95	Cresskill/Eme.	Cres	6	0	1	0	$ffd700	$ffd700	$000000	$000000	6	4	0	0	0	0	35	2	0	166	0	Religious	NJ	y:1:0000
+96	Colonia	Colo	3	0	1	0	$003da5	$003da5	$ffd700	$ffd700	4	4	0	0	0	0	40	25	0	50	2	Military	NJ	y:1:0000
+97	Governor Livi.	Gove	4	0	1	0	$003da5	$003da5	$c8102e	$c8102e	6	6	0	0	0	0	30	35	0	135	2	Religious	NJ	y:1:0000
+98	Elmwood Park	Elmw	6	0	1	0	$cc0022	$cc0022	$ffffff	$ffffff	3	4	0	0	0	0	10	1	0	120	0	0	NJ	y:1:0000
+99	Holmdel	Holm	7	0	1	0	$003da5	$003da5	$808080	$808080	10	8	0	0	0	0	38	35	0	100	2	Religious	NJ	y:1:1000
+100	Donovan Cath.	Dono	7	0	1	0	$003da5	$003da5	$ffffff	$ffffff	9	4	0	0	0	0	40	30	0	99	0	0	NJ	y:1:0000
+101	Don Bosco Prep	DBP	15	0	1	0	$800000	$800000	$ffffff	$ffffff	1	2	0	0	0	0	40	30	0	51	0	0	NJ	y:1:0000
+102	St. Joseph Re.	SJR	15	0	1	0	$00843d	$00843d	$ffd700	$ffd700	3	3	0	0	0	0	40	45	0	108	0	0	NJ	y:1:0000
+103	St. Peter's P.	SPsP	15	0	1	0	$800000	$800000	$c0c0c0	$c0c0c0	1	3	0	0	0	0	42	21	0	110	0	0	NJ	y:1:0000
+104	Delbarton	Delb	15	0	1	0	$00843d	$00843d	$ffffff	$ffffff	4	4	0	0	0	0	38	29	0	112	0	0	NJ	y:1:0000
+105	Seton Hall Pr.	SHP	15	0	1	0	$003da5	$003da5	$ffffff	$ffffff	4	7	0	0	0	0	40	89	0	178	0	0	NJ	y:1:0000
+106	DePaul Cath.	DePa	15	0	1	0	$00843d	$00843d	$ffffff	$ffffff	4	5	0	0	0	0	40	35	0	113	0	0	NJ	y:1:0000
+107	St. Augustine.	SAP	15	0	1	0	$003da5	$003da5	$ffffff	$ffffff	6	3	0	0	0	0	39	32	0	106	0	0	NJ	y:1:0000
+108	Atlantic City	Atla	15	0	1	0	$002d62	$002d62	$ffffff	$ffffff	4	4	0	0	0	0	38	19	0	102	0	0	NJ	y:1:0000
+109	Holy Spirit	Holy	15	0	1	0	$003da5	$003da5	$ffd700	$ffd700	5	7	0	0	0	0	40	15	0	111	0	0	NJ	y:1:0000
+110	Irvington	Irvi	13	0	1	0	$003da5	$003da5	$ffffff	$ffffff	3	5	0	0	0	0	38	35	0	103	0	0	NJ	y:1:0000
+111	Glassboro	Glas	15	0	1	0	$800000	$800000	$ffd700	$ffd700	6	5	0	0	0	0	40	16	0	109	0	0	NJ	y:1:0000
+112	Camden	Camd	15	0	1	0	$582c83	$582c83	$ffd700	$ffd700	7	9	0	0	0	0	38	29	0	104	0	0	NJ	y:1:0000
+113	Cedar Creek	Ceda	15	0	1	0	$800000	$800000	$006341	$006341	4	7	0	0	0	0	41	35	0	106	0	0	NJ	y:1:0000
+114	Barringer	Barr	13	0	1	0	$003da5	$003da5	$ffffff	$ffffff	6	1	0	0	0	0	14	67	0	116	0	Military	NJ	y:1:0000
+115	Brick Memorial	Bric	10	0	1	0	$006341	$006341	$c5b358	$c5b358	5	6	0	0	0	0	40	35	0	121	0	0	NJ	y:1:1000
+116	Jackson Twp.	Jack	10	0	1	0	$c8102e	$c8102e	$000000	$000000	4	2	0	0	0	0	15	67	0	114	0	0	NJ	y:1:0000
+117	Freehold Twp.	Free	10	0	1	0	$003da5	$003da5	$ffcd00	$ffcd00	4	8	0	0	0	0	15	0	0	122	0	0	NJ	y:1:0000
+118	Bloomfield	Bloo	13	0	1	0	$cc0022	$cc0022	$808080	$808080	6	4	0	0	0	0	39	0	0	162	0	0	NJ	y:1:0000
+119	E. Orange Cam.	EOC	13	0	1	0	$c8102e	$c8102e	$003da5	$003da5	4	4	0	0	0	0	15	10	0	123	0	0	NJ	y:1:0000
+120	Immaculata	Imma	13	0	1	0	$003da5	$003da5	$ffffff	$ffffff	5	7	0	0	0	0	13	10	0	98	0	0	NJ	y:1:0000
+121	Brick Township	Bric	10	0	1	0	$00843d	$00843d	$ffffff	$ffffff	5	9	0	0	0	0	16	0	0	115	0	0	NJ	y:1:0000
+122	Dover	Dove	13	0	1	0	$f56600	$f56600	$000000	$000000	6	3	0	0	0	0	24	0	0	117	0	0	NJ	y:1:0000
+123	Belleville	Bell	13	0	1	0	$003da5	$003da5	$ffd700	$ffd700	9	3	0	0	0	2	5	0	0	119	0	0	NJ	y:1:0000
+124	Cent. Regional	Cent	10	0	1	0	$800000	$800000	$ffd700	$ffd700	6	3	0	0	0	0	35	30	0	135	0	0	NJ	y:1:0000
+125	Bergenfield	Berg	13	0	1	0	$c8102e	$c8102e	$000000	$000000	3	6	0	0	0	0	17	71	0	116	0	0	NJ	y:1:0000
+126	Allentown	Alle	4	0	1	0	$c8102e	$c8102e	$000000	$000000	6	8	0	0	0	0	4	0	0	127	1	0	NJ	y:1:0000
+127	Ewing	Ewin	4	0	1	0	$003da5	$003da5	$ffffff	$ffffff	6	7	0	0	0	0	4	0	0	126	0	0	NJ	y:1:1000
+128	Hudson Cath.	Huds	14	0	1	0	$ffd700	$ffd700	$000000	$000000	4	4	0	0	0	0	20	0	0	132	2	0	NJ	y:1:0000
+129	Hopewell Vall.	HVC	4	0	1	0	$c5b358	$c5b358	$000000	$000000	4	3	0	0	0	0	25	65	0	116	1	0	NJ	y:1:0000
+130	Bridgeton	Brid	16	0	1	0	$800000	$800000	$ffffff	$ffffff	9	9	0	0	0	0	50	5	0	131	0	0	NJ	y:1:1100
+131	Howell	Howe	10	0	1	0	$003da5	$003da5	$c0c0c0	$c0c0c0	3	3	0	0	0	0	50	5	0	130	0	0	NJ	y:1:0000
+132	Bergen Cath.	Berg	14	0	1	0	$cc0022	$cc0022	$ffd700	$ffd700	3	4	0	0	0	0	20	0	0	128	3	0	NJ	y:1:0000
+133	Cumberland	Cumb	16	0	1	0	$ffd700	$ffd700	$f56600	$f56600	4	3	0	0	0	0	16	0	0	134	1	0	NJ	y:1:0000
+134	Absegami	Abse	16	0	1	0	$c5b358	$c5b358	$5c4033	$5c4033	10	6	0	0	0	0	16	0	0	133	0	0	NJ	y:1:0000
+135	Hamilton	Hami	4	0	1	0	$f56600	$f56600	$000000	$000000	9	6	0	0	0	0	26	40	0	97	0	0	NJ	y:1:0000
+136	Hammonton	Hamm	16	0	1	0	$003da5	$003da5	$ffffff	$ffffff	7	8	0	0	0	0	67	1	0	137	1	0	NJ	y:1:0100
+137	Keansburg	Kean	10	0	1	0	$003da5	$003da5	$f56600	$f56600	5	7	0	0	0	0	20	40	0	136	0	0	NJ	y:1:0000
+138	Bishop Eustac.	BEP	17	0	1	0	$000000	$000000	$ffffff	$ffffff	5	7	0	0	0	0	45	3	0	140	0	0	NJ	y:1:0111
+139	Audubon	Audu	17	0	1	0	$00843d	$00843d	$ffd700	$ffd700	9	2	0	0	0	0	36	10	0	144	0	0	NJ	y:1:0000
+140	Gateway Regio.	Gate	17	0	1	0	$003da5	$003da5	$ffffff	$ffffff	4	7	0	0	0	0	41	1	0	138	0	0	NJ	y:1:0000
+141	Collingswood	Coll	17	0	1	0	$002d62	$002d62	$c5b358	$c5b358	5	4	0	0	0	0	47	0	0	142	0	0	NJ	y:1:0000
+142	Haddon Heights	Hadd	17	0	1	0	$cc0022	$cc0022	$ffd700	$ffd700	6	7	0	0	0	0	45	2	0	141	0	0	NJ	y:1:1111
+143	Camden Cath.	Camd	17	0	1	0	$00843d	$00843d	$ffffff	$ffffff	4	5	0	0	0	0	34	14	0	37	0	0	NJ	y:1:0000
+144	Florence Twp.	FTM	17	0	1	0	$003da5	$003da5	$ffd700	$ffd700	4	7	0	0	0	0	60	0	0	138	0	0	NJ	y:1:0000
+145	KIPP Cooper N.	KCN	17	0	1	0	$546376	$546376	$d42741	$d42741	4	3	0	0	0	0	30	0	0	147	0	0	NJ	y:1:0000
+146	Bordentown	Bord	17	0	1	0	$ffd700	$ffd700	$ffffff	$ffffff	6	9	0	0	0	0	34	8	0	139	0	0	NJ	y:1:0100
+147	Holy Cross	Holy	17	0	1	0	$800000	$800000	$808080	$808080	9	6	0	0	0	0	30	0	0	145	0	0	NJ	y:1:0100
+148	Deptford	Dept	17	0	1	0	$ffd700	$ffd700	$000000	$000000	4	6	0	0	0	0	28	5	0	33	0	0	NJ	y:1:0000
+149	Clearview	Clea	17	0	1	0	$00843d	$00843d	$ffd700	$ffd700	8	5	0	0	0	0	43	3	0	151	0	0	NJ	y:1:0010
+150	Gloucester Ca.	Glou	17	0	1	0	$800000	$800000	$ffd700	$ffd700	8	7	0	0	0	0	41	0	0	64	0	0	NJ	y:1:0000
+151	Haddon Twp.	Hadd	17	0	1	0	$c8102e	$c8102e	$c0c0c0	$c0c0c0	10	5	0	0	0	0	45	2	0	149	2	0	NJ	y:1:0000
+152	Hackettstown	Hack	12	0	1	0	$f56600	$f56600	$000000	$000000	4	4	0	0	0	0	40	25	0	155	0	0	NJ	y:1:0000
+153	High Point	High	12	1	1	0	$c8102e	$c8102e	$808080	$808080	4	3	0	0	0	0	40	10	0	90	0	0	NJ	y:1:0000
+154	Jefferson Twp.	Jeff	12	0	1	0	$003da5	$003da5	$ffd700	$ffd700	3	2	0	0	0	0	27	1	0	156	0	0	NJ	y:1:0000
+155	Dumont	Dumo	12	0	1	0	$5c4033	$5c4033	$f56600	$f56600	6	1	0	0	0	0	48	1	0	152	0	0	NJ	y:1:0000
+156	Caldwell	Cald	12	0	1	0	$003da5	$003da5	$ffffff	$ffffff	4	1	0	0	0	0	51	1	0	154	0	0	NJ	y:1:0000
+157	Hanover Park	Hano	12	1	1	0	$ffd700	$ffd700	$000000	$000000	4	3	0	0	0	0	54	0	0	158	0	0	NJ	y:1:0000
+158	Hackensack	Hack	12	1	1	0	$003da5	$003da5	$ffd700	$ffd700	4	4	0	0	0	0	44	0	0	157	0	0	NJ	y:1:0000
+159	Clifton	Clif	12	1	1	0	$800000	$800000	$808080	$808080	5	4	0	0	0	0	54	0	0	161	0	0	NJ	y:1:0000
+160	Keyport/Hudso.	KHR	10	0	1	0	$c8102e	$c8102e	$ffffff	$ffffff	9	5	0	0	0	0	39	1	0	93	0	0	NJ	y:1:0000
+161	Eastside	East	12	1	1	0	$003da5	$003da5	$f56600	$f56600	2	5	0	0	0	0	39	1	0	159	0	0	NJ	y:1:0000
+162	Bayonne	Bayo	12	0	1	0	$800000	$800000	$ffffff	$ffffff	8	9	0	0	0	0	21	1	0	118	0	0	NJ	y:1:0001
+166	Glen Rock	Glen	6	0	1	0	$cc0022	$cc0022	$000000	$000000	6	4	0	0	0	0	24	0	0	95	0	0	NJ	y:1:0000
+167	Butler	Butl	6	0	1	0	$003da5	$003da5	$ffd700	$ffd700	6	4	0	0	0	0	24	0	0	188	0	0	NJ	y:1:0000
+178	Haddonfield	Hadd	15	0	1	0	$c8102e	$c8102e	$000000	$000000	8	7	0	0	0	0	10	0	0	105	0	0	NJ	y:1:0010
+188	Hasbrouck Hei.	Hasb	6	0	1	0	$f56600	$f56600	$000000	$000000	6	3	0	0	0	0	29	2	0	167	1	0	NJ	y:1:0000
+215	Hawthorne	Hawt	6	0	1	0	$003da5	$003da5	$ffffff	$ffffff	6	3	0	0	0	0	27	20	0	287	0	0	NJ	y:1:0000
+217	Bergen Tech	Berg	13	0	1	0	$ffd700	$ffd700	$000000	$000000	10	10	0	0	0	2	24	0	0	42	0	0	NJ	y:1:1111
+287	Bogota	Bogo	6	0	1	0	$582c83	$582c83	$ffd700	$ffd700	4	1	0	0	0	0	24	0	0	215	0	0	NJ	y:1:0001

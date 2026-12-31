@@ -1,0 +1,18 @@
+﻿uid	name	tla	div_0_name	div_1_name	tier	divisions	active	real_life_tier_name	real_life_name	prestige	completion
+2	NY Region 0	R0	A	C	1	2	0	HS	NY Region 0	3	champ
+3	NY Region 1	R1	American	Not Used	1	1	1	HS	NY Region 1	2	champ
+4	NY Region 2	R2	C12	Not Used	1	1	1	HS	NY Region 2	3	champ
+5	NY Region 0	R0	West	East	1	2	0	HS	NY Region 0	3	champ
+6	NY Region 3	R3	East	West	1	1	1	HS	NY Region 3	2	champ
+7	NY Region 4	R4	Independents	Not Used	1	1	1	HS	NY Region 4	0	no_completion
+8	NY Region 0	R0	East	West	1	2	0	HS	NY Region 0	2	champ
+9	NY Region 0	R0	East	West	1	2	0	HS	NY Region 0	2	champ
+10	NY Region 5	R5	Pacific	Not Used	1	1	1	HS	NY Region 5	2	champ
+11	NY Region 0	R0	East	West	1	2	0	HS	NY Region 0	3	champ
+12	NY Region 6	R6	East	West	1	2	1	HS	NY Region 6	2	champ
+13	NY Region 7	R7	Mountain	Not Used	1	1	1	HS	NY Region 7	2	champ
+14	NY Region 8	R8	Atlantic	Not Used	1	1	1	HS	NY Region 8	3	champ
+15	NY Region 9	R9	Midwest	Not Used	1	1	1	HS	NY Region 9	2	champ
+16	NY Region 10	R10	Large X	Not Used	1	1	1	HS	NY Region 10	3	champ
+17	NY Region 11	R11	East South	Not Used	1	1	1	HS	NY Region 11	3	champ
+//18	NY Region 0	R0	Pacific	Not Used	1	1	1	HS	NY Region 0	0	no_completion

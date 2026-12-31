@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!-- Custom PreHead code is injected here -->
+
+<!-- Ad Blocker - Load early to prevent Poki SDK initialization -->
+<!-- Perf Mode setting and render resolution (before crash-report.js, which turns it on after a crash). -->
+<!-- Anonymous crash heartbeat: load before the game so boot crashes are caught too. -->
+<head>
+    <!-- Shared HTML button look (the game's own squircle buttons). Before every HTML screen. -->
+    <!-- Shared school picker (Exhibition-style grid) for HTML screens. -->
+    <!-- Vercel beta only: session verification, per-tester watermark, Android compositor tick. -->
+    <!-- Mobile fullscreen button, with iPhone Home Screen installation fallback. -->
+    <!-- Test-build-only online H2H lobby and WebRTC feasibility prototype -->
+    <!-- Optional username/password account panel, invoked from Online. -->
+    <!-- Home screen: Coach Mode / Exhibition / Head 2 Head, shown at launch. -->
+    <meta name="apple-mobile-web-app-title" content="Jude's RBC 27" />
+    
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta charset="utf-8" />
+    <!-- Warm all eight crowd image variants before gameplay can draw them. -->
+    <!-- RBC27 artwork for browser tabs, iPhone home screens and web apps -->
+    
+    
+    <meta name="theme-color" content="#392751" />
+
+
+    <!-- Builtin injector for disabling cache -->
+    <meta http-equiv="pragma" content="no-cache" />
+
+    <!-- Set the title bar of the page -->
+    <title>Jude's RBC 27</title>
+
+
+    <!-- Custom PreStyle code is injected here -->
+
+
+    <!-- Set the background colour of the document -->
+    <style>
+        body {
+            background: #000;
+            color: #cccccc;
+            margin: 0px;
+            padding: 0px;
+            border: 0px;
+        }
+
+        /* iOS Safari: a long press or double tap on the game selected the
+           page (blue highlight), opened the copy/look-up callout or flashed
+           the tap highlight. The game is drawn on a canvas, so nothing on
+           the page needs selecting. Text fields stay selectable. */
+        html, body, canvas, div, span, p, h1, h2, h3, button, label, img {
+            -webkit-user-select: none;
+            user-select: none;
+            -webkit-touch-callout: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        input, textarea, [contenteditable="true"] {
+            -webkit-user-select: text;
+            user-select: text;
+            -webkit-touch-callout: default;
+        }
+
+        canvas {
+            image-rendering: pixelated;
+            -webkit-interpolation-mode: nearest-neighbor;
+            -ms-touch-action: none;
+            touch-action: none;
+            margin: 0px;
+            padding: 0px;
+            border: 0px;
+        }
+
+        :-webkit-full-screen #canvas {
+            width: 100%;
+            height: 100%;
+        }
+
+        :-webkit-full-screen {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Custom Runner Styles */
+        div.gm4html5_div_class {
+            margin: 0px;
+            padding: 0px;
+            border: 0px;
+        }
+
+        div.gm4html5_login {
+            padding: 20px;
+            position: absolute;
+            border: solid 2px #000000;
+            background-color: #404040;
+            color: #00ff00;
+            border-radius: 15px;
+            box-shadow: #101010 20px 20px 40px;
+        }
+
+        div.gm4html5_cancel_button {
+            float: right;
+        }
+
+        div.gm4html5_login_button {
+            float: left;
+        }
+
+        div.gm4html5_login_header {
+            text-align: center;
+        }
+
+        /* END - Custom Runner Styles */
+        :-webkit-full-screen {
+            width: 100%;
+            height: 100%;
+        }
+    </style>
+
+    <!-- Custom PostStyle code is injected here -->
+
+
+    <!-- Builtin injector for injecting flurry analytics code -->
+
+</head>
+
+<!-- Custom PostHead code is injected here -->
+
+
+<!-- Custom PreBody code is injected here -->
+
+
+<body>
+    <div class="gm4html5_div_class" id="gm4html5_div_id">
+
+        <!-- Builtin injector for splash screen -->
+        <img src="html5game/splash.png" id="GM4HTML5_loadingscreen" alt="GameMaker:HTML5 loading screen"
+            style="display:none;" />
+
+        <!-- Create the canvas element the game draws to -->
+        <canvas id="canvas" width="480" height="270"
+            style="position: absolute; top: 50%; left: 50%; bottom: -50%; right: -50%; transform: translate(-50%, -50%);">
+            <p>Your browser doesn't support HTML5 canvas.</p>
+        </canvas>
+    </div>
+
+    <script>
+        // Cancel WebKit's long-press magnifier on the canvas. The runner still
+        // receives the pointer events it uses to aim and throw.
+        document.getElementById("canvas").addEventListener("touchstart", function (event) {
+            if (event.cancelable) event.preventDefault();
+        }, { passive: false });
+    </script>
+
+    <!-- Run the game code --><script>window.RBC27PackedEngineURLs={"uph_poki.js":"uph_poki.js","sound/worklets/audio-worklet.js":"audio-worklet.js"};</script>
+    <script src="stub.js"></script>
+    <script src="hs.js"></script>
+    <script src="rtg-boot.js"></script>
+    <script src="uph_poki.js"></script>
+    <script type="text/javascript" src="core/012.js" onload="window.URL.revokeObjectURL(this.src)" onerror="window.URL.revokeObjectURL(this.src)"></script>
+    <!-- Mod scripts. No ?v= cache tags here: scripts/build-trial.mjs and
+         scripts/build-beta.mjs give every script a content hash when they
+         build the site, so a changed file always reaches players. Order
+         matters: later files wrap the game functions earlier files hooked
+         (node tools/fingerprint.cjs --hooks lists the stacking). -->
+    <!-- Share one mobile game clock across browsers, PWAs and the installed apps. -->
+    <!-- College shootout possessions and timed pro overtime rules. -->
+    <!-- Restore selected-team Year 1 roster/NIL and use the 2026 calendar -->
+    <!-- Third GameMaker subdivision: D2 custom data and rankings -->
+    <!-- Native FBS/FCS/D2 team selection and league navigation -->
+    <!-- Division II regional automatic bids, at-large seeds and final four -->
+    <!-- Team selection: native clickable buttons with lookup.csv artwork overlay -->
+    <!-- Division-specific schedule rankings and native prematch team-logo backdrops -->
+    <!-- League screen logos, Top 25 ranks + records (on) -->
+    <!-- Procedural 22/28-person rosters, defensive roles and ratings -->
+    <!-- Real roster portraits: public face scan database and native jersey shader -->
+    <!-- Paginate the native college draft/departing player cards without changing draft processing. -->
+    <!-- Shared CPU/user defensive presets and coverage behavior -->
+    <!-- Fixed 11-player offense, hash-aware formations, and pass AI -->
+    <!-- Faster CPU pass trajectory queries on live defense, same game physics -->
+    <!-- Targeted stock kickoff pursuit and PAT/FG rush AI fixes -->
+    <!-- Launch: owner of s_startup / s_load_options; others use its lists -->
+    <!-- iOS screen wake lock (debug: screenWakeLock, off by default). -->
+    <!-- When instant replays play (honours the REPLAYS option); before the other s_start_replay wrappers -->
+    <!-- Live play stats: who is credited yards after a play (sacks stay off the QB passing line) -->
+    <!-- Kneel-downs: a QB taking a knee is a ball down, not a sack (owner of s_set_ball_down) -->
+    <!-- Timeouts: clock runoff after a kneel that your timeout stops; CPU timeouts in its two-minute drill -->
+    <!-- Pause panel SIM REST button in dynasty games (on) -->
+    <!-- Exhibition sides: who is human or CPU (two-player games: the offense) -->
+    <!-- Start kicking-team coverage on kick release, before the catch -->
+    <!-- Equal-footing difficulty rules and per-attribute live-play balancing -->
+    <!-- Register corrected Y-depth ordering before GameMaker_Init() -->
+    <!-- Helmet overlays: register renderer hooks before GameMaker_Init() -->
+    <!-- Conference ids: the one owner of "is this a Power conference" -->
+    <!-- FBS conference windows and rivalries, loaded before the scheduler -->
+    <!-- Dynamic season scheduler hooks into GameMaker before initialization -->
+    <!-- D2 football schedules and the annual FCS showcase series -->
+    <!-- Compact host snapshots for online H2H (on) -->
+    <!-- Install online hooks after every native gameplay/scoreboard patch. -->
+    <!-- Defense tuning (ships on) + opt-in debug overlay (?debug=1); wraps the final gameplay hooks. -->
+    <!-- Dynasty balance toggles: prestige seed fix, prospect board, dev traits, moving prestige -->
+    <!-- Pop-up messages: owner of s_create_message; others reword via message.text -->
+    <!-- Shared game sim: one win and score model for college Quick Sim and the NFL in a dynasty -->
+    <!-- Real 2026 head coaches and coordinators (data, built by tools/real-coaches.cjs) for named coaches -->
+    <!-- Coach jobs screen: apply to real openings at season end -->
+    <!-- Coordinator start (toggle, off): before coach-development.js so its start pick comes first -->
+    <!-- Bowl and title rewards for a Quick-Simmed game (played games pay in s_end_match) -->
+    <!-- Schools that played no games (inactive, or the one an NFL coach is parked on) get no postseason spot. -->
+    <!-- Real champions before the dynasty, data only (built by tools/real-history.cjs; read by past-champions.js) -->
+    <!-- League > CHAMPS: past conference + national champions, kept per save (on); real history (realHistory, off) -->
+    <!-- Trophy hoist when you win a national or conference title (on) -->
+    <!-- Player mode (offline): html5game/mod/career/career-core.js lists the files -->
+    <!-- Menu buttons: which button a tap lands on (popups block the buttons behind them). -->
+    <!-- Scoreboard box (post-match, hub, exhibition): whole-number stars, long abbreviations fit -->
+    <!-- College broadcasts and the H2H host selector. -->
+    <!-- Shipped dynamic spectators with weather-dependent clothing, static crowd fallback; offline only. -->
+    <!-- Shared home stadium roofs for weather and lighting. -->
+    <!-- Kickoff time box on the prematch screen (scheduled games, LIGHTING on) -->
+    <!-- Shipped offline high school exhibition and school picker -->
+    <!-- Generate pixel-art high school fields on demand from the packed generic atlas. -->
+    <!-- Shipped offline HS saves use the native dynasty tables, players and fixtures. -->
+    <!-- Offline Pro Franchise and Pro Exhibition. -->
+    <!-- NFL league inside a college dynasty: college classes drafted into a simulated NFL -->
+    <!-- Shared people: one record per player and coach across college and the NFL (people-core.js = plain rules) -->
+    <!-- Plays the college calendar with no college screens while you coach in the NFL. -->
+    <!-- Shared people register: after pro-league.js, whose draft it follows -->
+    <!-- Coach mode: pick college or NFL, then HC/OC/DC, for a new dynasty -->
+    <!-- Coach mode: real NFL OCs/DCs and their carousel, NFL OC/DC starts (pro-staff-core.js = plain rules) -->
+    <!-- Coach mode: AROUND THE LEAGUE news and NFL awards (pro-news-core.js = plain rules) -->
+    <!-- Coach mode: the NFL DRAFT RECAP page (class grade, first ten picks, steal and reach) -->
+    <!-- Coach mode: NFL owner goals on the JOB SECURITY page (pro-owner-core.js = plain rules) -->
+    <!-- Coach mode: the NFL SEASON WRAP-UP page (your season, the awards and the held news on one page) -->
+    <!-- Coach mode: archetype ranks on the NFL side, NFL Coaching Credits (pro-development-core.js = plain rules) -->
+    <!-- Coach mode: NFL coach decisions (pro-dilemmas-core.js = deck and rules) -->
+    <!-- Coach mode: NFL trades (pro-trades-core.js = plain rules: worth, CPU yes/no, picks, offers, draft day) -->
+    <!-- Coach mode: the NFL draft tracker (CPU picks play out, SKIP TO MY PICK) -->
+    <!-- League > Schedule: TEAMS button, any school's schedule -->
+    <!-- Pick next season's non-conference opponents from your schedule -->
+    <!-- Recruiting revamp: shared pool engine, game bridge, screen -->
+    <!-- Portal wants: why players enter the transfer portal -->
+    <!-- Coach Decisions (debug): use the native pregame dilemma screen. -->
+    <!-- Coach Decisions, mixed rotation (on): the modern management deck (portal, NIL, AD, jobs, press, energy). -->
+    <!-- Coach Decisions deck: a guarantee game at a big school next season, paid after the game (smaller schools). -->
+    <!-- Conference moves (toggle conferenceMoves, off): an invite up a level after strong seasons, one year ahead. -->
+    <!-- Catching: the one owner of catches, picks and tips (weather and Pulse add modifiers). -->
+    <!-- Offline touchdown celebrations, crowd reactions and college commentary. -->
+    <!-- Initialize Ultimate before save initialization and menu creation. -->
+    <!-- CPU defense reads and runs down your runs. -->
+    <!-- Realism CPU brain: plays to its roster, learns your habits, 4th downs (clock and 4th-down debug toggles). -->
+    <!-- Options > CREDITS button and credits page. -->
+    <!-- HOW TO PLAY page (RBC27HowTo.open), button on the home screen. -->
+    <!-- A run stopped at the goal line without a TD is spotted at the 1, not reset to the own 25. -->
+    <!-- Trucking: forward swipe into a head-on defender. -->
+    <!-- Touch steering for your ball carrier: hold to steer, flick for moves (debug toggle touchSteer). -->
+    <!-- Builtin injector for injecting runner path -->
+
+
+    <!-- NO POKI -->
+    <!-- <script>window.onload = GameMaker_Init;</script> -->
+
+    <!-- YES POKI -->
+    <!-- Poki start -->
+<!-- Local build: initialize the game without Poki -->
+
+<!-- Local build: bypass Poki advertising while preserving startup APIs -->
+	<!-- Poki end -->
+
+    <!-- Builtin injector for injecting google analytics code -->
+
+
+<!-- Title screen (menus/title-screen.js): TAP TO START, Discord, GET THE APP.
+     GameMaker_Init waits for RBC27SupportReady, which TAP TO START resolves. -->
+<script>window.onload = function () { window.JudeStart(function () { GameMaker_Init(); ["core/229.js", "core/230.js"].forEach(function (src) { var s = document.createElement("script"); s.src = src; s.async = false; document.body.appendChild(s); }); setTimeout(window.JudeRTGBoot, 2500); }); };</script>
+</body>
+
+<!-- Custom PostBody code is injected here -->
+
+</html>

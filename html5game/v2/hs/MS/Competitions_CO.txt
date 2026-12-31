@@ -1,0 +1,120 @@
+﻿uid	name	conference	division	active	type	time	seed_time	cycle	scheme	cat	city	state	src1	src2	show	pool_cfg	pool	notify	reputation	history_rec	victory_show	reward	editor_group	editor_mode
+100	Atlantic Coast Conference Atlantic Division	2	0	0	tb	1	0					MS			std			none		none	none	none		
+101	Atlantic Coast Conference Coastal Division	2	1	0	tb	1	0					MS			std			none		none	none	none		
+102	MS Region 1	3	0	1	tb	1	0					MS			std			none		none	none	none		
+103	MS Region 2	4	0	1	tb	1	0					MS			std			none		none	none	none		
+104	Big Ten Conference West Division	5	0	0	tb	1	0					MS			std			none		none	none	none		
+105	Big Ten Conference East Division	5	1	0	tb	1	0					MS			std			none		none	none	none		
+106	MS Region 3 East Division	6	0	1	tb	1	0					MS			std			none		none	none	none		
+107	MS Region 3 West Division	6	1	1	tb	1	0					MS			std			none		none	none	none		
+108	MS Region 4	7	0	1	tb	1	0					MS			std			none		none	none	none		
+109	Mid-American Conference East Division	8	0	0	tb	1	0					MS			std			none		none	none	none		
+110	Mid-American Conference West Division	8	1	0	tb	1	0					MS			std			none		none	none	none		
+111	Mountain West Conference Mountain Division	9	0	0	tb	1	0					MS			std			none		none	none	none		
+112	Mountain West Conference West Division	9	1	0	tb	1	0					MS			std			none		none	none	none		
+113	MS Region 5	10	0	0	tb	1	0					MS			std			none		none	none	none		
+// 114	MS Region 5 South Division	10	1	0	tb	1	0					MS			std			none		none	none	none		
+115	Southeastern Conference East Division	11	0	0	tb	1	0					MS			std			none		none	none	none		
+116	Southeastern Conference West Division	11	1	0	tb	1	0					MS			std			none		none	none	none		
+117	MS Region 6 East Division	12	0	1	tb	1	0					MS			std			none		none	none	none		
+118	MS Region 6 West Division	12	1	1	tb	1	0					MS			std			none		none	none	none		
+135	MS Region 7	13	0	1	tb	1	0					MS			std			none		none	none	none		
+140	MS Region 8	14	0	1	tb	1	0					MS			std			none		none	none	none		
+141	MS Region 9	15	0	1	tb	1	0					MS			std			none		none	none	none		
+142	MS Region 10	16	0	1	tb	1	0					MS			std			none		none	none	none		
+143	MS Region 11	17	0	1	tb	1	0					MS			std			none		none	none	none		
+1000	MS State Championship			1	gm	21	20	1,3		f	Miami Gardens	MS	tm:c_win:1003	tm:c_win:1005	std			cv_wl		h_champ	v_gold	cc35	misc	ed:finals:1
+1001	MS State Quarterfinal			1	gm	19	17	1,3		qf	Pasadena	MS	tm:c_win:3103	tm:majpool_c:1	std			cv_wl	wl	h_bowl	v_bronze	cc5	new_year_bowls	ed:bowls
+1002	MS State Quarterfinal			1	gm	19	17	1,3		qf	New Orleans	MS	tm:c_win:3102	tm:majpool_c:2	std			cv_wl	wl	h_bowl	v_bronze	cc5	new_year_bowls	ed:bowls
+1003	MS State Semifinal			1	gm	20	19	1,3		sf	Atlanta	MS	tm:c_win:1004	tm:c_win:1001	std			cv_wl		h_bowl	v_silver	cc5	new_year_bowls	ed:bowls
+1004	MS State Quarterfinal			1	gm	19	17	1,3		qf	Miami Gardens	MS	tm:c_win:3101	tm:majpool_c:3	std			cv_wl	wl	h_bowl	v_bronze	cc5	new_year_bowls	ed:bowls
+1005	MS State Semifinal			1	gm	20	19	1,3		sf	Glendale	MS	tm:c_win:1006	tm:c_win:1002	std			cv_wl		h_bowl	v_silver	cc5	new_year_bowls	ed:bowls
+1006	MS State Quarterfinal			1	gm	19	17	1,3		qf	Arlington	MS	tm:c_win:3100	tm:majpool_c:4	std			cv_wl	wl	h_bowl	v_bronze	cc5	new_year_bowls	ed:bowls
+2000	MS State Championship			1	gm	21	20	2,3		f	Las Vegas	MS	tm:c_win:2004	tm:c_win:2002	std			cv_wl		h_champ	v_gold	cc35		cpy:1000:no_loc
+2001	MS State Quarterfinal			1	gm	19	17	2,3		qf	Pasadena	MS	tm:c_win:3102	tm:majpool_c:2	std			cv_wl	wl	h_bowl	v_bronze	cc5		cpy:1001
+2002	MS State Semifinal			1	gm	20	19	2,3		sf	New Orleans	MS	tm:c_win:2005	tm:c_win:2001	std			cv_wl		h_bowl	v_silver	cc5		cpy:1002
+2003	MS State Quarterfinal			1	gm	19	17	2,3		qf	Atlanta	MS	tm:c_win:3103	tm:majpool_c:1	std			cv_wl	wl	h_bowl	v_bronze	cc5		cpy:1003
+2004	MS State Semifinal			1	gm	20	19	2,3		sf	Miami Gardens	MS	tm:c_win:2006	tm:c_win:2003	std			cv_wl		h_bowl	v_silver	cc5		cpy:1004
+2005	MS State Quarterfinal			1	gm	19	17	2,3		qf	Glendale	MS	tm:c_win:3101	tm:majpool_c:3	std			cv_wl	wl	h_bowl	v_bronze	cc5		cpy:1005
+2006	MS State Quarterfinal			1	gm	19	17	2,3		qf	Arlington	MS	tm:c_win:3100	tm:majpool_c:4	std			cv_wl	wl	h_bowl	v_bronze	cc5		cpy:1006
+3000	MS State Championship			1	gm	21	20	3,3		f	New Orleans	MS	tm:c_win:3004	tm:c_win:3006	std			cv_wl		h_champ	v_gold	cc35		cpy:1000:no_loc
+3001	MS State Quarterfinal			1	gm	19	17	3,3		qf	Pasadena	MS	tm:c_win:3101	tm:majpool_c:3	std			cv_wl	wl	h_bowl	v_bronze	cc5		cpy:1001
+3002	MS State Quarterfinal			1	gm	19	17	3,3		qf	New Orleans	MS	tm:c_win:3100	tm:majpool_c:4	std			cv_wl	wl	h_bowl	v_bronze	cc5		cpy:1002
+3003	MS State Quarterfinal			1	gm	19	17	3,3		qf	Atlanta	MS	tm:c_win:3102	tm:majpool_c:2	std			cv_wl	wl	h_bowl	v_bronze	cc5		cpy:1003
+3004	MS State Semifinal			1	gm	20	19	3,3		sf	Miami Gardens	MS	tm:c_win:3002	tm:c_win:3005	std			cv_wl		h_bowl	v_silver	cc5		cpy:1004
+3005	MS State Quarterfinal			1	gm	19	17	3,3		qf	Glendale	MS	tm:c_win:3103	tm:majpool_c:1	std			cv_wl	wl	h_bowl	v_bronze	cc5		cpy:1005
+3006	MS State Semifinal			1	gm	20	19	3,3		sf	Arlington	MS	tm:c_win:3001	tm:c_win:3003	std			cv_wl		h_bowl	v_silver	cc5		cpy:1006
+3100	MS State Playoffs			1	gm	17	17			r1		MS	tm:majpool_c:12	tm:majpool_c:5	std			cv_r		h_round	none	none	misc	ed:finals:1
+3101	MS State Playoffs			1	gm	17	17			r1		MS	tm:majpool_c:11	tm:majpool_c:6	std			cv_r		h_round	none	none		cpy:3100
+3102	MS State Playoffs			1	gm	17	17			r1		MS	tm:majpool_c:10	tm:majpool_c:7	std			cv_r		h_round	none	none		cpy:3100
+3103	MS State Playoffs			1	gm	17	17			r1		MS	tm:majpool_c:9	tm:majpool_c:8	std			cv_r		h_round	none	none		cpy:3100
+3104	MS State Playoffs			0	gm	17	17			r1		MS	tm:majpool_c:20	tm:majpool_c:13	std			cv_r		h_round	none	none		cpy:3100
+3105	MS State Playoffs			0	gm	17	17			r1		MS	tm:majpool_c:19	tm:majpool_c:14	std			cv_r		h_round	none	none		cpy:3100
+3106	MS State Playoffs			0	gm	17	17			r1		MS	tm:majpool_c:18	tm:majpool_c:15	std			cv_r		h_round	none	none		cpy:3100
+3107	MS State Playoffs			0	gm	17	17			r1		MS	tm:majpool_c:17	tm:majpool_c:16	std			cv_r		h_round	none	none		cpy:3100
+3110	MS State Playoffs			0	gm	18	17			r1		MS	tm:c_win:3107	tm:majpool_c:1	std			cv_r		h_round	none	none		
+3111	MS State Playoffs			0	gm	18	17			r1		MS	tm:c_win:3106	tm:majpool_c:2	std			cv_r		h_round	none	none		
+3112	MS State Playoffs			0	gm	18	17			r1		MS	tm:c_win:3105	tm:majpool_c:3	std			cv_r		h_round	none	none		
+3113	MS State Playoffs			0	gm	18	17			r1		MS	tm:c_win:3104	tm:majpool_c:4	std			cv_r		h_round	none	none		
+3114	MS State Playoffs			0	gm	18	17			r1		MS	tm:c_win:3103	tm:majpool_c:5	std			cv_r		h_round	none	none		
+3115	MS State Playoffs			0	gm	18	17			r1		MS	tm:c_win:3102	tm:majpool_c:6	std			cv_r		h_round	none	none		
+3116	MS State Playoffs			0	gm	18	17			r1		MS	tm:c_win:3101	tm:majpool_c:7	std			cv_r		h_round	none	none		
+3117	MS State Playoffs			0	gm	18	17			r1		MS	tm:c_win:3100	tm:majpool_c:8	std			cv_r		h_round	none	none		
+// 4000	NCAA FCS Championship			1	gm	21				b	Frisco	MS	tm:best_1:24	tm:best_2:24	std			cv_wl		none	none			
+5000	Citrus Showcase			1	gm	19	17			b	Orlando	MS	tm:bowl:16	tm:bowl:17	std			cv_wl		h_bowl	v_bronze	cc10	bowls_1	ed:bowls
+5001	Alamo Showcase			1	gm	19	17			b	San Antonio	MS	tm:bowl:4	tm:bowl:-1	std			cv_wl		h_bowl	v_bronze	cc10	bowls_1	ed:bowls
+5002	Gasparilla Showcase			1	gm	17	17			b	Tampa	MS	tm:bowl:16	tm:bowl:17	std			cv_wl		h_bowl	v_bronze	cc10	bowls_1	ed:bowls
+5003	ReliaQuest Showcase			1	gm	19	17			b	Tampa	MS	tm:bowl:17	tm:bowl:16	std			cv_wl		h_bowl	v_bronze	cc10	bowls_1	ed:bowls
+5004	Holiday Showcase			1	gm	19	17			b	San Diego	MS	tm:bowl:18	tm:bowl:14	std			cv_wl		h_bowl	v_bronze	cc10	bowls_1	ed:bowls
+5005	Texas Showcase			1	gm	19	17			b	Houston	MS	tm:bowl:4	tm:bowl:17	std			cv_wl		h_bowl	v_bronze	cc10	bowls_1	ed:bowls
+5006	Las Vegas Showcase			1	gm	19	17			b	Paradise	MS	tm:bowl:-1	tm:bowl:16	std			cv_wl		h_bowl	v_bronze	cc10	bowls_1	ed:bowls
+5007	Gator Showcase			1	gm	19	17			b	Jacksonville	MS	tm:bowl:17	tm:bowl:14	std			cv_wl		h_bowl	v_bronze	cc10	bowls_1	ed:bowls
+5008	Duke's Mayo Showcase			1	gm	18	17			b	Charlotte	MS	tm:bowl:17	tm:bowl:14	std			cv_wl		h_bowl	v_bronze	cc10	bowls_1	ed:bowls
+5009	Sun Showcase			1	gm	19	17			b	El Paso	MS	tm:bowl:18	tm:bowl:14	std			cv_wl		h_bowl	v_bronze	cc10	bowls_1	ed:bowls
+5010	Music City Showcase			1	gm	19	17			b	Nashville	MS	tm:bowl:16	tm:bowl:17	std			cv_wl		h_bowl	v_bronze	cc10	bowls_1	ed:bowls
+5011	Pinstripe Showcase			1	gm	18	17			b	The Bronx	MS	tm:bowl:16	tm:bowl:14	std			cv_wl		h_bowl	v_bronze	cc10	bowls_1	ed:bowls
+5012	Liberty Showcase			1	gm	19	17			b	Memphis	MS	tm:bowl:4	tm:bowl:17	std			cv_wl		h_bowl	v_bronze	cc10	bowls_2	ed:bowls
+5013	Independence Showcase			1	gm	18	17			b	Shreveport	MS	tm:bowl:18	tm:bowl:4	std			cv_wl		h_bowl	v_bronze	cc10	bowls_2	ed:bowls
+5014	Cure Showcase			1	gm	18	17			b	Orlando	MS	tm:bowl:16	tm:bowl:4	std			cv_wl		h_bowl	v_bronze	cc10	bowls_2	ed:bowls
+5015	Guaranteed Rate Showcase			0	gm	18	17			b	Phoenix	MS	tm:bowl:4	tm:bowl:16	std			cv_wl		h_bowl	v_bronze	cc10	bowls_2	ed:bowls
+5016	Military Showcase			1	gm	18	17			b	Annapolis	MS	tm:bowl:14	tm:bowl:3	std			cv_wl		h_bowl	v_bronze	cc10	bowls_2	ed:bowls
+// 5017	CANCELLED			1	gm		17			b	CANCELLED	MS	tm:bowl:16	tm:bowl:18	std			cv_wl		h_bowl	v_bronze	none		
+5018	Quick Lane Showcase			0	gm	18	17			b	Detroit	MS	tm:bowl:16	tm:bowl:15	std			cv_wl		h_bowl	v_bronze	cc10	bowls_2	ed:bowls
+5019	Armed Forces Showcase			1	gm	18	17			b	Fort Worth	MS	tm:bowl:4	tm:bowl:-1	std			cv_wl		h_bowl	v_bronze	cc10	bowls_2	ed:bowls
+5020	Fenway Showcase			1	gm	18	17			b	Boston	MS	tm:bowl:3	tm:bowl:14	std			cv_wl		h_bowl	v_bronze	cc10	bowls_2	ed:bowls
+5021	Hawaii Showcase			1	gm	18	17			b	Honolulu	MS	tm:bowl:3	tm:bowl:13	std			cv_wl		h_bowl	v_bronze	cc10	bowls_2	ed:bowls
+5022	Birmingham Showcase			1	gm	19	17			b	Birmingham	MS	tm:bowl:3	tm:bowl:17	std			cv_wl		h_bowl	v_bronze	cc10	bowls_2	ed:bowls
+5023	First Responder Showcase			1	gm	19	17			b	University Park	MS	tm:bowl:3	tm:bowl:6	std			cv_wl		h_bowl	v_bronze	cc10	bowls_2	ed:bowls
+5024	LA Showcase			0	gm	17	17			b	Inglewood	MS	tm:bowl:13	tm:bowl:-1	std			cv_wl		h_bowl	v_bronze	cc10	bowls_2	ed:bowls
+5025	New Mexico Showcase			1	gm	18	17			b	Albuquerque	MS	tm:bowl:6	tm:bowl:13	std			cv_wl		h_bowl	v_bronze	cc10	bowls_3	ed:bowls
+5026	Camellia Showcase			0	gm	17	17			b	Montgomery	MS	tm:bowl:15	tm:bowl:12	std			cv_wl		h_bowl	v_bronze	cc10	bowls_3	ed:bowls
+5027	LendingTree Showcase			0	gm	17	17			b	Mobile	MS	tm:bowl:15	tm:bowl:12	std			cv_wl		h_bowl	v_bronze	cc10	bowls_3	ed:bowls
+5028	Bahamas Showcase			0	gm	20	17			b	Nassau	MS	tm:bowl:15	tm:bowl:6	std			cv_wl		h_bowl	v_bronze	cc10	bowls_3	ed:bowls
+5029	Famous Idaho Potato Showcase			1	gm	17	17			b	Boise	MS	tm:bowl:15	tm:bowl:13	std			cv_wl		h_bowl	v_bronze	cc10	bowls_3	ed:bowls
+5030	Arizona Showcase			1	gm	18	17			b	Tucson	MS	tm:bowl:15	tm:bowl:13	std			cv_wl		h_bowl	v_bronze	cc10	bowls_3	ed:bowls
+5031	Myrtle Beach Showcase			1	gm	17	17			b	Conway	MS	tm:bowl:3	tm:bowl:12	std			cv_wl		h_bowl	v_bronze	cc10	bowls_3	ed:bowls
+5032	New Orleans Showcase			1	gm	18	17			b	New Orleans	MS	tm:bowl:12	tm:bowl:6	std			cv_wl		h_bowl	v_bronze	cc10	bowls_3	ed:bowls
+5033	Boca Raton Showcase			1	gm	17	17			b	Boca Raton	MS	tm:bowl:15	tm:bowl:-1	std			cv_wl		h_bowl	v_bronze	cc10	bowls_3	ed:bowls
+5034	Cheez-It Showcase			0	gm	18	17			b	Orlando	MS	tm:bowl:14	tm:bowl:4	std			cv_wl		h_bowl	v_bronze	cc10	bowls_3	ed:bowls
+5035	Frisco Showcase			1	gm	18	17			b	Frisco	MS	tm:bowl:-1	tm:bowl:-1	std			cv_wl		h_bowl	v_bronze	cc10	bowls_3	ed:bowls
+5036	68 Ventures Showcase			1	gm	18	17			b	Mobile	MS	tm:bowl:15	tm:bowl:12	std			cv_wl		h_bowl	v_bronze	cc10	bowls_3	ed:bowls
+5037	Pop-Tarts Showcase			1	gm	19	17			b	Orlando	MS	tm:bowl:14	tm:bowl:4	std			cv_wl		h_bowl	v_bronze	cc10	bowls_3	ed:bowls
+5038	LA Showcase			0	gm	17	17			b	Inglewood	MS	tm:bowl:13	tm:bowl:-1	std			cv_wl		h_bowl	v_bronze	cc10	bowls_2	ed:bowls
+5039	Quick Lane Showcase			0	gm	18	17			b	Detroit	MS	tm:bowl:16	tm:bowl:15	std			cv_wl		h_bowl	v_bronze	cc10	bowls_2	ed:bowls
+5040	Camellia Showcase			1	gm	17	17			b	Montgomery	MS	tm:bowl:15	tm:bowl:12	std			cv_wl		h_bowl	v_bronze	cc10	bowls_3	ed:bowls
+5041	Puerto Rico Showcase			1	gm	18	17			b	Bayamón	MS	tm:bowl:15	tm:bowl:-1	std			cv_wl		h_bowl	v_bronze	cc10	bowls_2	ed:bowls
+5042	Frisco Football Classic			0	gm	17	17			b	Frisco	MS	tm:bowl:15	tm:bowl:6	std			cv_wl		h_bowl	v_bronze	cc10	bowls_3	ed:bowls
+5043	Cactus Showcase			1	gm	18	17			b	Tempe	MS	tm:bowl:4	tm:bowl:16	std			cv_wl		h_bowl	v_bronze	cc10	bowls_2	ed:bowls
+5044	Frisco Showcase			1	gm	17	17			b	Frisco	MS	tm:bowl:-1	tm:bowl:-1	std			cv_wl		h_bowl	v_bronze	cc10	bowls_3	ed:bowls
+5045	Poinsettia Showcase			1	gm	17	17			b	San Diego	MS	tm:bowl:-1	tm:bowl:10	std			cv_wl		h_bowl	v_bronze	cc10	bowls_2	ed:bowls
+6000	Region 1 Championship			1	gm	15	15			cc		MS	tm:best_2:3	tm:best_1:3	std	majpool_c:inc:w2		cv_w		h_confCh	v_silver	rc5	champ_games	ed:conf_champ:3
+6001	Region 8 Championship			1	gm	15	15			cc	Charlotte	MS	tm:best_1:14	tm:best_2:14	std	majpool_c:inc:w1		cv_w		h_confCh	v_silver	rc5	champ_games	ed:conf_champ:14
+6002	Region 10 Championship			1	gm	15	15			cc	Indianapolis	MS	tm:best_1:16	tm:best_2:16	std	majpool_c:inc:w1		cv_w		h_confCh	v_silver	rc5	champ_games	ed:conf_champ:16
+6003	Region 2 Championship			1	gm	15	15			cc	Arlington	MS	tm:best_1:4	tm:best_2:4	std	majpool_c:inc:w1		cv_w		h_confCh	v_silver	rc5	champ_games	ed:conf_champ:4
+6004	Region 3 Championship			1	gm	15	15			cc		MS	tm:best_1:6	tm:best_2:6	std	majpool_c:inc:w2		cv_w		h_confCh	v_silver	rc5	champ_games	ed:conf_champ:6
+6005	Region 9 Championship			1	gm	15	15			cc	Detroit	MS	tm:best_2:15	tm:best_1:15	std	majpool_c:inc:w2		cv_w		h_confCh	v_silver	rc5	champ_games	ed:conf_champ:15
+6006	Region 1 Championship			1	gm	15	15			cc		MS	tm:best_1:13	tm:best_2:13	std	majpool_c:inc:w2		cv_w		h_confCh	v_silver	rc5	champ_games	ed:conf_champ:9
+6007	Region 5 Championship			1	gm	15	13			cc	Las Vegas	MS	tm:best_2:10	tm:best_1:10	std	majpool_c:inc:w2		cv_w		h_confCh	v_silver	rc5	champ_games	ed:conf_champ:10
+6008	Region 11 Championship			1	gm	15	15			cc	Atlanta	MS	tm:best_2:17	tm:best_1:17	std	majpool_c:inc:w1		cv_w		h_confCh	v_silver	rc5	champ_games	ed:conf_champ:17
+6009	Region 6 Championship			1	gm	15	15			cc		MS	tm:best_1:12	tm:best_2:12	std	majpool_c:inc:w2		cv_w		h_confCh	v_silver	rc5	champ_games	ed:conf_champ:12
+8000	Rivalry Week			1	gm	16	15			an	Baltimore	MS	tm:teams:96	tm:teams:50	std			cv_w		h_confCh	v_bronze	rc2	misc	ed:bowls

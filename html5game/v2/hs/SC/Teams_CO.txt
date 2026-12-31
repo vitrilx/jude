@@ -1,0 +1,139 @@
+﻿uid	name	tla	conference	division	active	starting	colhelmet	colshirt	colpants	coltertiary	defense	offense	wins	losses	ties	roof	rainfall	snowfall	helmet	rival	academics	type	state	reputation
+32	Swansea	Swan	14	0	1	0	$512888	$512888	$ffd700	$ffd700	5	1	0	0	0	0	40	89	0	33	1	0	SC	y:1:0000
+33	A.C. Flora	ACF	14	0	1	0	$c8102e	$c8102e	$75aadb	$75aadb	6	6	0	0	0	0	44	2	0	148	0	0	SC	y:1:0000
+34	Dreher	Dreh	14	0	1	0	$0033a0	$0033a0	$ffffff	$ffffff	7	2	0	0	0	0	44	2	0	40	2	0	SC	y:1:0000
+35	Lancaster	Lanc	14	0	1	0	$0057b8	$0057b8	$ffd700	$ffd700	8	7	0	0	0	0	50	0	0	38	0	0	SC	y:1:0000
+36	Lugoff-Elgin	Lugo	14	0	1	0	$c8102e	$c8102e	$0057b8	$0057b8	9	3	0	0	0	0	51	1	0	142	1	0	SC	y:1:0000
+37	Richland NE	Rich	14	0	1	0	$f56600	$f56600	$0057b8	$0057b8	6	8	0	0	0	0	30	0	0	143	0	0	SC	y:1:0000
+38	Westwood	West	14	0	1	0	$c8102e	$c8102e	$000000	$000000	6	9	0	0	0	0	59	0	0	35	0	0	SC	y:1:0000
+39	Blythewood	Blyt	14	0	1	0	$002d62	$002d62	$c5b358	$c5b358	6	3	0	0	0	0	44	2	0	40	0	0	SC	y:1:0000
+40	Gray Collegia.	Gray	14	0	1	0	$000000	$000000	$ffd700	$ffd700	3	7	0	0	0	0	44	2	0	34	0	0	SC	y:1:0000
+41	Ridge View	Ridg	14	0	1	0	$512888	$512888	$c0c0c0	$c0c0c0	5	7	0	0	0	0	38	27	0	77	1	0	SC	y:1:0000
+42	Spring Valley	Spri	14	0	1	0	$00843d	$00843d	$ffd700	$ffd700	2	1	0	0	0	2	40	65	0	217	0	0	SC	y:1:0000
+43	Sumter	Sumt	14	0	1	0	$0033a0	$0033a0	$ffd700	$ffd700	5	7	0	0	0	0	43	1	0	44	1	0	SC	y:1:0000
+44	Academic Magn.	Acad	14	0	1	0	$006b3f	$006b3f	$222222	$222222	5	3	0	0	0	0	38	1	0	43	0	0	SC	y:1:0000
+45	Battery Creek	Batt	14	0	1	0	$022c66	$022c66	$c5b358	$c5b358	6	8	0	0	0	0	44	1	0	40	1	0	SC	y:1:0000
+46	T. L. Hanna	TLH	4	0	1	0	$c5b358	$c5b358	$ffffff	$ffffff	9	4	0	0	0	0	42	14	0	109	0	0	SC	y:1:0001
+47	Carolina	Caro	3	0	1	0	$002d62	$002d62	$f56600	$f56600	6	6	0	0	0	0	50	0	0	79	0	0	SC	y:1:0000
+48	Westside	West	4	0	1	0	$800000	$800000	$808080	$808080	6	6	0	0	0	0	51	0	0	89	0	0	SC	y:1:0000
+49	Crescent	Cres	3	0	1	0	$ffd700	$ffd700	$000000	$000000	6	5	0	0	0	0	46	1	0	91	0	0	SC	y:1:0000
+50	Liberty	Libe	3	0	1	0	$cc0022	$cc0022	$222222	$222222	8	4	0	0	0	0	43	13	0	96	2	Military	SC	y:1:0000
+51	Lake Marion	Lake	14	0	1	0	$00824b	$00824b	$222222	$222222	8	6	0	0	0	0	31	1	0	101	0	Religious	SC	y:1:0000
+52	Pendleton	Pend	3	0	1	0	$ffd700	$ffd700	$000000	$000000	9	6	0	0	0	0	50	0	0	56	0	0	SC	y:1:0000
+53	Berea	Bere	3	0	1	0	$00843d	$00843d	$ffd700	$ffd700	4	2	0	0	0	0	47	15	0	55	1	0	SC	y:1:0000
+54	Daniel	Dani	3	0	1	0	$75aadb	$75aadb	$ffd700	$ffd700	7	5	0	0	0	0	50	0	0	144	2	0	SC	y:1:0010
+55	Pickens	Pick	3	0	1	0	$0057b8	$0057b8	$ffffff	$ffffff	4	5	0	0	0	0	35	1	0	53	0	Religious	SC	y:1:0000
+56	Byrnes	Byrn	4	0	1	0	$0033a0	$0033a0	$808080	$808080	5	6	0	0	0	0	50	0	0	52	0	0	SC	y:1:0000
+57	Eastside	East	4	0	1	0	$0033a0	$0033a0	$ffd700	$ffd700	6	4	0	0	0	0	43	0	0	63	0	Religious	SC	y:1:0001
+58	Hillcrest	Hill	4	0	1	0	$c8102e	$c8102e	$000000	$000000	5	4	0	0	0	0	36	29	0	69	0	0	SC	y:1:0000
+59	J.L. Mann	JLM	4	0	1	0	$56a0d3	$56a0d3	$c8102e	$c8102e	6	3	0	0	0	0	36	15	0	60	0	0	SC	y:1:0000
+60	Mauldin	Maul	4	0	1	0	$f56600	$f56600	$5b3a29	$5b3a29	6	6	0	0	0	0	36	15	0	59	0	0	SC	y:1:0000
+61	Hilton Head I.	HHI	17	0	1	0	$002d62	$002d62	$75aadb	$75aadb	4	10	0	0	0	0	33	4	0	64	0	0	SC	y:1:0000
+62	Woodmont	Wood	4	0	1	0	$0033a0	$0033a0	$000000	$000000	2	2	0	0	0	0	34	4	0	61	0	0	SC	y:1:0001
+63	Chesnee	Ches	4	0	1	0	$c8880a	$c8880a	$222222	$222222	6	5	0	0	0	0	31	1	0	57	0	Religious	SC	y:1:0000
+64	Lucy Beckham	Lucy	17	0	1	0	$002d62	$002d62	$00843d	$00843d	6	8	0	0	0	0	30	0	0	61	0	0	SC	y:1:1100
+65	Clinton	Clin	4	0	1	0	$cc0022	$cc0022	$000000	$000000	6	10	0	0	0	0	24	1	0	64	0	0	SC	y:1:0010
+66	Landrum	Land	4	0	1	0	$c8102e	$c8102e	$000000	$000000	3	4	0	0	0	0	45	15	0	41	0	0	SC	y:1:0000
+67	Stratford	Stra	16	0	1	0	$c8102e	$c8102e	$000000	$000000	6	5	0	0	0	0	38	31	0	75	0	0	SC	y:1:0000
+68	Summerville	Summ	16	0	1	0	$00843d	$00843d	$ffd700	$ffd700	9	9	0	0	0	0	38	31	0	78	0	0	SC	y:1:0000
+69	West Ashley	West	16	0	1	0	$512888	$512888	$000000	$000000	5	8	0	0	0	0	36	29	0	58	0	0	SC	y:1:0000
+70	Dillon	Dill	16	0	1	0	$c8880a	$c8880a	$222222	$222222	5	5	0	0	0	0	47	17	0	74	0	0	SC	y:1:0000
+71	East Clarendon	East	16	0	1	0	$022c66	$022c66	$ffffff	$ffffff	7	7	0	0	0	0	40	50	0	76	1	0	SC	y:1:0111
+72	Lake City	Lake	16	0	1	0	$0033a0	$0033a0	$c8880a	$c8880a	4	3	0	0	0	0	40	50	0	71	0	0	SC	y:1:0001
+73	Manning	Mann	16	0	1	0	$c8880a	$c8880a	$222222	$222222	3	5	0	0	0	0	50	50	0	80	1	0	SC	y:1:0000
+74	Marlboro Coun.	Marl	16	0	1	0	$c8880a	$c8880a	$222222	$222222	5	5	0	0	0	0	32	30	0	70	0	0	SC	y:1:0000
+75	Atlantic Coll.	Atla	16	0	1	0	$008c95	$008c95	$000000	$000000	4	4	0	0	0	0	38	35	0	67	3	0	SC	y:1:0000
+76	Aynor	Ayno	16	0	1	0	$002d62	$002d62	$75aadb	$75aadb	8	10	0	0	0	0	40	20	0	71	0	0	SC	y:1:1011
+77	Crestwood	Cres	16	0	1	0	$512888	$512888	$c0c0c0	$c0c0c0	6	6	0	0	0	0	45	45	2	41	1	0	SC	y:1:1010
+78	Darlington	Darl	16	0	1	0	$512888	$512888	$c0c0c0	$c0c0c0	5	1	0	0	0	0	38	31	0	68	0	0	SC	y:1:0000
+79	Hartsville	Hart	16	0	1	0	$c8102e	$c8102e	$000000	$000000	5	1	0	0	0	0	47	25	0	47	0	0	SC	y:1:0000
+80	Lakewood	Lake	16	0	1	0	$00843d	$00843d	$ffffff	$ffffff	2	6	0	0	0	0	33	48	0	73	1	0	SC	y:1:0000
+81	Seneca	Sene	3	0	1	0	$002d62	$002d62	$c5b358	$c5b358	1	2	0	0	0	0	44	2	0	87	0	0	SC	y:1:0000
+82	Wren	Wren	6	0	1	0	$0033a0	$0033a0	$ffd700	$ffd700	6	4	0	0	0	0	50	0	0	83	0	0	SC	y:1:0000
+83	Southside	Sout	3	0	1	0	$f56600	$f56600	$000000	$000000	6	3	0	0	0	0	50	0	0	82	0	0	SC	y:1:0000
+84	Broome	Broo	12	1	1	0	$0033a0	$0033a0	$ffd700	$ffd700	5	5	0	0	0	0	60	0	0	157	0	0	SC	y:1:0000
+85	Chapman	Chap	12	0	1	0	$002d62	$002d62	$f56600	$f56600	6	3	0	0	0	0	40	13	0	88	0	0	SC	y:1:0000
+86	Gaffney	Gaff	6	0	1	0	$ffd700	$ffd700	$000000	$000000	6	3	0	0	0	0	45	2	0	94	0	0	SC	y:1:0000
+87	Walhalla	Walh	3	0	1	0	$512888	$512888	$808080	$808080	10	5	0	0	0	0	32	1	0	81	0	0	SC	y:1:0000
+88	Christ Church	Chri	12	0	1	0	$0057b8	$0057b8	$ffffff	$ffffff	8	8	0	0	0	0	39	1	0	85	0	0	SC	y:1:0000
+89	Easley	Easl	3	0	1	0	$00843d	$00843d	$ffffff	$ffffff	2	2	0	0	0	0	51	0	0	48	2	0	SC	y:1:0000
+90	Union County	Unio	12	1	1	0	$ffd700	$ffd700	$000000	$000000	6	6	0	0	0	0	55	0	0	153	0	0	SC	y:1:0000
+91	Fountain Inn	Foun	3	0	1	0	$800000	$800000	$002d62	$002d62	5	2	0	0	0	0	40	0	0	49	0	0	SC	y:1:0000
+92	River Bluff	Rive	13	0	1	0	$006b3f	$006b3f	$c5b358	$c5b358	3	6	0	0	0	0	10	1	0	98	0	0	SC	y:1:0000
+93	Greenwood	Gree	3	0	1	0	$ffd700	$ffd700	$000000	$000000	7	4	0	0	0	2	20	0	0	160	0	0	SC	y:1:0000
+94	Greenville	Gree	6	0	1	0	$c8102e	$c8102e	$ffffff	$ffffff	6	4	0	0	0	0	35	2	0	86	0	0	SC	y:1:0000
+95	Greer	Gree	6	0	1	0	$c5b358	$c5b358	$000000	$000000	6	4	0	0	0	0	35	2	0	166	0	Religious	SC	y:1:0000
+96	Laurens	Laur	3	0	1	0	$00843d	$00843d	$ffd700	$ffd700	4	4	0	0	0	0	40	25	0	50	2	Military	SC	y:1:0000
+97	Mountain View.	MVP	4	0	1	0	$008080	$008080	$f56600	$f56600	6	6	0	0	0	0	30	35	0	135	2	Religious	SC	y:1:0000
+98	Riverside	Rive	6	0	1	0	$c8102e	$c8102e	$0033a0	$0033a0	3	4	0	0	0	0	10	1	0	120	0	0	SC	y:1:0000
+99	Northwestern	Nort	7	0	1	0	$512888	$512888	$ffd700	$ffd700	10	8	0	0	0	0	38	35	0	100	2	Religious	SC	y:1:1000
+100	Rock Hill	Rock	7	0	1	0	$73000a	$73000a	$000000	$000000	9	4	0	0	0	0	40	30	0	99	0	0	SC	y:1:0000
+101	Hanahan	Hana	15	0	1	0	$f56600	$f56600	$0057b8	$0057b8	1	2	0	0	0	0	40	30	0	51	0	0	SC	y:1:0000
+102	N. Charleston	Nort	15	0	1	0	$0057b8	$0057b8	$ffd700	$ffd700	3	3	0	0	0	0	40	45	0	108	0	0	SC	y:1:0000
+103	Oceanside Col.	Ocea	15	0	1	0	$00b7eb	$00b7eb	$000000	$000000	1	3	0	0	0	0	42	21	0	110	0	0	SC	y:1:0000
+104	Aiken	Aike	15	0	1	0	$00843d	$00843d	$ffd700	$ffd700	4	4	0	0	0	0	38	29	0	112	0	0	SC	y:1:0000
+105	Fox Creek	Fox	15	0	1	0	$c8102e	$c8102e	$000000	$000000	4	7	0	0	0	0	40	89	0	178	0	0	SC	y:1:0000
+106	Irmo	Irmo	15	0	1	0	$eaaa00	$eaaa00	$000000	$000000	4	5	0	0	0	0	40	35	0	113	0	0	SC	y:1:0000
+107	Midland Valley	Midl	15	0	1	0	$0057b8	$0057b8	$f56600	$f56600	6	3	0	0	0	0	39	32	0	106	0	0	SC	y:1:0000
+108	North Augusta	Nort	15	0	1	0	$ffd700	$ffd700	$000000	$000000	4	4	0	0	0	0	38	19	0	102	0	0	SC	y:1:0000
+109	South Aiken	Sout	15	0	1	0	$73000a	$73000a	$ffd700	$ffd700	5	7	0	0	0	0	40	15	0	111	0	0	SC	y:1:0000
+110	White Knoll	Whit	13	0	1	0	$73000a	$73000a	$c0c0c0	$c0c0c0	3	5	0	0	0	0	38	35	0	103	0	0	SC	y:1:0000
+111	Ashley Ridge	Ashl	15	0	1	0	$c41e3a	$c41e3a	$ffd700	$ffd700	6	5	0	0	0	0	40	16	0	109	0	0	SC	y:1:0000
+112	Fort Dorchest.	Fort	15	0	1	0	$c8102e	$c8102e	$0057b8	$0057b8	7	9	0	0	0	0	38	29	0	104	0	0	SC	y:1:0000
+113	James Island	Jame	15	0	1	0	$0057b8	$0057b8	$f56600	$f56600	4	7	0	0	0	0	41	35	0	106	0	0	SC	y:1:0000
+114	American Lead.	ALA	13	0	1	0	$cc0022	$cc0022	$ffffff	$ffffff	6	1	0	0	0	0	14	67	0	116	0	Military	SC	y:1:0000
+115	Spartanburg	Spar	10	0	1	0	$002d62	$002d62	$ffd700	$ffd700	5	6	0	0	0	0	40	35	0	121	0	0	SC	y:1:1000
+116	Andrew Jackson	Andr	10	0	1	0	$cc4e10	$cc4e10	$ffffff	$ffffff	4	2	0	0	0	0	15	67	0	114	0	0	SC	y:1:0000
+117	Chester	Ches	10	0	1	0	$002d62	$002d62	$c8102e	$c8102e	4	8	0	0	0	0	15	0	0	122	0	0	SC	y:1:0000
+118	Orangeburg	Oran	13	0	1	0	$8f0018	$8f0018	$d5350b	$d5350b	6	4	0	0	0	0	39	0	0	162	0	0	SC	y:1:0000
+119	Pelion	Peli	13	0	1	0	$8f0018	$8f0018	$ffffff	$ffffff	4	4	0	0	0	0	15	10	0	123	0	0	SC	y:1:0000
+120	Airport	Airp	13	0	1	0	$0057b8	$0057b8	$808080	$808080	5	7	0	0	0	0	13	10	0	98	0	0	SC	y:1:0000
+121	Columbia	Colu	10	0	1	0	$8f0018	$8f0018	$c8880a	$c8880a	5	9	0	0	0	0	16	0	0	115	0	0	SC	y:1:0000
+122	Brookland	Broo	13	0	1	0	$800000	$800000	$000000	$000000	6	3	0	0	0	0	24	0	0	117	0	0	SC	y:1:0000
+123	Camden	Camd	13	0	1	0	$ffd700	$ffd700	$000000	$000000	9	3	0	0	0	2	5	0	0	119	0	0	SC	y:1:0000
+124	Keenan	Keen	10	0	1	0	$0033a0	$0033a0	$c8880a	$c8880a	6	3	0	0	0	0	35	30	0	135	0	0	SC	y:1:0000
+125	Gilbert	Gilb	13	0	1	0	$c8102e	$c8102e	$000000	$000000	3	6	0	0	0	0	17	71	0	116	0	0	SC	y:1:0000
+126	Belton	BHP	4	0	1	0	$0057b8	$0057b8	$c8102e	$c8102e	6	8	0	0	0	0	4	0	0	127	1	0	SC	y:1:0000
+127	Emerald	Emer	4	0	1	0	$512888	$512888	$ffd700	$ffd700	6	7	0	0	0	0	4	0	0	126	0	0	SC	y:1:1000
+128	Bishop England	Bish	14	0	1	0	$00843d	$00843d	$ffffff	$ffffff	4	4	0	0	0	0	20	0	0	132	2	0	SC	y:1:0000
+129	Palmetto	Palm	4	0	1	0	$c8102e	$c8102e	$808080	$808080	4	3	0	0	0	0	25	65	0	116	1	0	SC	y:1:0000
+130	Loris	Lori	16	0	1	0	$0033a0	$0033a0	$ffd700	$ffd700	9	9	0	0	0	0	50	5	0	131	0	0	SC	y:1:1100
+131	Mid-Carolina	Mid	10	0	1	0	$cc0022	$cc0022	$222222	$222222	3	3	0	0	0	0	50	5	0	130	0	0	SC	y:1:0000
+132	Georgetown	Geor	14	0	1	0	$002d62	$002d62	$808080	$808080	3	4	0	0	0	0	20	0	0	128	3	0	SC	y:1:0000
+133	Beaufort	Beau	16	0	1	0	$00843d	$00843d	$ffffff	$ffffff	4	3	0	0	0	0	16	0	0	134	1	0	SC	y:1:0000
+134	Bluffton	Bluf	16	0	1	0	$00843d	$00843d	$000000	$000000	10	6	0	0	0	0	16	0	0	133	0	0	SC	y:1:0000
+135	Powdersville	Powd	4	0	1	0	$c8102e	$c8102e	$0057b8	$0057b8	9	6	0	0	0	0	26	40	0	97	0	0	SC	y:1:0000
+136	Colleton Coun.	Coll	16	0	1	0	$002d62	$002d62	$c0c0c0	$c0c0c0	7	8	0	0	0	0	67	1	0	137	1	0	SC	y:1:0100
+137	Newberry	Newb	10	0	1	0	$022c66	$022c66	$046dff	$046dff	5	7	0	0	0	0	20	40	0	136	0	0	SC	y:1:0000
+138	May River	May	17	0	1	0	$0033a0	$0033a0	$000000	$000000	5	7	0	0	0	0	45	3	0	140	0	0	SC	y:1:0111
+139	Berkeley	Berk	17	0	1	0	$0033a0	$0033a0	$c5b358	$c5b358	9	2	0	0	0	0	36	10	0	144	0	0	SC	y:1:0000
+140	Cane Bay	Cane	17	0	1	0	$0057b8	$0057b8	$000000	$000000	4	7	0	0	0	0	41	1	0	138	0	0	SC	y:1:0000
+141	Carolina Fore.	Caro	17	0	1	0	$800020	$800020	$c0c0c0	$c0c0c0	5	4	0	0	0	0	47	0	0	142	0	0	SC	y:1:0000
+142	Goose Creek	Goos	17	0	1	0	$ffd700	$ffd700	$000000	$000000	6	7	0	0	0	0	45	2	0	141	0	0	SC	y:1:1111
+143	Socastee	Soca	17	0	1	0	$ffd700	$ffd700	$000000	$000000	4	5	0	0	0	0	34	14	0	37	0	0	SC	y:1:0000
+144	Wando	Wand	17	0	1	0	$c41e3a	$c41e3a	$000000	$000000	4	7	0	0	0	0	60	0	0	138	0	0	SC	y:1:0000
+145	Conway	Conw	17	0	1	0	$006b3f	$006b3f	$ffd700	$ffd700	4	3	0	0	0	0	30	0	0	147	0	0	SC	y:1:0000
+146	Myrtle Beach	Myrt	17	0	1	0	$00843d	$00843d	$ffd700	$ffd700	6	9	0	0	0	0	34	8	0	139	0	0	SC	y:1:0100
+147	N. Myrtle Bea.	NMB	17	0	1	0	$0057b8	$0057b8	$ffd700	$ffd700	9	6	0	0	0	0	30	0	0	145	0	0	SC	y:1:0100
+148	South Florence	Sout	17	0	1	0	$75aadb	$75aadb	$ffd700	$ffd700	4	6	0	0	0	0	28	5	0	33	0	0	SC	y:1:0000
+149	St. James	St	17	0	1	0	$0057b8	$0057b8	$ffffff	$ffffff	8	5	0	0	0	0	43	3	0	151	0	0	SC	y:1:0010
+150	West Florence	West	17	0	1	0	$00843d	$00843d	$ffd700	$ffd700	8	7	0	0	0	0	41	0	0	64	0	0	SC	y:1:0000
+151	Wilson	Wils	17	0	1	0	$512888	$512888	$ffd700	$ffd700	10	5	0	0	0	0	45	2	0	149	2	0	SC	y:1:0000
+152	Catawba Ridge	Cata	12	0	1	0	$00843d	$00843d	$ffd700	$ffd700	4	4	0	0	0	0	40	25	0	155	0	0	SC	y:1:0000
+153	Clover	Clov	12	1	1	0	$0057b8	$0057b8	$808080	$808080	4	3	0	0	0	0	40	10	0	90	0	0	SC	y:1:0000
+154	Indian Land	Indi	12	0	1	0	$0033a0	$0033a0	$cfb53b	$cfb53b	3	2	0	0	0	0	27	1	0	156	0	0	SC	y:1:0000
+155	Lake Wylie	Lake	12	0	1	0	$75aadb	$75aadb	$ffd700	$ffd700	6	1	0	0	0	0	48	1	0	152	0	0	SC	y:1:0000
+156	Nation Ford	Nati	12	0	1	0	$c8102e	$c8102e	$000000	$000000	4	1	0	0	0	0	51	1	0	154	0	0	SC	y:1:0000
+157	South Pointe	Sout	12	1	1	0	$c8102e	$c8102e	$c0c0c0	$c0c0c0	4	3	0	0	0	0	54	0	0	158	0	0	SC	y:1:0000
+158	York	York	12	1	1	0	$808080	$808080	$000000	$000000	4	4	0	0	0	0	44	0	0	157	0	0	SC	y:1:0000
+159	Chapin	Chap	12	1	1	0	$75aadb	$75aadb	$002d62	$002d62	5	4	0	0	0	0	54	0	0	161	0	0	SC	y:1:0000
+160	Blue Ridge	Blue	10	0	1	0	$c8102e	$c8102e	$000000	$000000	9	5	0	0	0	0	39	1	0	93	0	0	SC	y:1:0000
+161	Dutch Fork	Dutc	12	1	1	0	$00843d	$00843d	$c0c0c0	$c0c0c0	2	5	0	0	0	0	39	1	0	159	0	0	SC	y:1:0000
+162	Lexington	Lexi	12	0	1	0	$0033a0	$0033a0	$ffd700	$ffd700	8	9	0	0	0	0	21	1	0	118	0	0	SC	y:1:0001
+166	Travelers Rest	Trav	6	0	1	0	$0057b8	$0057b8	$ffd700	$ffd700	6	4	0	0	0	0	24	0	0	95	0	0	SC	y:1:0000
+167	Wade Hampton	Wade	6	0	1	0	$c8102e	$c8102e	$808080	$808080	6	4	0	0	0	0	24	0	0	188	0	0	SC	y:1:0000
+178	R.B. Stall	RBS	15	0	1	0	$56a0d3	$56a0d3	$002d62	$002d62	8	7	0	0	0	0	10	0	0	105	0	0	SC	y:1:0010
+188	Boiling Sprin.	Boil	6	0	1	0	$c8102e	$c8102e	$000000	$000000	6	3	0	0	0	0	29	2	0	167	1	0	SC	y:1:0000
+215	Dorman	Dorm	6	0	1	0	$002d62	$002d62	$75aadb	$75aadb	6	3	0	0	0	0	27	20	0	287	0	0	SC	y:1:0000
+217	Lower Richland	Lowe	13	0	1	0	$c5b358	$c5b358	$000000	$000000	10	10	0	0	0	2	24	0	0	42	0	0	SC	y:1:1111
+287	Fort Mill	Fort	6	0	1	0	$0057b8	$0057b8	$ffd700	$ffd700	4	1	0	0	0	0	24	0	0	215	0	0	SC	y:1:0001

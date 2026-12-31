@@ -1,0 +1,18 @@
+﻿uid	name	tla	div_0_name	div_1_name	tier	divisions	active	real_life_tier_name	real_life_name	prestige	completion
+2	Atlantic Coast Conference	ACC	A	C	1	2	0	FBS	Atlantic Coast Conference	3	champ
+3	American Athletic Conference	AAC	American	Not Used	1	1	1	FBS	American Athletic Conference	2	champ
+4	Big 12 Conference	B12	C12	Not Used	1	1	1	FBS	Big 12 Conference	3	champ
+5	Big Ten Conference	B1G	West	East	1	2	0	FBS	Big Ten Conference	3	champ
+6	Conference USA	CUSA	East	West	1	1	1	FBS	Conference USA	2	champ
+7	FBS Independents	IND	Independents	Not Used	1	1	1	FBS	FBS Independents	0	no_completion
+8	Mid-American Conference	MAC	East	West	1	2	0	FBS	Mid-American Conference	2	champ
+9	Mountain West Conference	MWC	East	West	1	2	0	FBS	Mountain West Conference	2	champ
+10	Pac-12 Conference	P12	Pacific	Not Used	1	1	1	FBS	Pac-12 Conference	2	champ
+11	Southeastern Conference	SEC	East	West	1	2	0	FBS	Southeastern Conference	3	champ
+12	Sun Belt Conference	SBC	East	West	1	2	1	FBS	Sun Belt Conference	2	champ
+13	Mountain West Conference	MWC	Mountain	Not Used	1	1	1	FBS	Mountain West Conference	2	champ
+14	Atlantic Coast Conference	ACC	Atlantic	Not Used	1	1	1	FBS	Atlantic Coast Conference	3	champ
+15	Mid-American Conference	MAC	Midwest	Not Used	1	1	1	FBS	Mid-American Conference	2	champ
+16	Big Ten Conference	B1G	Large X	Not Used	1	1	1	FBS	Big Ten Conference	3	champ
+17	Southeastern Conference	SEC	East South	Not Used	1	1	1	FBS	Southeastern Conference	3	champ
+//18	Pac-12 Conference	P12	Pacific	Not Used	1	1	1	FBS	Pac-12 Conference	0	no_completion

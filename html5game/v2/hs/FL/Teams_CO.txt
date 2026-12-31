@@ -1,0 +1,139 @@
+﻿uid	name	tla	conference	division	active	starting	colhelmet	colshirt	colpants	coltertiary	defense	offense	wins	losses	ties	roof	rainfall	snowfall	helmet	rival	academics	type	state	reputation
+32	Mandarin	Mand	14	0	1	0	$006341	$006341	$f56600	$f56600	5	1	0	0	0	0	40	89	0	33	1	0	FL	y:1:0000
+33	Nease	Neas	14	0	1	0	$ffd700	$ffd700	$00843d	$00843d	6	6	0	0	0	0	44	2	0	148	0	0	FL	y:1:0000
+34	Ponte Vedra	Pont	14	0	1	0	$72a7d2	$72a7d2	$cccccc	$cccccc	7	2	0	0	0	0	44	2	0	40	2	0	FL	y:1:0000
+35	DeLand	DeLa	14	0	1	0	$00843d	$00843d	$ffd700	$ffd700	8	7	0	0	0	0	50	0	0	38	0	0	FL	y:1:0000
+36	Mainland	Main	14	0	1	0	$003da5	$003da5	$ffd700	$ffd700	9	3	0	0	0	0	51	1	0	142	1	0	FL	y:1:0000
+37	Spruce Creek	Spru	14	0	1	0	$f56600	$f56600	$000000	$000000	6	8	0	0	0	0	30	0	0	143	0	0	FL	y:1:0000
+38	University	Univ	14	0	1	0	$f56600	$f56600	$ffffff	$ffffff	6	9	0	0	0	0	59	0	0	35	0	0	FL	y:1:0000
+39	Buchholz	Buch	14	0	1	0	$c5b358	$c5b358	$000000	$000000	6	3	0	0	0	0	44	2	0	40	0	0	FL	y:1:0000
+40	Forest	Fore	14	0	1	0	$008000	$008000	$ffd700	$ffd700	3	7	0	0	0	0	44	2	0	34	0	0	FL	y:1:0000
+41	Matanzas	Mata	14	0	1	0	$003da5	$003da5	$c0c0c0	$c0c0c0	5	7	0	0	0	0	38	27	0	77	1	0	FL	y:1:0000
+42	Oakleaf	Oakl	14	0	1	0	$ffd700	$ffd700	$000000	$000000	2	1	0	0	0	2	40	65	0	217	0	0	FL	y:1:0000
+43	Apopka	Apop	14	0	1	0	$0033a0	$0033a0	$ffffff	$ffffff	5	7	0	0	0	0	43	1	0	44	1	0	FL	y:1:0000
+44	Lake Brantley	Lake	14	0	1	0	$003da5	$003da5	$c8102e	$c8102e	5	3	0	0	0	0	38	1	0	43	0	0	FL	y:1:0000
+45	Lake Mary	Lake	14	0	1	0	$cc0022	$cc0022	$ffffff	$ffffff	6	8	0	0	0	0	44	1	0	40	1	0	FL	y:1:0000
+46	Lennard	Lenn	4	0	1	0	$582c83	$582c83	$ffd700	$ffd700	9	4	0	0	0	0	42	14	0	109	0	0	FL	y:1:0001
+47	Crestview	Cres	3	0	1	0	$c8102e	$c8102e	$ffffff	$ffffff	6	6	0	0	0	0	50	0	0	79	0	0	FL	y:1:0000
+48	Newsome	News	4	0	1	0	$0000ff	$0000ff	$66ccff	$66ccff	6	6	0	0	0	0	51	0	0	89	0	0	FL	y:1:0000
+49	Navarre	Nava	3	0	1	0	$800000	$800000	$000000	$000000	6	5	0	0	0	0	46	1	0	91	0	0	FL	y:1:0000
+50	Niceville	Nice	3	0	1	0	$800000	$800000	$ffffff	$ffffff	8	4	0	0	0	0	43	13	0	96	2	Military	FL	y:1:0000
+51	Seminole	Semi	14	0	1	0	$f56600	$f56600	$000000	$000000	8	6	0	0	0	0	31	1	0	101	0	Religious	FL	y:1:0000
+52	Pace	Pace	3	0	1	0	$c8102e	$c8102e	$ffffff	$ffffff	9	6	0	0	0	0	50	0	0	56	0	0	FL	y:1:0000
+53	Atlantic Coast	Atla	3	0	1	0	$bf5700	$bf5700	$000000	$000000	4	2	0	0	0	0	47	15	0	55	1	0	FL	y:1:0000
+54	Creekside	Cree	3	0	1	0	$c8102e	$c8102e	$000000	$000000	7	5	0	0	0	0	50	0	0	144	2	0	FL	y:1:0010
+55	First Coast	Firs	3	0	1	0	$003da5	$003da5	$000000	$000000	4	5	0	0	0	0	35	1	0	53	0	Religious	FL	y:1:0000
+56	Plant City	Plan	4	0	1	0	$f56600	$f56600	$008c95	$008c95	5	6	0	0	0	0	50	0	0	52	0	0	FL	y:1:0000
+57	Riverview	Rive	4	0	1	0	$0033a0	$0033a0	$000000	$000000	6	4	0	0	0	0	43	0	0	63	0	Religious	FL	y:1:0001
+58	Cape Coral	Cape	4	0	1	0	$f56600	$f56600	$0033a0	$0033a0	5	4	0	0	0	0	36	29	0	69	0	0	FL	y:1:0000
+59	Charlotte	Char	4	0	1	0	$ffd700	$ffd700	$0033a0	$0033a0	6	3	0	0	0	0	36	15	0	60	0	0	FL	y:1:0000
+60	E. Lee County	ELC	4	0	1	0	$008c95	$008c95	$000000	$000000	6	6	0	0	0	0	36	15	0	59	0	0	FL	y:1:0000
+61	Largo	Larg	17	0	1	0	$ffb81c	$ffb81c	$0033a0	$0033a0	4	10	0	0	0	0	33	4	0	64	0	0	FL	y:1:0000
+62	Immokalee	Immo	4	0	1	0	$c8102e	$c8102e	$ffffff	$ffffff	2	2	0	0	0	0	34	4	0	61	0	0	FL	y:1:0001
+63	N. Fort Myers	NFM	4	0	1	0	$cc0022	$cc0022	$ffffff	$ffffff	6	5	0	0	0	0	31	1	0	57	0	Religious	FL	y:1:0000
+64	Mitchell	Mitc	17	0	1	0	$c5b358	$c5b358	$000000	$000000	6	8	0	0	0	0	30	0	0	61	0	0	FL	y:1:1100
+65	Alonso	Alon	4	0	1	0	$002d62	$002d62	$c5b358	$c5b358	6	10	0	0	0	0	24	1	0	64	0	0	FL	y:1:0010
+66	George Steinb.	Geor	4	0	1	0	$002d62	$002d62	$ffd700	$ffd700	3	4	0	0	0	0	45	15	0	41	0	0	FL	y:1:0000
+67	Tohopekaliga	Toho	16	0	1	0	$002d62	$002d62	$f56600	$f56600	6	5	0	0	0	0	38	31	0	75	0	0	FL	y:1:0000
+68	Auburndale	Aubu	16	0	1	0	$0033a0	$0033a0	$ffd700	$ffd700	9	9	0	0	0	0	38	31	0	78	0	0	FL	y:1:0000
+69	Bartow	Bart	16	0	1	0	$003da5	$003da5	$f56600	$f56600	5	8	0	0	0	0	36	29	0	58	0	0	FL	y:1:0000
+70	Lake Gibson	Lake	16	0	1	0	$73000a	$73000a	$ffd700	$ffd700	5	5	0	0	0	0	47	17	0	74	0	0	FL	y:1:0000
+71	Lakeland	Lake	16	0	1	0	$f56600	$f56600	$000000	$000000	7	7	0	0	0	0	40	50	0	76	1	0	FL	y:1:0111
+72	Osceola	Osce	16	0	1	0	$ffd700	$ffd700	$0033a0	$0033a0	4	3	0	0	0	0	40	50	0	71	0	0	FL	y:1:0001
+73	Dr. Phillips	Dr	16	0	1	0	$7bafd4	$7bafd4	$002d62	$002d62	3	5	0	0	0	0	50	50	0	80	1	0	FL	y:1:0000
+74	Edgewater	Edge	16	0	1	0	$c8102e	$c8102e	$ffffff	$ffffff	5	5	0	0	0	0	32	30	0	70	0	0	FL	y:1:0000
+75	Olympia	Olym	16	0	1	0	$000000	$000000	$c0c0c0	$c0c0c0	4	4	0	0	0	0	38	35	0	67	3	0	FL	y:1:0000
+76	West Orange	West	16	0	1	0	$003da5	$003da5	$f56600	$f56600	8	10	0	0	0	0	40	20	0	71	0	0	FL	y:1:1011
+77	Cypress Creek	Cypr	16	0	1	0	$00843d	$00843d	$ffcd00	$ffcd00	6	6	0	0	0	0	45	45	2	41	1	0	FL	y:1:1010
+78	Land O Lakes	LOL	16	0	1	0	$003da5	$003da5	$ffd700	$ffd700	5	1	0	0	0	0	38	31	0	68	0	0	FL	y:1:0000
+79	Celebration	Cele	16	0	1	0	$582c83	$582c83	$c0c0c0	$c0c0c0	5	1	0	0	0	0	47	25	0	47	0	0	FL	y:1:0000
+80	East Ridge	East	16	0	1	0	$c5b358	$c5b358	$000000	$000000	2	6	0	0	0	0	33	48	0	73	1	0	FL	y:1:0000
+81	Flagler Palm.	FPC	3	0	1	0	$00843d	$00843d	$ffffff	$ffffff	1	2	0	0	0	0	44	2	0	87	0	0	FL	y:1:0000
+82	Lakewood Ranch	Lake	6	0	1	0	$006341	$006341	$000000	$000000	6	4	0	0	0	0	50	0	0	83	0	0	FL	y:1:0000
+83	Sandalwood	Sand	3	0	1	0	$002d62	$002d62	$ffd700	$ffd700	6	3	0	0	0	0	50	0	0	82	0	0	FL	y:1:0000
+84	Nova	Nova	12	1	1	0	$006341	$006341	$ffd700	$ffd700	5	5	0	0	0	0	60	0	0	157	0	0	FL	y:1:0000
+85	Park Vista	Park	12	0	1	0	$0033a0	$0033a0	$000000	$000000	6	3	0	0	0	0	40	13	0	88	0	0	FL	y:1:0000
+86	Lehigh	Lehi	6	0	1	0	$002d62	$002d62	$ffd700	$ffd700	6	3	0	0	0	0	45	2	0	94	0	0	FL	y:1:0000
+87	Tocoi Creek	Toco	3	0	1	0	$f56600	$f56600	$808080	$808080	10	5	0	0	0	0	32	1	0	81	0	0	FL	y:1:0000
+88	S. Plantation	Sout	12	0	1	0	$ffd700	$ffd700	$582c83	$582c83	8	8	0	0	0	0	39	1	0	85	0	0	FL	y:1:0000
+89	Manatee	Mana	3	0	1	0	$c8102e	$c8102e	$003da5	$003da5	2	2	0	0	0	0	51	0	0	48	2	0	FL	y:1:0000
+90	Spanish River	Span	12	1	1	0	$002d62	$002d62	$c0c0c0	$c0c0c0	6	6	0	0	0	0	55	0	0	153	0	0	FL	y:1:0000
+91	Palmetto	Palm	3	0	1	0	$c8102e	$c8102e	$000000	$000000	5	2	0	0	0	0	40	0	0	49	0	0	FL	y:1:0000
+92	Miami Southri.	Miam	13	0	1	0	$c8102e	$c8102e	$000000	$000000	3	6	0	0	0	0	10	1	0	98	0	0	FL	y:1:0000
+93	Parrish Commu.	Parr	3	0	1	0	$002d62	$002d62	$c0c0c0	$c0c0c0	7	4	0	0	0	2	20	0	0	160	0	0	FL	y:1:0000
+94	North Port	Nort	6	0	1	0	$002d62	$002d62	$c0c0c0	$c0c0c0	6	4	0	0	0	0	35	2	0	86	0	0	FL	y:1:0000
+95	Riverview Sar	Rive	6	0	1	0	$800000	$800000	$ffffff	$ffffff	6	4	0	0	0	0	35	2	0	166	0	Religious	FL	y:1:0000
+96	Durant	Dura	3	0	1	0	$002d62	$002d62	$c5b358	$c5b358	4	4	0	0	0	0	40	25	0	50	2	Military	FL	y:1:0000
+97	Palm Harbor U.	PHU	4	0	1	0	$002d62	$002d62	$9d2235	$9d2235	6	6	0	0	0	0	30	35	0	135	2	Religious	FL	y:1:0000
+98	Sarasota	Sara	6	0	1	0	$f56600	$f56600	$000000	$000000	3	4	0	0	0	0	10	1	0	120	0	0	FL	y:1:0000
+99	Jupiter	Jupi	7	0	1	0	$00843d	$00843d	$ffd700	$ffd700	10	8	0	0	0	0	38	35	0	100	2	Religious	FL	y:1:1000
+100	Palm Beach Ce.	PBC	7	0	1	0	$8a8d8f	$8a8d8f	$000000	$000000	9	4	0	0	0	0	40	30	0	99	0	0	FL	y:1:0000
+101	Boone	Boon	15	0	1	0	$f56600	$f56600	$ffffff	$ffffff	1	2	0	0	0	0	40	30	0	51	0	0	FL	y:1:0000
+102	Hagerty	Hage	15	0	1	0	$9bcbeb	$9bcbeb	$000000	$000000	3	3	0	0	0	0	40	45	0	108	0	0	FL	y:1:0000
+103	Timber Creek	Timb	15	0	1	0	$582c83	$582c83	$000000	$000000	1	3	0	0	0	0	42	21	0	110	0	0	FL	y:1:0000
+104	Winter Park	Wint	15	0	1	0	$f56600	$f56600	$000000	$000000	4	4	0	0	0	0	38	29	0	112	0	0	FL	y:1:0000
+105	East River	East	15	0	1	0	$c8102e	$c8102e	$c0c0c0	$c0c0c0	4	7	0	0	0	0	40	89	0	178	0	0	FL	y:1:0000
+106	Lake Howell	Lake	15	0	1	0	$002d62	$002d62	$c0c0c0	$c0c0c0	4	5	0	0	0	0	40	35	0	113	0	0	FL	y:1:0000
+107	Lyman	Lyma	15	0	1	0	$003da5	$003da5	$ffd700	$ffd700	6	3	0	0	0	0	39	32	0	106	0	0	FL	y:1:0000
+108	Melbourne	Melb	15	0	1	0	$00843d	$00843d	$ffffff	$ffffff	4	4	0	0	0	0	38	19	0	102	0	0	FL	y:1:0000
+109	Oviedo	Ovie	15	0	1	0	$f56600	$f56600	$000000	$000000	5	7	0	0	0	0	40	15	0	111	0	0	FL	y:1:0000
+110	Columbus	Colu	13	0	1	0	$002d62	$002d62	$ffffff	$ffffff	3	5	0	0	0	0	38	35	0	103	0	0	FL	y:1:0000
+111	Gateway	Gate	15	0	1	0	$000000	$000000	$c0c0c0	$c0c0c0	6	5	0	0	0	0	40	16	0	109	0	0	FL	y:1:0000
+112	Harmony	Harm	15	0	1	0	$003da5	$003da5	$bf5700	$bf5700	7	9	0	0	0	0	38	29	0	104	0	0	FL	y:1:0000
+113	Lake Nona	Lake	15	0	1	0	$002d62	$002d62	$c0c0c0	$c0c0c0	4	7	0	0	0	0	41	35	0	106	0	0	FL	y:1:0000
+114	Coral Gables	Cora	13	0	1	0	$9e1b32	$9e1b32	$808080	$808080	6	1	0	0	0	0	14	67	0	116	0	Military	FL	y:1:0000
+115	Palm Beach La.	PBL	10	0	1	0	$800000	$800000	$ffffff	$ffffff	5	6	0	0	0	0	40	35	0	121	0	0	FL	y:1:1000
+116	Santaluces	Sant	10	0	1	0	$c8102e	$c8102e	$000000	$000000	4	2	0	0	0	0	15	67	0	114	0	0	FL	y:1:0000
+117	Wellington	Well	10	0	1	0	$0033a0	$0033a0	$c0c0c0	$c0c0c0	4	8	0	0	0	0	15	0	0	122	0	0	FL	y:1:0000
+118	Homestead	Home	13	0	1	0	$003da5	$003da5	$f56600	$f56600	6	4	0	0	0	0	39	0	0	162	0	0	FL	y:1:0000
+119	Miami Palmetto	Miam	13	0	1	0	$9bcbeb	$9bcbeb	$002d62	$002d62	4	4	0	0	0	0	15	10	0	123	0	0	FL	y:1:0000
+120	South Dade	Sout	13	0	1	0	$0033a0	$0033a0	$000000	$000000	5	7	0	0	0	0	13	10	0	98	0	0	FL	y:1:0000
+121	Boyd Anderson	Boyd	10	0	1	0	$f56600	$f56600	$000000	$000000	5	9	0	0	0	0	16	0	0	115	0	0	FL	y:1:0000
+122	SW Miami	Sout	13	0	1	0	$582c83	$582c83	$ffffff	$ffffff	6	3	0	0	0	0	24	0	0	117	0	0	FL	y:1:0000
+123	Bartram Trail	Bart	13	0	1	0	$0033a0	$0033a0	$000000	$000000	9	3	0	0	0	2	5	0	0	119	0	0	FL	y:1:0000
+124	Coconut Creek	Coco	10	0	1	0	$73000a	$73000a	$ffd700	$ffd700	6	3	0	0	0	0	35	30	0	135	0	0	FL	y:1:0000
+125	Beachside	Beac	13	0	1	0	$002d62	$002d62	$78be20	$78be20	3	6	0	0	0	0	17	71	0	116	0	0	FL	y:1:0000
+126	Strawberry Cr.	Stra	4	0	1	0	$c8102e	$c8102e	$000000	$000000	6	8	0	0	0	0	4	0	0	127	1	0	FL	y:1:0000
+127	Dwyer	Dwye	4	0	1	0	$002d62	$002d62	$800020	$800020	6	7	0	0	0	0	4	0	0	126	0	0	FL	y:1:1000
+128	Evans	Evan	14	0	1	0	$00843d	$00843d	$ffffff	$ffffff	4	4	0	0	0	0	20	0	0	132	2	0	FL	y:1:0000
+129	Martin County	Mart	4	0	1	0	$ffd700	$ffd700	$0033a0	$0033a0	4	3	0	0	0	0	25	65	0	116	1	0	FL	y:1:0000
+130	Horizon	Hori	16	0	1	0	$582c83	$582c83	$f56600	$f56600	9	9	0	0	0	0	50	5	0	131	0	0	FL	y:1:1100
+131	Piper	Pipe	10	0	1	0	$f56600	$f56600	$5c4033	$5c4033	3	3	0	0	0	0	50	5	0	130	0	0	FL	y:1:0000
+132	Lake Minneola	Lake	14	0	1	0	$154734	$154734	$ffd700	$ffd700	3	4	0	0	0	0	20	0	0	128	3	0	FL	y:1:0000
+133	Ocoee	Ocoe	16	0	1	0	$c5b358	$c5b358	$000000	$000000	4	3	0	0	0	0	16	0	0	134	1	0	FL	y:1:0000
+134	East Lake	East	16	0	1	0	$0033a0	$0033a0	$c0c0c0	$c0c0c0	10	6	0	0	0	0	16	0	0	133	0	0	FL	y:1:0000
+135	Palm Beach Ga.	PBG	4	0	1	0	$003da5	$003da5	$f56600	$f56600	9	6	0	0	0	0	26	40	0	97	0	0	FL	y:1:0000
+136	Gaither	Gait	16	0	1	0	$002d62	$002d62	$c0c0c0	$c0c0c0	7	8	0	0	0	0	67	1	0	137	1	0	FL	y:1:0100
+137	Boca Raton	Boca	10	0	1	0	$ffd700	$ffd700	$002d62	$002d62	5	7	0	0	0	0	20	40	0	136	0	0	FL	y:1:0000
+138	Centennial	Cent	17	0	1	0	$003da5	$003da5	$c8102e	$c8102e	5	7	0	0	0	0	45	3	0	140	0	0	FL	y:1:0111
+139	Fort Pierce C.	FPC	17	0	1	0	$582c83	$582c83	$ffd700	$ffd700	9	2	0	0	0	0	36	10	0	144	0	0	FL	y:1:0000
+140	Treasure Coast	Trea	17	0	1	0	$c5b358	$c5b358	$000000	$000000	4	7	0	0	0	0	41	1	0	138	0	0	FL	y:1:0000
+141	Vero Beach	Vero	17	0	1	0	$c8102e	$c8102e	$ffffff	$ffffff	5	4	0	0	0	0	47	0	0	142	0	0	FL	y:1:0000
+142	Armwood	Armw	17	0	1	0	$0033a0	$0033a0	$c0c0c0	$c0c0c0	6	7	0	0	0	0	45	2	0	141	0	0	FL	y:1:1111
+143	Bloomingdale	Bloo	17	0	1	0	$c8102e	$c8102e	$000000	$000000	4	5	0	0	0	0	34	14	0	37	0	0	FL	y:1:0000
+144	Leto	Leto	17	0	1	0	$ffd700	$ffd700	$c8102e	$c8102e	4	7	0	0	0	0	60	0	0	138	0	0	FL	y:1:0000
+145	Plant	Plan	17	0	1	0	$c5b358	$c5b358	$000000	$000000	4	3	0	0	0	0	30	0	0	147	0	0	FL	y:1:0000
+146	Davenport	Dave	17	0	1	0	$c5b358	$c5b358	$000000	$000000	6	9	0	0	0	0	34	8	0	139	0	0	FL	y:1:0100
+147	George Jenkins	Geor	17	0	1	0	$800020	$800020	$ffd700	$ffd700	9	6	0	0	0	0	30	0	0	145	0	0	FL	y:1:0100
+148	Haines City	Hain	17	0	1	0	$00843d	$00843d	$ffffff	$ffffff	4	6	0	0	0	0	28	5	0	33	0	0	FL	y:1:0000
+149	Poinciana	Poin	17	0	1	0	$c8102e	$c8102e	$ffffff	$ffffff	8	5	0	0	0	0	43	3	0	151	0	0	FL	y:1:0010
+150	Ridge Communi.	Ridg	17	0	1	0	$002d62	$002d62	$c0c0c0	$c0c0c0	8	7	0	0	0	0	41	0	0	64	0	0	FL	y:1:0000
+151	Winter Haven	Wint	17	0	1	0	$002d62	$002d62	$ffd700	$ffd700	10	5	0	0	0	0	45	2	0	149	2	0	FL	y:1:0000
+152	Archbishop Mc.	Arch	12	0	1	0	$000000	$000000	$c0c0c0	$c0c0c0	4	4	0	0	0	0	40	25	0	155	0	0	FL	y:1:0000
+153	Flanagan	Flan	12	1	1	0	$154734	$154734	$000000	$000000	4	3	0	0	0	0	40	10	0	90	0	0	FL	y:1:0000
+154	Cypress Bay	Cypr	12	0	1	0	$02549d	$02549d	$f6d011	$f6d011	3	2	0	0	0	0	27	1	0	156	0	0	FL	y:1:0000
+155	Doral Academy	Dora	12	0	1	0	$c8102e	$c8102e	$002d62	$002d62	6	1	0	0	0	0	48	1	0	152	0	0	FL	y:1:0000
+156	Goleman	Gole	12	0	1	0	$800020	$800020	$c5b358	$c5b358	4	1	0	0	0	0	51	1	0	154	0	0	FL	y:1:0000
+157	Miami	Miam	12	1	1	0	$191970	$191970	$cfb53b	$cfb53b	4	3	0	0	0	0	54	0	0	158	0	0	FL	y:1:0000
+158	West Broward	West	12	1	1	0	$7bafd4	$7bafd4	$000000	$000000	4	4	0	0	0	0	44	0	0	157	0	0	FL	y:1:0000
+159	Western	West	12	1	1	0	$c5b358	$c5b358	$000000	$000000	5	4	0	0	0	0	54	0	0	161	0	0	FL	y:1:0000
+160	Coral Glades	Cora	10	0	1	0	$008c95	$008c95	$000000	$000000	9	5	0	0	0	0	39	1	0	93	0	0	FL	y:1:0000
+161	Everglades	Ever	12	1	1	0	$000000	$000000	$c0c0c0	$c0c0c0	2	5	0	0	0	0	39	1	0	159	0	0	FL	y:1:0000
+162	Mater Academy	Mate	12	0	1	0	$006341	$006341	$ffd700	$ffd700	8	9	0	0	0	0	21	1	0	118	0	0	FL	y:1:0001
+166	Venice	Veni	6	0	1	0	$006341	$006341	$ffffff	$ffffff	6	4	0	0	0	0	24	0	0	95	0	0	FL	y:1:0000
+167	Deerfield Bea.	Deer	6	0	1	0	$ffd700	$ffd700	$cc0022	$cc0022	6	4	0	0	0	0	24	0	0	188	0	0	FL	y:1:0000
+178	St. Cloud	St	15	0	1	0	$800000	$800000	$ffd700	$ffd700	8	7	0	0	0	0	10	0	0	105	0	0	FL	y:1:0010
+188	Monarch	Mona	6	0	1	0	$c8102e	$c8102e	$000000	$000000	6	3	0	0	0	0	29	2	0	167	1	0	FL	y:1:0000
+215	Olympic Heigh.	Olym	6	0	1	0	$c5b358	$c5b358	$000000	$000000	6	3	0	0	0	0	27	20	0	287	0	0	FL	y:1:0000
+217	Fletcher	Flet	13	0	1	0	$582c83	$582c83	$ffffff	$ffffff	10	10	0	0	0	2	24	0	0	42	0	0	FL	y:1:1111
+287	Dr. Joaquin G.	DJG	6	0	1	0	$7bafd4	$7bafd4	$002d62	$002d62	4	1	0	0	0	0	24	0	0	215	0	0	FL	y:1:0001

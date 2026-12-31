@@ -1,0 +1,18 @@
+/* Road to Glory: a 960x540 stage over the game, pixel art everywhere. */
+@font-face{font-family:RTGP;src:url(beta/PixelOperator8-Bold.woff2)}
+#rtg{position:fixed;inset:0;z-index:99998;background:#3f8a3a;align-items:center;justify-content:center;overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#app{position:relative;width:960px;height:540px;flex:none;font-family:RTGP,monospace;color:#1b2430;overflow:hidden}
+#app div,#app button,#app img,#app canvas,#app input,#app select{position:absolute;box-sizing:border-box;margin:0;padding:0;white-space:nowrap}
+#app img{image-rendering:pixelated;object-fit:contain}
+#app img.s{position:static;vertical-align:middle;margin:0 1px}
+#app button{font-family:RTGP,monospace;border:0;border-radius:0;cursor:pointer;text-align:center}
+#app button:active{transform:translateY(3px)}
+#app button[disabled]{opacity:.45;cursor:default}
+#app input,#app select{font-family:RTGP,monospace;font-size:14px;color:#1b2430;background:#fff;border:3px solid #111;border-radius:0;padding:0 10px;text-transform:uppercase;outline:none}
+#app div,#app img{pointer-events:none}
+
+/* phones held upright: the menus would be unreadably small, so ask for landscape */
+@media (orientation: portrait) and (max-width: 700px) {
+  #rtg #app { visibility: hidden; }
+  #rtg::after { content: "TURN YOUR PHONE SIDEWAYS"; position: fixed; left: 0; right: 0; top: 45%; text-align: center; padding: 0 24px; font: 20px/1.6 RTGP, monospace; color: #fff; text-shadow: 2px 2px 0 #111; }
+}
