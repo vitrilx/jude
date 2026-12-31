@@ -108494,7 +108494,7 @@ function gml_Object_obj_player_Step_0(_inst, _other) {
 function gml_Object_obj_player_Step_2(_inst, _other) {
   // Sorting must also follow replay positions and paused/presnap formation
   // changes. Those states return before the live movement code below.
-  _inst.depth = (Number(_inst.y) - 600) * 10;
+  _inst.depth = -Number(_inst.y) * 10;
   if (RBDefense.awaitingSelection(yyInst(_inst, _other, YYASSET_REF(0x00000069)))) return;
   var gmlball = global.gmlmaster_ball;
   var gmlcont = YYASSET_REF(0x00000069);
@@ -108827,8 +108827,8 @@ function gml_Object_obj_player_Step_2(_inst, _other) {
       }
     }
   }
-  // Lower world Y renders above higher Y. This is the registered native event.
-  _inst.depth = (Number(_inst.y) - 600) * 10;
+  // Higher world Y (nearer the camera) renders on top. This is the registered native event.
+  _inst.depth = -Number(_inst.y) * 10;
   // RBC 27: a runner who is wrapped up or on the ground is down. A frozen fall
   // animation could skip the whistle, so he got up again and again, shoved
   // backwards, with a new fumble roll on every hit.
