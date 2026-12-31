@@ -64168,6 +64168,7 @@ function gml_Script_s_update_ball(_inst, _other) {
     if (yyGetBool(yyfgreaterequal(_inst.gmltouch_starty, 250)) && yyGetBool(yyfequal(_inst.gmlstate, 0))) {
       return;
     }
+    window.RBC27DragStep(_inst, gmlcont, gmlmx, gmlmy);
     window.RBC27ThrowOnRun(_inst, gmlcont, gmlmx, gmlmy);
   var gmlgp_axis = 0;
     if (yyGetBool(global.gmlgamepad)) {
@@ -64478,6 +64479,16 @@ function gml_Script_s_update_ball(_inst, _other) {
                     _inst.gmlvelocity = yyftime(__yy_gml_errCheck(_inst.gmldragdist), __yy_gml_errCheck(yyInst(_inst, _other, _inst.gmlholder).gmlmy_throw_power));
                     _inst.gmlzvel = yyftime(__yy_gml_errCheck(_inst.gmlvelocity), 0.35);
                   }
+                }
+              }
+
+              if (window.RBC27DragRun !== false && _inst.gmldragdist >= 25 && gml_Script_s_opposite_aim(_inst, _other, _inst.gmldirec)) {
+                var rbh = GetWithArray(_inst.gmlholder)[0];
+                if (rbh) {
+                  if (path_exists(rbh.gmlmy_route)) path_delete(rbh.gmlmy_route);
+                  window.RBC27RunDrag = {x: gmlmx - _inst.gmlxtouch, y: gmlmy - _inst.gmlytouch};
+                  gml_Script_s_qb_run(_inst, _other, false);
+                  if (Number(_inst.gmlstate) === 5) window.RBC27DragStarted(_inst.gmlxtouch, _inst.gmlytouch);
                 }
               }
             } else {
@@ -69893,7 +69904,7 @@ function gml_Script_s_check_human_control(_inst, _other) {
       return;
     }
     window.RBC27RunnerAt = Date.now();
-    if (window.RBC27Rolling) { global.gmlflickVelX = 0; global.gmlflickVelY = 0; return; }
+    if (window.RBC27Rolling || window.RBC27DragSteer || Date.now() - (window.RBC27DragEndedAt || 0) < 150) { global.gmlflickVelX = 0; global.gmlflickVelY = 0; return; }
     // On-screen joystick: once he's past the line a push is one move, like a swipe.
     var push = window.RBC27StickPush;
     if (push) {
@@ -79766,6 +79777,29 @@ function gml_Script_s_qb_revert_throw(_inst, _other) {
 // Swipe up/down to steer, swipe forward to take off, hold and drag to throw.
 var rbcRunTouch = null;
 window.RBC27Rolling = false;
+/* Drag and hold: the ball carrier runs where the finger points, like a floating joystick. */
+var rbcDrag = null;
+window.RBC27DragStarted = function (x, y) { rbcDrag = {x: x, y: y, at: 0, steering: true}; };
+window.RBC27DragStep = function (ball, c, mx, my) {
+  window.RBC27DragSteer = null;
+  if (window.RBC27DragRun === false || global.gmlgamepad || (window.RBC27 && window.RBC27.online && window.RBC27.online())) { rbcDrag = null; return; }
+  if (!mouse_check_button(1)) {
+    if (rbcDrag && rbcDrag.steering) window.RBC27DragEndedAt = Date.now();
+    rbcDrag = null; return;
+  }
+  if (!rbcDrag) rbcDrag = {x: mx, y: my, at: Date.now(), steering: false};
+  var d = rbcDrag, list = ball.gmlholder && ball.gmlholder !== -4 ? GetWithArray(ball.gmlholder) : null, p = list && list[0];
+  var k = GetWithArray(c)[0];
+  if (Number(ball.gmlstate) !== 5 || !p || !k || !p.gmloffense || p.gmldead || (window.RBDefense && window.RBDefense.playing(k))) return;
+  var dx = mx - d.x, dy = my - d.y, len = Math.hypot(dx, dy);
+  if (len < 20 || Date.now() - d.at < 200) return; /* a quick swipe is still a juke or a dive */
+  var dir = Number(k.gmldrivedir) === -1 ? -1 : 1;
+  /* behind the line, pulling back still means "throw" */
+  if (!d.steering && p.gmlqb_rushing && (k.gmlx_scrim - p.x) * dir > 4 && dx * dir < 0.17 * len) return;
+  d.steering = true;
+  if (len > 60) { d.x = mx - dx * 60 / len; d.y = my - dy * 60 / len; }
+  window.RBC27DragSteer = {x: dx, y: dy};
+};
 window.RBC27ThrowOnRun = function (ball, cont, mx, my) {
   if (window.RBC27 && window.RBC27.online && window.RBC27.online()) return;
   var list = ball.gmlholder && ball.gmlholder !== -4 ? GetWithArray(ball.gmlholder) : null;
@@ -79833,6 +79867,8 @@ window.RBC27ThrowOnRun = function (ball, cont, mx, my) {
   var stick = window.RBC27Stick;
   if (stick && (stick.x || stick.y)) steer(stick.x, stick.y);
 
+  var held = window.RBC27DragSteer;
+  if (held) { steer(held.x, held.y); rbcRunTouch = null; return; }
   var now = Date.now(), t = rbcRunTouch;
   if (mouse_check_button(1)) {
     if (!t) { rbcRunTouch = {at: now, x: mx, y: my, mx: mx, my: my}; return; }
@@ -108444,6 +108480,13 @@ function gml_Object_obj_player_Step_0(_inst, _other) {
       _inst.gmljdir = point_direction(_inst.x, _inst.y, thief.x, thief.y);
       _inst.gmljforce = 1;
     }
+  }
+  var rbSteer = window.RBC27DragSteer;
+  if (rbSteer && _inst.gmloffense && yyInst(_inst, _other, gmlball).gmlholder == _inst.id &&
+      !(_inst.gmltackling && _inst.gmltackling !== -4) && [0, 1, 2, 3, 11, 12].indexOf(Number(_inst.gmlanim)) >= 0) {
+    if (path_exists(_inst.gmlmy_route)) path_delete(_inst.gmlmy_route);
+    _inst.gmljdir = point_direction(0, 0, rbSteer.x, rbSteer.y);
+    _inst.gmljforce = 1;
   }
   gml_Script_s_check_tackling(_inst, _other);
   gml_Script_s_check_dive(_inst, _other);
