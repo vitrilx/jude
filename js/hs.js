@@ -234,7 +234,7 @@
       "#jude-start .row{display:flex;gap:12px}#jude-start .row select{min-width:0}#jude-start .row button{min-width:196px}";
     d.appendChild(css);
     d.insertAdjacentHTML('beforeend', '<h1>JUDE\'S RBC 27</h1><button data-go="rtg">ROAD TO GLORY</button><button data-go="college">COLLEGE</button><div class="row"><select aria-label="State">' +
-      states.map(function (s) { return '<option' + (s === 'TX' ? ' selected' : '') + '>' + s + '</option>'; }).join('') + '</select><button data-go="hs">HIGH SCHOOL</button></div>');
+      states.map(function (s) { return '<option' + (s === 'TX' ? ' selected' : '') + '>' + s + '</option>'; }).join('') + '</select><button data-go="hs">HIGH SCHOOL</button></div><button data-discord="1" style="background:#5865f2">JOIN THE DISCORD</button>');
     var home = [].slice.call(d.children).filter(function (e) { return e.tagName !== 'STYLE'; });
     var panel = document.createElement('div'); panel.className = 'slots'; panel.style.display = 'none'; d.appendChild(panel);
     css.textContent += "#jude-start .slots{display:flex;flex-direction:column;gap:14px;align-items:stretch;max-width:96vw}#jude-start .slot{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center}" +
@@ -273,6 +273,7 @@
     function fail(e) { alert(e && e.message ? e.message : 'That did not work.'); }
     d.addEventListener('click', function (e) {
       var t = e.target, at = function (a) { return t.getAttribute && t.getAttribute(a); };
+      if (at('data-discord')) { window.open('https://discord.gg/xSzr73nRC', '_blank', 'noopener'); return; }
       var pick = at('data-go');
       if (pick) {
         var sel = d.querySelector('select').value;
