@@ -53,6 +53,15 @@
     }
     return null;
   }
+  /* a plain cover while the game passes through its own exhibition screen */
+  function cover(on) {
+    var c = document.getElementById('rtgload');
+    if (on && !c) {
+      c = document.createElement('div'); c.id = 'rtgload'; c.textContent = 'GAME DAY';
+      c.style.cssText = 'position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;background:#17223f;color:#ffd23f;font:32px RTGP,monospace';
+      document.body.appendChild(c);
+    } else if (!on && c) c.remove();
+  }
   function leave(wait) { root.setTimeout(function () { location.reload(); }, wait || 50); }
   root.JudeMatch = function (pending) {
     var app = document.getElementById('rtg');
@@ -67,9 +76,10 @@
       /* the exhibition screen's Play button copies this over the match length */
       var ownExh = get(m.gmlmap_options, 'exh_op_matchlength');
       m.gmlplayerteamindex = 1;
+      cover(true);
       app.style.display = 'none';
       var tries = 0, timer = root.setInterval(function () {
-        if (++tries > 100) { root.clearInterval(timer); app.style.display = 'flex'; root.JudeRTG.abandoned(); return; }
+        if (++tries > 100) { root.clearInterval(timer); cover(false); app.style.display = 'flex'; root.JudeRTG.abandoned(); return; }
         if (Number(root.g_pBuiltIn.get_current_room()) % 0x1000000 !== ROOM_UNIFORMS) return;
         root.clearInterval(timer);
         var mm = master();
@@ -79,9 +89,15 @@
         root.gml_Script_s_set_up_uniforms_exhibition(mm, mm);
         root.gml_Script_btn_click_Exhibition_Play(mm, mm);
         set(mm.gmlmap_options, 'exh_op_matchlength', ownExh);
+        /* lift the cover once the match is up and its field has been painted */
+        var waits = 0, show = root.setInterval(function () {
+          if (++waits < 60 && Number(root.g_pBuiltIn.get_current_room()) % 0x1000000 !== 17) return;
+          root.clearInterval(show); root.setTimeout(function () { cover(false); }, 1500);
+        }, 100);
       }, 100);
     } catch (e) {
       console.error('[RTG] could not start match', e);
+      cover(false);
       app.style.display = 'flex'; root.JudeRTG.abandoned();
       app.insertAdjacentHTML('afterbegin', '<div class="flash">Could not start the match. Use Sim game.</div>');
     }

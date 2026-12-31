@@ -38,7 +38,7 @@
     return bootstrap.impl(...args);
   };
 
-  const ROOT = 'html5game/fields/';
+  const ROOT = new URL('html5game/fields/', document.baseURI).pathname;
   const PRO_ROOT = ROOT + 'pro/';
   const LOOKUP = 'html5game/v2/lookup.csv?v=cfpa-title-20261212';
   const CFPA_VENUE = 'bowl:990001'; // selection-only, not a real competition CID

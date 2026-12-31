@@ -46062,6 +46062,10 @@ function rb_crowd_parse_rgb(value) {
   if (/^0x/i.test(s)) s=s.slice(2);
   return /^[0-9a-f]{6}$/i.test(s) ? parseInt(s,16):null;
 }
+function rb_crowd_hs(uid) {
+  var t = window.RBC27HighSchools && window.RBC27HighSchools.fieldTeam(uid);
+  return t ? [rb_crowd_parse_rgb(t.primary), rb_crowd_parse_rgb(t.secondary)] : null;
+}
 function rb_crowd_load_lookup() {
   if (rb_crowd_lookup_request) return rb_crowd_lookup_request;
   // Read the live lookup.csv instead of baking stale color2 values into JS.
@@ -46270,13 +46274,13 @@ function rb_crowd_prepare_match(_inst,_other) {
     _inst.rbCrowdLevel=level;
     Promise.all([rb_crowd_load_lookup(),rb_crowd_image(level)]).then(function(results) {
       if (_inst.rbCrowdRequest!==request) return;
-      var colors=rb_crowd_palette[uid];
+      var colors=rb_crowd_hs(uid)||rb_crowd_palette[uid];
       if (!colors) {
         // Offline fail-safe. Bundled team primary lookup from the existing HUD.
         var fallback=rb_hud_lookup_primary_rgb[uid];
         colors=[fallback!=null?fallback:0x8080FF,0xFFFFFF];
       }
-      var awayColors=rb_crowd_palette[awayUid];
+      var awayColors=rb_crowd_hs(awayUid)||rb_crowd_palette[awayUid];
       if (!awayColors) {
         var awayFallback=rb_hud_lookup_primary_rgb[awayUid];
         awayColors=[awayFallback!=null?awayFallback:0xFF00FF,0xFFFFFF];
