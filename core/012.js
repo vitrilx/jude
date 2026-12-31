@@ -109352,7 +109352,7 @@ function gml_Object_obj_player_Draw_0(_inst, _other) {
   if (yyGetBool(_inst.gmlpmap) && yyGetBool(yyfnotequal(yyInst(_inst, _other, YYASSET_REF(0x00000069)).gmlstate, 10))) {
     {
       var gmla = yyfdivide(__yy_gml_errCheck(yyfplus(__yy_gml_errCheck(sin(yyfdivide(__yy_gml_errCheck(g_pBuiltIn.get_current_time()), 200))), 1)), 2);
-      var gmlcol = _inst.rbCpuRosterStar ? 255 : 65535;
+      var gmlcol = !!_inst.gmloffense === !!RBDefense.playing(yyInst(_inst,_other,YYASSET_REF(0x00000069))) ? 255 : 65535;
       if (yyGetBool(yyfequal(yyInst(_inst, _other, gmlball).gmlstate, 0)) && yyGetBool(yyGetBool(yyfequal(_inst.sprite_index, YYASSET_REF(0x01000025))) || yyGetBool(yyfequal(_inst.sprite_index, YYASSET_REF(0x01000010))) || yyGetBool(yyfequal(_inst.sprite_index, YYASSET_REF(0x0100013b))))) {
         {
           draw_sprite_ext(_inst, gml_Script_s_spr_from_bt(_inst, _other, YYASSET_REF(0x01000024), _inst.gmlbody_type), _inst.image_index, _inst.x, yyfminus(__yy_gml_errCheck(_inst.y), __yy_gml_errCheck(_inst.gmlz)), _inst.image_xscale, _inst.image_yscale, 0, gmlcol, gmla);
