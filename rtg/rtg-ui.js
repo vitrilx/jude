@@ -31,7 +31,7 @@
     for (var i = 0; i < n; i++) cells += d(2 + i * 10, 2, 8, 14, '', 'background:' + (i < on ? col || GREEN : '#b9b9b2'));
     return d(x, y, n * 10 + 2, 18, cells, 'background:#111');
   }
-  function stars(n, red, k) { var h = ''; n = Math.round(n); for (var i = 0; i < 5; i++) if (i < n) h += '<img class="s" alt="" src="rtg-star' + (red ? 'r' : '') + '.png" style="width:' + 9 * (k || 2) + 'px;height:' + 9 * (k || 2) + 'px">'; return h; }
+  function stars(n, red, k) { var h = ''; n = Math.round(n); for (var i = 0; i < 5; i++) if (i < n) h += '<img class="s" alt="" src="rtg/rtg-star' + (red ? 'r' : '') + '.png" style="width:' + 9 * (k || 2) + 'px;height:' + 9 * (k || 2) + 'px">'; return h; }
   function turf(x, y, w, h) { return frame(x, y, w, h, 'repeating-linear-gradient(0deg,#3f8a3a 0 28px,#468f40 28px 56px)', '', 3); }
   function shade(cx, y, w) { var s = 'background:rgba(0,0,0,.3)'; return d(cx - w / 2 + 8, y, w - 16, 4, '', s) + d(cx - w / 2, y + 4, w, 8, '', s) + d(cx - w / 2 + 8, y + 12, w - 16, 4, '', s); }
   function field() { var h = d(0, 0, 960, 540, '', 'background:repeating-linear-gradient(90deg,#3f8a3a 0 80px,#468f40 80px 160px)'); for (var x = 80; x < 960; x += 160) h += d(x, 0, 4, 540, '', 'background:rgba(255,255,255,.35)'); return h; }
@@ -178,6 +178,37 @@
     return '';
   }
 
+  /* ---------- settings: kept apart from the career, applied only to Road to Glory matches ---------- */
+  var CHOICES = [
+    ['len', 'QUARTERS', [[-1, '1 MIN'], [0, '2 MIN'], [1, '3 MIN'], [3, '5 MIN']]],
+    ['diff', 'DIFFICULTY', [[1, 'EASY'], [2, 'MEDIUM'], [3, 'HARD'], [4, 'EXTREME']]],
+    ['sound', 'SOUND', [[1, 'ON'], [0, 'OFF']]],
+    ['weather', 'WEATHER', [[1, 'ON'], [0, 'OFF']]],
+    ['drag', 'DRAG TO RUN', [[1, 'ON'], [0, 'OFF']]],
+    ['dir', 'DRIVE DIRECTION', [[-1, 'LEFT'], [1, 'RIGHT'], [0, 'BOTH']]]
+  ];
+  function prefs() {
+    var p = {len: 0, diff: 2, sound: 1, weather: 1, drag: 1, dir: 1}, saved = null;
+    try { saved = JSON.parse(localStorage.getItem('jude_rtg_settings')); } catch (e) {}
+    CHOICES.forEach(function (c) { if (saved && c[2].some(function (o) { return o[0] === saved[c[0]]; })) p[c[0]] = saved[c[0]]; });
+    return p;
+  }
+  function setPref(key, value) { var p = prefs(); p[key] = value; try { localStorage.setItem('jude_rtg_settings', JSON.stringify(p)); } catch (e) {} }
+  function settings() {
+    var p = prefs(), floor = S ? R.hardness(S).level : R.hardness({startStars: form.stars, phase: 'hs'}).level;
+    var h = field() + top('SETTINGS', 'ROAD TO GLORY MATCHES', '', mark(S ? mySchool() : form.hs, 16, 6, 50)) + panel(20, 84, 920, 378, 'MATCH OPTIONS');
+    CHOICES.forEach(function (c, i) {
+      var y = 126 + i * 54, w = Math.floor(600 / c[2].length);
+      h += T(44, y + 12, 270, c[1], 16);
+      c[2].forEach(function (o, k) {
+        var locked = c[0] === 'diff' && floor && o[0] < floor, on = c[0] === 'diff' && floor ? o[0] === Math.max(floor, p.diff) : p[c[0]] === o[0];
+        h += B(o[1], 'opt', c[0] + ':' + o[0], 316 + k * w, y, w - 10, 42, on ? GOLD : PAPER, INK, 14, locked);
+      });
+      if (c[0] === 'diff' && floor) h += T(44, y + 32, 270, 'YOUR STARS SET A MINIMUM', 9, BAD);
+    });
+    return h + BACK('tab', S ? 'player' : 'home');
+  }
+
   /* ---------- screens ---------- */
   function options(list, cur) { return list.map(function (x) { return '<option' + (x === cur ? ' selected' : '') + '>' + esc(x) + '</option>'; }).join(''); }
   function creation() {
@@ -195,7 +226,7 @@
       h += B('', 'stars', i + 1, 504, y, 420, 46, on ? GOLD : PAPER) + T(524, y + 14, 230, n) + T(700, y + 13, 210, stars(i + 1), 16, INK, 'right');
     });
     h += T(488, 410, 452, t.ovr + ' OVERALL', 20, INK, 'center') + T(488, 438, 452, short(t.blurb, 62), 9, DIM, 'center');
-    return h + BACK('menu') + GO('START SEASON', 'start');
+    return h + BACK('menu') + B('SETTINGS', 'tab', 'settings', 182, 478, 170, 52, PAPER, INK, 14) + GO('START SEASON', 'start');
   }
   function custom() {
     var L = myLook(), school = S ? mySchool() : form.hs, h = field() + top('CUSTOMIZE', (S ? S.name : form.name || 'YOUR QB').toUpperCase(), '#' + L.num, mark(school, 16, 6, 50)), t = tone(L.sheet);
@@ -336,7 +367,7 @@
     h += panel(652, 84, 288, 184, 'CAREER') + statrow(660, 132, 272, [['GAMES', c.games], ['YARDS', c.yds], ['TD', c.td]]) + line(668, 188, 256) + statrow(660, 204, 272, [['COMP', c.comp], ['ATT', c.att], ['INT', c.int]]);
     var st = S.phase === 'hs' ? 0 : R.stock(S), rd = R.round(st);
     h += panel(652, 284, 288, 178, 'DRAFT STOCK', OR) + T(652, 334, 288, S.phase === 'hs' ? 'TOO EARLY' : rd ? 'ROUND ' + rd : 'UNDRAFTED', 22, INK, 'center') + bar(668, 376, 256, st, GREEN) + T(652, 412, 288, st + ' OF 100', 11, DIM, 'center');
-    return h + BACK('tab', 'home') + (S.phase === 'college' ? B('CAREER BOOK', 'tab', 'book', 186, 478, 220, 52, PAPER, INK, 14) : '') + B(asked ? 'TAP AGAIN TO ERASE' : 'ERASE CAREER', 'ask', '', 660, 478, 280, 52, PAPER, BAD, 14);
+    return h + BACK('tab', 'home') + B('SETTINGS', 'tab', 'settings', 416, 478, 220, 52, PAPER, INK, 14) + (S.phase === 'college' ? B('CAREER BOOK', 'tab', 'book', 186, 478, 220, 52, PAPER, INK, 14) : '') + B(asked ? 'TAP AGAIN TO ERASE' : 'ERASE CAREER', 'ask', '', 660, 478, 280, 52, PAPER, BAD, 14);
   }
   function book() {
     var h = field() + top('CAREER BOOK', S.name.toUpperCase() + '  &middot;  QB', S.career.seasons.length + ' SEASONS') + panel(20, 84, 920, 378, 'SEASON BY SEASON');
@@ -388,7 +419,8 @@
   function render() {
     if (S && S.last && !last) { last = S.last; delete S.last; save(); }
     var html;
-    if (!S) html = tab === 'custom' ? custom() : creation();
+    if (tab === 'settings') html = settings();
+    else if (!S) html = tab === 'custom' ? custom() : creation();
     else if (S.post) html = postGame();
     else if (tab === 'custom') html = custom();
     else if (tab === 'player') html = player();
@@ -403,11 +435,13 @@
   }
   function fit() { var k = Math.min(window.innerWidth / 960, window.innerHeight / 540); app.style.transform = 'scale(' + k + ')'; }
   window.addEventListener('resize', fit);
-  function click() { try { var a = new Audio('html5game/snd_click.ogg'); a.volume = 0.5; a.play().catch(function () {}); } catch (e) {} }
+  function click() { if (!prefs().sound) return; try { var a = new Audio('html5game/snd_click.ogg'); a.volume = 0.5; a.play().catch(function () {}); } catch (e) {} }
 
   /* turn a stat line into the film score the rules use */
   function record(opp, line, win, watched) {
-    var grade = window.RBC27CareerSenior.performance(line);
+    var mins = (!watched && S.pending && S.pending.mins) || 2, rated = line;
+    if (mins !== 2) { rated = {}; Object.keys(line).forEach(function (k) { rated[k] = typeof line[k] === 'number' ? line[k] * 2 / mins : line[k]; }); }
+    var grade = window.RBC27CareerSenior.performance(rated);
     var score = watched ? 0 : Math.round((grade - 6) * 55 + (win ? 40 : 0));
     var mine = mySchool(), lv = level(), label = S.phase === 'hs' ? 'SENIOR YEAR  &middot;  WEEK ' + (S.week + 1) : 'YEAR ' + S.year + '  &middot;  WEEK ' + S.week;
     var before = {tape: S.tape, trust: S.trust, health: S.health, stars: S.stars, offers: S.offers.length, ovr: S.ovr, pts: S.points || 0, xp: S.xp || 0};
@@ -440,6 +474,7 @@
     menu: function () { location.search = ''; return 'wait'; },
     stars: function (v) { form.stars = +v; },
     cont: function () { delete S.post; tab = 'home'; },
+    opt: function (v) { var p = v.split(':'); setPref(p[0], +p[1]); },
     skin: function (v) { var L = myLook(); L.sheet = TONES[+v][0]; L.k = 0; page = 0; },
     face: function (v) { var L = myLook(), p = v.split('.'); L.sheet = +p[0]; L.k = +p[1]; },
     num: function (v) { var L = myLook(); L.num = (L.num + +v + 99 - 1) % 99 + 1; },
@@ -487,7 +522,7 @@
     if (want !== hsNow) location.search = want ? '?hs=' + want + '&rtg' : '?college&rtg';
   }
   route();
-  function image(name) { return new Promise(function (ok, no) { var i = new Image(); i.onload = function () { ART[name] = i; ok(); }; i.onerror = no; i.src = 'rtg-' + name + '.png'; }); }
+  function image(name) { return new Promise(function (ok, no) { var i = new Image(); i.onload = function () { ART[name] = i; ok(); }; i.onerror = no; i.src = 'rtg/rtg-' + name + '.png'; }); }
   Promise.all([document.fonts.load('16px RTGP'), image('faces'), image('body'), image('body_thin'), image('body_bulky'),
     HSQ ? fetch('html5game/v2/hs/' + HSQ + '/teams.json').then(function (r) { return r.json(); }).then(function (t) { Object.keys(t).forEach(function (k) { hsTeams[t[k].name] = t[k]; }); }) : null
   ]).then(render, function (e) { console.error('[RTG] art did not load', e); render(); });

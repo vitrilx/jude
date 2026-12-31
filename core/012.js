@@ -64489,7 +64489,14 @@ function gml_Script_s_update_ball(_inst, _other) {
                       }
                     }
                   }
-                  gml_Script_s_qb_run(_inst, _other, false);
+                  if (window.RBC27DragRun === false) {
+                    _inst.gmlstate = 0;
+                    var rbq = GetWithArray(_inst.gmlholder)[0];
+                    if (rbq) gml_Script_s_set_anim(rbq, _inst, 0);
+                  } else {
+                    window.RBC27RunDrag = {x: gmlmx - _inst.gmlxtouch, y: gmlmy - _inst.gmlytouch};
+                    gml_Script_s_qb_run(_inst, _other, false);
+                  }
                 }
               } else {
                 gml_Script_s_throw_ball(_inst, _other);
@@ -79782,8 +79789,10 @@ window.RBC27ThrowOnRun = function (ball, cont, mx, my) {
   }
   var roll = ball.rbRoll;
   if (!roll || roll.qb !== qb.id) {
-    // New scramble: head for the side of the field with more room.
-    roll = ball.rbRoll = {qb: qb.id, vx: -dir * 0.08, vy: (qb.y < 296 ? 1 : -1) * 1.4};
+    // New scramble: go the way the finger was dragged; a plain tap goes straight ahead.
+    var d = window.RBC27RunDrag, far = d && Math.hypot(d.x, d.y) >= 20;
+    window.RBC27RunDrag = null;
+    roll = ball.rbRoll = {qb: qb.id, vx: far ? d.x : dir, vy: far ? d.y : 0};
   }
   window.RBC27Rolling = !aiming;
   // Once a defender has hold of him or has hit him, leave him to the tackle:

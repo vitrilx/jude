@@ -2,8 +2,27 @@
 (function (root) {
   'use strict';
   var POS = {QB: 1, RB: 2, TE: 3, WR: 4}, ROOM_UNIFORMS = 47;
-  var job = null, hard = null, ownLevel = null;
-  function restore() { if (ownLevel !== null) { master().gmlop_difficulty = ownLevel; ownLevel = null; } }
+  var job = null, hard = null, own = null;
+  /* Road to Glory's own match options; your normal game settings are put back afterwards */
+  function apply(m) {
+    var p = {len: 0, diff: 2, sound: 1, weather: 1, drag: 1, dir: 1};
+    try { var saved = JSON.parse(localStorage.getItem('jude_rtg_settings')); for (var k in saved) if (k in p && typeof saved[k] === 'number') p[k] = saved[k]; } catch (e) {}
+    if (!own) own = {len: m.gmlop_matchlength, diff: m.gmlop_difficulty, autorun: m.gmlop_autorun, dir: get(m.gmlmap_options, 'exh_op_drivedir'), sound: get(m.gmlmap_options, 'op_soundfx'), weather: get(m.gmlmap_options, 'op_weather')};
+    m.gmlop_matchlength = p.len; m.gmlop_difficulty = Math.max(p.diff, hard.level); m.gmlop_autorun = 1; root.RBC27DragRun = p.drag !== 0;
+    set(m.gmlmap_options, 'exh_op_drivedir', p.dir);
+    set(m.gmlmap_options, 'op_soundfx', p.sound); set(m.gmlmap_options, 'op_weather', p.weather);
+    job.mins = 2 + p.len;
+    var st = root.JudeRTG.state(); if (st && st.pending) { st.pending.mins = job.mins; localStorage.setItem('jude_rtg', JSON.stringify(st)); }
+  }
+  function restore() {
+    if (!own) return;
+    var m = master();
+    m.gmlop_matchlength = own.len; m.gmlop_difficulty = own.diff; m.gmlop_autorun = own.autorun;
+    set(m.gmlmap_options, 'exh_op_drivedir', own.dir);
+    set(m.gmlmap_options, 'op_soundfx', own.sound); set(m.gmlmap_options, 'op_weather', own.weather);
+    own = null;
+    root.RBC27DragRun = true;
+  }
   function bump(list, by, skip) {
     if (!by || !(list >= 0)) return;
     for (var i = 0; i < root.ds_list_size(list); i++) {
@@ -45,6 +64,8 @@
       var fx = root.global.gmlexh_fix, mine = uidByName(m, pending.mine), opp = uidByName(m, pending.opp);
       if (mine === null || opp === null || mine === opp) throw new Error('team not found: ' + pending.mine + ' / ' + pending.opp);
       set(fx, 'away_team', opp); set(fx, 'home_team', mine);
+      /* the exhibition screen's Play button copies this over the match length */
+      var ownExh = get(m.gmlmap_options, 'exh_op_matchlength');
       m.gmlplayerteamindex = 1;
       app.style.display = 'none';
       var tries = 0, timer = root.setInterval(function () {
@@ -53,12 +74,11 @@
         root.clearInterval(timer);
         var mm = master();
         mm.gmlplayerteamindex = 1;
-        if (hard.level) {
-          var cur = Number(mm.gmlop_difficulty);
-          if (!(cur >= hard.level && cur <= 4)) { ownLevel = mm.gmlop_difficulty; mm.gmlop_difficulty = hard.level; }
-        }
+        apply(mm);
+        set(mm.gmlmap_options, 'exh_op_matchlength', mm.gmlop_matchlength);
         root.gml_Script_s_set_up_uniforms_exhibition(mm, mm);
         root.gml_Script_btn_click_Exhibition_Play(mm, mm);
+        set(mm.gmlmap_options, 'exh_op_matchlength', ownExh);
       }, 100);
     } catch (e) {
       console.error('[RTG] could not start match', e);

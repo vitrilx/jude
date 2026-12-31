@@ -1,5 +1,5 @@
 /* Road to Glory: a 960x540 stage over the game, pixel art everywhere. */
-@font-face{font-family:RTGP;src:url(beta/PixelOperator8-Bold.woff2)}
+@font-face{font-family:RTGP;src:url(../beta/PixelOperator8-Bold.woff2)}
 #rtg{position:fixed;inset:0;z-index:99998;background:#3f8a3a;align-items:center;justify-content:center;overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 #app{position:relative;width:960px;height:540px;flex:none;font-family:RTGP,monospace;color:#1b2430;overflow:hidden}
 #app div,#app button,#app img,#app canvas,#app input,#app select{position:absolute;box-sizing:border-box;margin:0;padding:0;white-space:nowrap}
