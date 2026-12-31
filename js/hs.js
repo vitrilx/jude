@@ -6,6 +6,125 @@
   var q = new URLSearchParams(location.search), st = (q.get('hs') || '').toUpperCase();
   if (!/^[A-Z]{2}$/.test(st)) st = '';
   var teams = {}, H = 'html5game/v2/hs/';
+
+  /* ---------- save slots ---------- */
+  var SLOTS = 3, LS = 'JudesRBC27.0.';
+  var DYNASTY_FILE = /^(rb_save_\d+\.json|uniforms_custom_\d+\.txt)$/i;
+  function num(v) { v = Math.floor(+v); return v >= 1 && v <= SLOTS ? v : 1; }
+  function dbName(state, n) { return (state ? 'JudeHS_' + state : 'RBC27_DynastySaves') + (n > 1 ? '_s' + n : ''); }
+  function tag(state, n) { return state ? 'hs_' + state + (n > 1 ? '_s' + n : '') + '.' : n > 1 ? 's' + n + '.' : ''; }
+  var slot = q.has('rtg') ? 1 : num(q.get('slot'));
+  window.RB_SAVE_DB = dbName(st, slot);
+  window.RBC27SlotTag = function (name) { return DYNASTY_FILE.test(name) ? tag(st, slot) : ''; };
+  function rtgKey(n) { return 'jude_rtg' + (n > 1 ? '_' + n : ''); }
+  function rtgSlot() { try { return num(localStorage.getItem('jude_rtg_slot')); } catch (e) { return 1; } }
+  window.JudeRTGKey = function () { return rtgKey(rtgSlot()); };
+
+  function openDB(name) {
+    return new Promise(function (ok, no) {
+      var r = indexedDB.open(name, 1);
+      r.onupgradeneeded = function () { if (!r.result.objectStoreNames.contains('game_files')) r.result.createObjectStore('game_files'); };
+      r.onsuccess = function () { ok(r.result); }; r.onerror = function () { no(r.error); };
+    });
+  }
+  function unpack(v) {
+    if (typeof v === 'string') return Promise.resolve(v);
+    return new Response(new Blob([v.bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+  }
+  function readDB(name) {
+    return openDB(name).then(function (db) {
+      return new Promise(function (ok, no) {
+        var t = db.transaction('game_files'), s = t.objectStore('game_files'), k = s.getAllKeys(), v = s.getAll();
+        t.oncomplete = function () { db.close(); ok(k.result.map(function (key, i) { return [key, v.result[i]]; })); };
+        t.onerror = function () { db.close(); no(t.error); };
+      });
+    });
+  }
+  function writeDB(name, files) {
+    return openDB(name).then(function (db) {
+      return new Promise(function (ok, no) {
+        var t = db.transaction('game_files', 'readwrite'), s = t.objectStore('game_files');
+        s.clear(); Object.keys(files).forEach(function (k) { s.put(files[k], k); });
+        t.oncomplete = function () { db.close(); ok(); }; t.onerror = function () { db.close(); no(t.error); };
+      });
+    });
+  }
+  /* the small files that belong to one dynasty slot, by plain name */
+  function sideFiles(state, n) {
+    var pre = LS + tag(state, n), out = {};
+    for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k.indexOf(pre) === 0 && DYNASTY_FILE.test(k.slice(pre.length))) out[k.slice(pre.length)] = localStorage.getItem(k); }
+    return out;
+  }
+  function dropSideFiles(state, n) { Object.keys(sideFiles(state, n)).forEach(function (f) { localStorage.removeItem(LS + tag(state, n) + f); }); }
+  /* high school saves made before slots kept these files unmarked: copy them over once */
+  function adopt(state) {
+    var done = 'jude_adopted_' + state;
+    if (localStorage.getItem(done)) return Promise.resolve();
+    return readDB(dbName(state, 1)).then(function (files) {
+      if (files.length) { var old = sideFiles('', 1); Object.keys(old).forEach(function (f) { if (localStorage.getItem(LS + tag(state, 1) + f) === null) localStorage.setItem(LS + tag(state, 1) + f, old[f]); }); }
+      localStorage.setItem(done, '1');
+    }).catch(function () {});
+  }
+
+  /* kind: 'rtg', 'college' or 'hs' */
+  function clean(v) {
+    if (typeof v === 'string') return v.replace(/[<>"]/g, '');
+    if (v && typeof v === 'object') Object.keys(v).forEach(function (k) { v[k] = clean(v[k]); });
+    return v;
+  }
+  function rtgLoad(n) { try { return JSON.parse(localStorage.getItem(rtgKey(n))); } catch (e) { return null; } }
+  function describe(kind, state, n) {
+    if (kind === 'rtg') {
+      var s = rtgLoad(n);
+      if (!s) return Promise.resolve(null);
+      var where = s.phase === 'hs' ? 'HS WEEK ' + ((s.week || 0) + 1) : s.phase === 'college' ? 'YEAR ' + s.year + ' WEEK ' + s.week : String(s.phase).toUpperCase();
+      return Promise.resolve(String(s.name).toUpperCase().slice(0, 14) + ' · ' + s.stars + '★ · ' + where);
+    }
+    return readDB(dbName(state, n)).then(function (files) {
+      var main = files.filter(function (f) { return f[0] === 'savedata.ini'; })[0];
+      if (!main) return null;
+      return unpack(main[1]).then(function (text) {
+        var year = /^\s*year\s*=\s*"?(\d+)/m.exec(text), week = /^\s*week\s*=\s*"?(\d+)/m.exec(text);
+        return 'DYNASTY' + (year ? ' · YEAR ' + year[1] : '') + (week ? ' · WEEK ' + week[1] : '');
+      });
+    }).catch(function () { return 'SAVE (CANNOT READ)'; });
+  }
+  function remove(kind, state, n) {
+    if (kind === 'rtg') { localStorage.removeItem(rtgKey(n)); return Promise.resolve(); }
+    return writeDB(dbName(state, n), {}).then(function () { dropSideFiles(state, n); });
+  }
+  function exportSlot(kind, state, n) {
+    var data = { game: 'judes-rbc27', kind: kind, state: state };
+    var done = function () {
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(data)], { type: 'application/json' }));
+      a.download = 'jude-' + kind + (state ? '-' + state : '') + '-slot' + n + '.json';
+      document.body.appendChild(a); a.click(); a.remove();
+    };
+    if (kind === 'rtg') { data.rtg = rtgLoad(n); done(); return Promise.resolve(); }
+    return readDB(dbName(state, n)).then(function (files) {
+      return Promise.all(files.map(function (f) { return unpack(f[1]).then(function (t) { return [f[0], t]; }); }));
+    }).then(function (files) {
+      data.files = {}; files.forEach(function (f) { data.files[f[0]] = f[1]; });
+      data.side = sideFiles(state, n); done();
+    });
+  }
+  function importSlot(kind, state, n, text) {
+    var d = JSON.parse(text);
+    if (!d || d.game !== 'judes-rbc27' || d.kind !== kind) throw new Error('That file is not a ' + (kind === 'rtg' ? 'Road to Glory' : kind === 'hs' ? 'high school' : 'college') + ' save.');
+    if (kind === 'hs' && d.state !== state) throw new Error('That save is for ' + d.state + '. Pick that state first.');
+    if (kind === 'rtg') {
+      if (!d.rtg || !d.rtg.phase) throw new Error('That save file is empty.');
+      localStorage.setItem(rtgKey(n), JSON.stringify(clean(d.rtg))); return Promise.resolve();
+    }
+    var files = {};
+    Object.keys(d.files || {}).forEach(function (k) { if (/^(backup_)?savedata\.ini$/.test(k) && typeof d.files[k] === 'string') files[k] = d.files[k]; });
+    if (!files['savedata.ini']) throw new Error('That save file is empty.');
+    return writeDB(dbName(state, n), files).then(function () {
+      dropSideFiles(state, n);
+      Object.keys(d.side || {}).forEach(function (f) { if (DYNASTY_FILE.test(f)) localStorage.setItem(LS + tag(state, n) + f, String(d.side[f])); });
+    });
+  }
   var SWAP = { 'Teams_CO.txt': 1, 'Conferences_CO.txt': 1, 'Competitions_CO.txt': 1, 'uniforms_default_CO.txt': 1 };
   var SHARED = { 'year1_rosters.csv': 1, 'Rivalries_CO.txt': 1, 'LanguageUS.txt': 1, 'LanguageUS_CO.txt': 1 };
   function route(url) {
@@ -16,7 +135,6 @@
     return url;
   }
   if (st) {
-    window.RB_SAVE_DB = 'JudeHS_' + st; /* keeps high school saves apart from college */
     var open = XMLHttpRequest.prototype.open;
     XMLHttpRequest.prototype.open = function (method, url) { arguments[1] = route(url); return open.apply(this, arguments); };
     var f = window.fetch;
@@ -117,12 +235,67 @@
     d.appendChild(css);
     d.insertAdjacentHTML('beforeend', '<h1>JUDE\'S RBC 27</h1><button data-go="rtg">ROAD TO GLORY</button><button data-go="college">COLLEGE</button><div class="row"><select aria-label="State">' +
       states.map(function (s) { return '<option' + (s === 'TX' ? ' selected' : '') + '>' + s + '</option>'; }).join('') + '</select><button data-go="hs">HIGH SCHOOL</button></div>');
+    var home = [].slice.call(d.children).filter(function (e) { return e.tagName !== 'STYLE'; });
+    var panel = document.createElement('div'); panel.className = 'slots'; panel.style.display = 'none'; d.appendChild(panel);
+    css.textContent += "#jude-start .slots{display:flex;flex-direction:column;gap:14px;align-items:stretch;max-width:96vw}#jude-start .slot{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center}" +
+      "#jude-start .slot span{font:20px RBB;width:330px}#jude-start .slot button{min-width:0;font-size:18px;padding:9px 12px}#jude-start button:disabled{opacity:.35}";
+    var cur = null;
+    function go(n) {
+      if (cur.kind === 'college') location.search = '?college&slot=' + n;
+      else if (cur.kind === 'hs') location.search = '?hs=' + cur.state + '&slot=' + n;
+      else {
+        localStorage.setItem('jude_rtg_slot', n);
+        var save = rtgLoad(n);
+        location.search = save && save.phase !== 'hs' ? '?college&rtg' : '?hs=' + (save ? save.state : cur.pick) + '&rtg';
+      }
+    }
+    function draw() {
+      var title = cur.kind === 'rtg' ? 'ROAD TO GLORY' : cur.kind === 'college' ? 'COLLEGE' : cur.state + ' HIGH SCHOOL';
+      home.forEach(function (e) { e.style.display = 'none'; }); panel.style.display = '';
+      panel.innerHTML = '<h1>' + title + '</h1>';
+      var jobs = [];
+      for (var n = 1; n <= SLOTS; n++) jobs.push(describe(cur.kind, cur.state, n));
+      var mine = cur;
+      Promise.all(jobs).then(function (list) {
+        if (mine !== cur) return;
+        list.forEach(function (text, i) {
+          var n = i + 1, row = document.createElement('div'); row.className = 'slot';
+          var label = document.createElement('span'); label.textContent = 'SLOT ' + n + '  -  ' + (text || 'EMPTY'); row.appendChild(label);
+          [[text ? 'PLAY' : 'NEW', 'play', false], ['SAVE FILE', 'export', !text], ['LOAD FILE', 'import', false], ['DELETE', 'delete', !text]].forEach(function (b) {
+            var el = document.createElement('button'); el.textContent = b[0]; el.setAttribute('data-slot', n); el.setAttribute('data-do', b[1]); el.disabled = b[2];
+            if (text) el.setAttribute('data-used', '1'); row.appendChild(el);
+          });
+          panel.appendChild(row);
+        });
+        var back = document.createElement('button'); back.textContent = 'BACK'; back.setAttribute('data-do', 'back'); back.style.alignSelf = 'center'; panel.appendChild(back);
+      });
+    }
+    function fail(e) { alert(e && e.message ? e.message : 'That did not work.'); }
     d.addEventListener('click', function (e) {
-      var go = e.target.getAttribute && e.target.getAttribute('data-go');
-      if (go === 'rtg') { var save; try { save = JSON.parse(localStorage.getItem('jude_rtg')); } catch (x) {}
-        location.search = save && save.phase !== 'hs' ? '?college&rtg' : '?hs=' + (save ? save.state : d.querySelector('select').value) + '&rtg'; }
-      if (go === 'college') location.search = '?college';
-      if (go === 'hs') location.search = '?hs=' + d.querySelector('select').value;
+      var t = e.target, at = function (a) { return t.getAttribute && t.getAttribute(a); };
+      var pick = at('data-go');
+      if (pick) {
+        var sel = d.querySelector('select').value;
+        cur = { kind: pick, state: pick === 'hs' ? sel : '', pick: sel };
+        (pick === 'hs' ? adopt(sel) : Promise.resolve()).then(draw);
+        return;
+      }
+      var act = at('data-do'), n = +at('data-slot');
+      if (!act) return;
+      if (act === 'back') { cur = null; panel.style.display = 'none'; home.forEach(function (el) { el.style.display = ''; }); }
+      else if (act === 'play') go(n);
+      else if (act === 'export') exportSlot(cur.kind, cur.state, n).catch(fail);
+      else if (act === 'delete') { if (confirm('Delete slot ' + n + '? This cannot be undone.')) remove(cur.kind, cur.state, n).then(draw, fail); }
+      else if (act === 'import') {
+        if (at('data-used') && !confirm('Loading a file will replace slot ' + n + '. Continue?')) return;
+        var input = document.createElement('input'); input.type = 'file'; input.accept = '.json,application/json'; input.id = 'jude-file'; input.style.display = 'none';
+        var old = document.getElementById('jude-file'); if (old) old.remove(); d.appendChild(input);
+        input.onchange = function () {
+          if (!input.files[0]) return;
+          input.files[0].text().then(function (text) { return importSlot(cur.kind, cur.state, n, text); }).then(draw, fail);
+        };
+        input.click();
+      }
     });
     d.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
     document.body.appendChild(d);

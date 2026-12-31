@@ -1,6 +1,6 @@
 (function () {
   'use strict';
-  var R = window.RTG, D = window.RTG_DATA, C = R.prepare(D.colleges), KEY = 'jude_rtg';
+  var R = window.RTG, D = window.RTG_DATA, C = R.prepare(D.colleges), KEY = window.JudeRTGKey ? window.JudeRTGKey() : 'jude_rtg';
   var HSQ = new URLSearchParams(location.search).get('hs');
   var S = null, tab = 'home', last = null, asked = false, page = 0;
   var form = {name: '', pos: 'QB', state: HSQ || 'TX', hs: '', stars: 3};
@@ -111,11 +111,11 @@
       if ((r === 255 && g === 0 && b === 255) || (r > 200 && g < 30 && b < 150)) return white;
     });
   }
-  function bodyURL(look, school) {
-    var c = rgb(tint(school)), skin = SKIN[tone(look.sheet)];
+  function bodyURL(look, school, jersey) {
+    var c = rgb(jersey || tint(school)), skin = SKIN[tone(look.sheet)];
     var M = {'255,0,0': c, '128,0,0': dk(c, 0.65), '128,128,255': c, '0,0,255': skin, '255,0,255': [244, 244, 244], '128,0,128': [186, 186, 194], '0,0,128': c, '0,255,0': c, '0,128,0': dk(c, 0.65), '255,255,0': [30, 30, 34]};
     var img = ART['body' + BUILDS[look.build]];
-    return paint('b' + look.build + tone(look.sheet) + school, img, 0, 0, img.width, img.height, function (r, g, b) { return M[r + ',' + g + ',' + b]; });
+    return paint('b' + look.build + tone(look.sheet) + school + (jersey || ''), img, 0, 0, img.width, img.height, function (r, g, b) { return M[r + ',' + g + ',' + b]; });
   }
   function face(f, school, x, y, s) { return '<img alt="" src="' + faceURL(f, school) + '" style="' + pos(x, y, 32 * s, 36 * s) + '">'; }
   function body(look, school, x, y, s) { var i = ART['body' + BUILDS[look.build]]; return '<img alt="" src="' + bodyURL(look, school) + '" style="' + pos(x, y, i.width * s, i.height * s) + '">'; }
@@ -140,7 +140,7 @@
   function line(x, y, w) { return d(x, y, w, 3, '', 'background:#c9c9c2'); }
   function depthList() {
     var yrs = ['FR', 'SO', 'JR', 'SR'];
-    var list = S.rivals.map(function (r) { return {n: r.name, o: r.ovr, y: yrs[Math.min(3, r.yr - 1)]}; }).sort(function (a, b) { return b.o - a.o; });
+    var list = R.ladder(S).map(function (r) { return {n: r.name, o: r.ovr, y: yrs[Math.min(3, r.yr - 1)]}; });
     list.splice(Math.min(list.length, R.depth(S).rank - 1), 0, {n: S.name, o: S.ovr, y: yrs[Math.min(3, S.year - 1)], me: 1});
     return list;
   }
@@ -282,7 +282,7 @@
     var pg = S.offers.length > 3 ? pager(S.offers.length, 3) : ''; if (!pg) page = 0;
     var h = field() + top('SIGNING DAY', 'PICK ONE. NO TAKING IT BACK.', S.ovr + ' OVR');
     S.offers.slice(page * 3, page * 3 + 3).forEach(function (id, i) {
-      var c = C[id], x = 20 + i * 313 + (3 - Math.min(3, S.offers.length - page * 3)) * 156, need = Math.round(60 + c.p * 5.6), role = S.ovr >= need ? 'CAN START' : S.ovr >= need - 6 ? 'QB BATTLE' : 'BACKUP';
+      var c = C[id], x = 20 + i * 313 + (3 - Math.min(3, S.offers.length - page * 3)) * 156, need = Math.round(60 + c.p * 5.6), role = S.ovr >= need ? 'READY' : S.ovr >= need - 6 ? 'CLOSE' : 'BACKUP';
       h += panel(x, 84, 294, 378, short(c.n, 17), tint(c.n)) + mark(c.n, x + 72, 134, 150) + T(x, 296, 294, stars(c.p, false, 3), 26, INK, 'center') + T(x, 336, 294, 'THEIR STARTER  ' + need + ' OVR', 11, DIM, 'center') + T(x, 364, 294, role, 20, INK, 'center') + (id === S.walkOn ? T(x, 390, 294, 'WALK-ON SPOT', 10, BAD, 'center') : '') + B('SIGN HERE', 'sign', id, x + 22, 408, 250, 44, GOLD);
     });
     return h + BACK('menu') + pg;
@@ -315,7 +315,7 @@
     var h = field() + top(mine.toUpperCase(), 'YEAR ' + S.year + '  &middot;  WEEK ' + S.week + '  &middot;  ' + wl('C' + S.year), 'NIL $' + S.money.toLocaleString('en-US'));
     h += panel(20, 84, 452, 244, 'GAME DAY' + toughness(), OR) + mark(mine, 56, 130, 100) + mark(opp, 336, 130, 100) + T(196, 160, 100, 'VS', 30, INK, 'center') + T(20, 238, 226, short(mine, 15), 12, INK, 'center') + T(246, 238, 226, short(opp, 15), 12, INK, 'center') + line(36, 262, 420) + T(36, 272, 200, 'OPPONENT', 11, DIM) + T(236, 270, 220, stars(S.next.p, true), 16, INK, 'right') + T(36, 298, 420, can ? 'YOU ARE STARTING' : 'YOU ARE NOT PLAYING: ' + why, 12, can ? GOOD : BAD);
     var all = depthList(), at = all.findIndex(function (r) { return r.me; }), from = at >= 3 ? at - 2 : 0;
-    var b = S.battle, hint = b ? b.w + '-' + b.l : S.verdict ? why : dp.role !== 'STARTER' && !S.lock && S.ovr < R.battleNeed(S) ? why + '  &middot;  BATTLE AT ' + R.battleNeed(S) + ' OVR' : why;
+    var b = S.battle, hint = b ? b.w + '-' + b.l : S.verdict ? why : dp.rank > 1 && !S.lock && S.ovr < R.battleNeed(S) ? why + '  &middot;  BATTLE AT ' + R.battleNeed(S) + ' OVR' : why;
     h += panel(488, 84, 452, 244, 'QB ROOM  &middot;  ' + hint, b ? RED : null);
     all.slice(from, from + 4).forEach(function (r, k) {
       var y = 128 + k * 49;
@@ -337,19 +337,23 @@
     if (!b && !v) { tab = 'home'; return collegeHome(); }
     var name = b ? b.name : v.name, last = b ? b.last : v.last, w = b ? b.w : v.w, l = b ? b.l : v.l, def = b ? b.defending : v.defending;
     var rival = S.rivals.filter(function (r) { return r.name === name; })[0] || {ovr: S.ovr};
-    var h = field() + top('POSITION BATTLE', mine.toUpperCase() + '  &middot;  WEEK ' + S.week, def ? 'DEFEND YOUR JOB' : 'WIN THE JOB');
-    [[20, 'YOU', myLook(), S.name, S.ovr, w, GREEN], [590, def ? 'CHALLENGER' : 'STARTER', teamFace(name), name, rival.ovr, l, RED]].forEach(function (p) {
+    var h = field() + top('POSITION BATTLE', mine.toUpperCase() + '  &middot;  WEEK ' + S.week, def ? 'DEFEND YOUR SPOT' : b ? 'WIN THE #' + (b.spot - 1 || 1) + ' SPOT' : 'RESULT');
+    [[20, 'YOU', myLook(), S.name, S.ovr, w, GREEN], [590, def ? 'CHALLENGER' : 'AHEAD OF YOU', teamFace(name), name, rival.ovr, l, RED]].forEach(function (p) {
       h += panel(p[0], 84, 350, 290, p[1], p[6]) + head(p[2], mine, p[0] + 111, 130, 128) + T(p[0], 270, 350, short(p[3], 18), 17, INK, 'center') + T(p[0], 298, 350, p[4] + ' OVR', 13, DIM, 'center');
-      for (var i = 0; i < 2; i++) h += frame(p[0] + 123 + i * 56, 328, 48, 32, i < p[5] ? GOLD : '#b9b9b2', i < p[5] ? 'WIN' : '', 2, 0, 'text-align:center;line-height:26px;font-size:11px;');
+      for (var i = 0; i < 3; i++) h += frame(p[0] + 95 + i * 56, 328, 48, 32, i < p[5] ? GOLD : '#b9b9b2', i < p[5] ? 'WIN' : '', 2, 0, 'text-align:center;line-height:26px;font-size:11px;');
     });
-    h += T(380, 190, 200, 'VS', 40, '#fff', 'center') + T(380, 250, 200, 'FIRST TO 2', 14, GOLD, 'center');
-    var msg = v ? (v.won ? (def ? 'YOU KEPT THE JOB' : 'YOU ARE THE NEW STARTER') : 'YOU ARE THE BACKUP') : b.done ? 'NEXT REP IS NEXT WEEK' : 'THIS WEEK: ONE SCRIMMAGE. BEAT HIS SCORE.';
-    h += panel(20, 388, 920, 74, last ? (last.won ? 'YOU WON THE REP' : 'HE WON THE REP') + ':  ' + last.you + ' &middot; ' + last.him : 'HOW IT IS SCORED', last ? (last.won ? GREEN : RED) : NAVY);
-    h += T(20, 432, 920, last || v ? msg : 'YOUR GRADE + DRIVE GOALS + PRACTICE  vs  HIS RATING', 13, v ? (v.won ? GOOD : BAD) : INK, 'center');
+    h += T(380, 190, 200, 'VS', 40, '#fff', 'center') + T(380, 250, 200, 'WIN 2 OF 3', 14, GOLD, 'center');
+    var msg = v ? (v.won ? (def ? 'YOU HELD YOUR SPOT' : v.spot === 1 ? 'YOU ARE THE NEW STARTER' : 'YOU MOVED UP TO #' + v.spot) : 'YOU ARE #' + v.spot + ' ON THE DEPTH CHART') : b.done ? 'NEXT REP IS NEXT WEEK' : 'THIS WEEK: ' + drillNow().name + '. BEAT ' + R.battleTarget(S) + '.';
+    h += panel(20, 388, 920, 74, last ? (last.won ? 'YOU WON THE REP' : 'HE WON THE REP') + ':  ' + last.you + ' &middot; ' + last.him : 'THREE DRILLS, ONE A WEEK', last ? (last.won ? GREEN : RED) : NAVY);
+    h += T(20, 432, 920, last || v ? msg : 'THIS WEEK: ' + drillNow().name + '. BEAT ' + R.battleTarget(S) + '.', 13, v ? (v.won ? GOOD : BAD) : INK, 'center');
     if (v) return h + GO('CONTINUE', 'closeBattle', '');
     if (b.done || S.hurtWeeks) return h + BACK('tab', 'home');
-    return h + BACK('tab', 'home') + B('PRACTICE', 'tab', 'practice', 186, 478, 180, 52, PAPER, INK, 14, S.practiced) + B('SIM REP', 'simRep', '', 450, 478, 170, 52) + GO('PLAY SCRIMMAGE', 'scrim', nextOpp());
+    return h + BACK('tab', 'home') + B('PRACTICE', 'tab', 'practice', 186, 478, 180, 52, PAPER, INK, 14, S.practiced) + B('SIM REP', 'simRep', '', 450, 478, 170, 52) + GO('START DRILL', 'drillGo', '');
   }
+  /* one drill a week, played in the real game (rtg-match.js runs it) */
+  var DRILLS = [{name: 'ROUTE THROWS'}, {name: 'TARGET PRACTICE'}, {name: 'SCRAMBLE LANE'}];
+  function drillNow() { var b = S.battle; return DRILLS[(b.w + b.l) % 3]; }
+
   function agenda() {
     var used = Object.keys(S.plan).reduce(function (t, k) { return t + S.plan[k]; }, 0);
     var h = field() + top('WEEKLY AGENDA', C[S.school].n.toUpperCase() + '  &middot;  WEEK ' + S.week, 'HOURS LEFT ' + (R.ENERGY - used) / 10) + panel(20, 84, 612, 378, 'HOW WILL YOU SPEND YOUR WEEK?');
@@ -459,7 +463,7 @@
     if (tab === 'portal') {
       var h = field() + top('TRANSFER PORTAL', 'OFFSEASON', S.ovr + ' OVR') + panel(20, 84, 920, 378, 'WHO IS CALLING');
       if (!S.portal.length) h += T(20, 260, 920, 'NOBODY IS CALLING.', 18, DIM, 'center');
-      S.portal.slice(0, 5).forEach(function (id, i) { var c = C[id], y = 130 + i * 65, need = Math.round(60 + c.p * 5.6); h += mark(c.n, 40, y + 2, 48) + T(104, y + 6, 300, short(c.n, 18), 17) + T(104, y + 32, 300, stars(c.p, false, 1), 9) + T(430, y + 18, 260, S.ovr >= need ? 'CAN START' : S.ovr >= need - 6 ? 'QB BATTLE' : 'BACKUP', 15) + B('TRANSFER', 'next', id, 740, y + 4, 180, 48, GOLD, INK, 14); });
+      S.portal.slice(0, 5).forEach(function (id, i) { var c = C[id], y = 130 + i * 65, need = Math.round(60 + c.p * 5.6); h += mark(c.n, 40, y + 2, 48) + T(104, y + 6, 300, short(c.n, 18), 17) + T(104, y + 32, 300, stars(c.p, false, 1), 9) + T(430, y + 18, 260, S.ovr >= need ? 'READY' : S.ovr >= need - 6 ? 'CLOSE' : 'BACKUP', 15) + B('TRANSFER', 'next', id, 740, y + 4, 180, 48, GOLD, INK, 14); });
       return h + BACK('tab', 'home');
     }
     var say = dp.role === 'STARTER' ? ['"YOU ARE MY GUY.', 'KEEP EARNING IT."'] : dp.role === 'ROTATION' ? ['"YOU ARE CLOSE.', 'CLOSE DOES NOT START."'] : ['"I WILL BE HONEST. YOU MAY', 'NOT SEE THE FIELD HERE."'];
@@ -548,10 +552,10 @@
     cont: function () { delete S.post; tab = 'home'; },
     up: function (v) { R.upgrade(S, v); },
     closeBattle: function () { delete S.verdict; tab = 'home'; },
+    drillGo: function () { if (!S.battle || S.battle.done || S.hurtWeeks) return; save(); window.JudeDrill(C[S.school].n); return 'wait'; },
     simRep: function () {
       if (S.battle) R.battleRep(S, 8 + (S.ovr - S.battle.ovr) / 4 + Math.random() * 4 - 2, Math.random() < 0.4 ? 1 : 0);
     },
-    scrim: function (v) { S.pending = {mine: mySchool(), opp: v, pos: S.pos, name: S.name, ovr: S.ovr, battle: true}; save(); window.JudeMatch(S.pending); return 'wait'; },
     abil: function (v) { R.buyAbility(S, v); },
     opt: function (v) { var p = v.split(':'); setPref(p[0], +p[1]); },
     skin: function (v) { var L = myLook(); L.sheet = TONES[+v][0]; L.k = 0; page = 0; },

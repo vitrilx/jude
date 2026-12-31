@@ -9,25 +9,28 @@
   /* How hard each star rating is. ovr = start, cap = potential ceiling range,
    * xp = growth speed. Low stars start lower, top out lower and need more work. */
   var STARS = {
-    1: {ovr: 56, cap: [70, 86], xp: 0.90, tape: 0,    label: 'Unknown', blurb: 'Extreme games, weak help, very slow recruiting.'},
-    2: {ovr: 61, cap: [74, 89], xp: 0.95, tape: 150,  label: 'Under the radar', blurb: 'Hard games, thin help, slow recruiting.'},
-    3: {ovr: 66, cap: [79, 92], xp: 1.00, tape: 350,  label: 'Solid recruit', blurb: 'Hard games. Big schools want wins first.'},
-    4: {ovr: 72, cap: [85, 95], xp: 1.05, tape: 700,  label: 'Blue chip', blurb: 'Your difficulty setting. Big offers.'},
-    5: {ovr: 78, cap: [90, 99], xp: 1.10, tape: 1100, label: 'Phenom', blurb: 'Your difficulty setting. Everyone wants you.'}
+    1: {ovr: 52, cap: [66, 83], xp: 0.75, tape: 0,    label: 'Unknown', blurb: 'Extreme games, weak help. Nobody is watching.'},
+    2: {ovr: 57, cap: [71, 86], xp: 0.85, tape: 100,  label: 'Under the radar', blurb: 'Extreme games, thin help, slow recruiting.'},
+    3: {ovr: 63, cap: [77, 90], xp: 0.95, tape: 250,  label: 'Solid recruit', blurb: 'Hard games. Big schools want stars and wins.'},
+    4: {ovr: 70, cap: [84, 95], xp: 1.00, tape: 600,  label: 'Blue chip', blurb: 'Hard games. Elite schools still want proof.'},
+    5: {ovr: 77, cap: [90, 99], xp: 1.10, tape: 1000, label: 'Phenom', blurb: 'Hard games. Stay elite or lose it.'}
   };
   /* Low recruits have it harder. stars = what you started as, plus one per college year after the first.
    * level: game difficulty (3 Hard, 4 Extreme, 0 = your own setting). opp/mates: rating points added to them / taken from your help.
    * tape: share of good film that counts. pick: extra tape lost per turnover. */
   var HARD = {
-    1: {level: 4, opp: 2, mates: 2, tape: 0.55, pick: 40},
-    2: {level: 3, opp: 1, mates: 1, tape: 0.70, pick: 30},
-    3: {level: 3, opp: 0, mates: 0, tape: 0.85, pick: 15},
-    4: {level: 0, opp: 0, mates: 0, tape: 1, pick: 0},
-    5: {level: 0, opp: 0, mates: 0, tape: 1, pick: 0}
+    1: {level: 4, opp: 3, mates: 3, tape: 0.45, pick: 60},
+    2: {level: 4, opp: 2, mates: 2, tape: 0.60, pick: 45},
+    3: {level: 3, opp: 1, mates: 1, tape: 0.75, pick: 30},
+    4: {level: 3, opp: 0, mates: 0, tape: 0.90, pick: 20},
+    5: {level: 3, opp: 0, mates: 0, tape: 1, pick: 15}
   };
   function hardness(s) { return HARD[clamp((s.startStars || 3) + (s.phase === 'hs' ? 0 : (s.year || 1) - 1), 1, 5)]; }
-  /* HS wins a program wants to see before it offers. Only for 1-3 star starts. */
-  function winsNeeded(s, c) { return s.startStars > 3 ? 0 : c.p >= 4 ? 4 : c.p >= 3 ? 3 : 0; }
+  /* HS wins and star rating a program wants before it offers. 1-2 star starts need one more win. */
+  function winsNeeded(s, c) { var w = c.p >= 4 ? 4 : c.p >= 3 ? 3 : c.p >= 2.5 ? 2 : 0; return w && (s.startStars || 3) <= 2 ? Math.min(5, w + 1) : w; }
+  function starsNeeded(c) { return c.p >= 5 ? 5 : c.p >= 4 ? 4 : c.p >= 3 ? 3 : 0; }
+  /* schools you can never get, going by the stars you started with: a 1 star never gets a 3-5 star school */
+  function inReach(s, c) { var st = s.startStars || 3; return !(st === 1 && c.p >= 3) && starsNeeded(c) <= st + 2; }
   var POS = {
     QB: {n: 1, moments: ['Hit the out route on 3rd and 6', 'Throw the deep post', 'Escape the blitz and make a play', 'Lead the two-minute drill', 'Fit it into the red zone window', 'Read the disguised coverage']},
     RB: {n: 1, moments: ['Find the cutback lane', 'Convert 3rd and short', 'Break a tackle in space', 'Pick up the blitzing backer', 'Catch the checkdown and go', 'Punch it in from the 3']},
@@ -44,7 +47,7 @@
     risky: {label: 'Go for it', odds: -0.17, gain: 1.6, big: 0.36, mistake: 0.27}
   };
   /* Tape needed for an offer, by program prestige (1-5). */
-  var NEED = [[1, 260], [1.5, 420], [2, 620], [2.5, 850], [3, 1120], [3.5, 1420], [4, 1750], [4.5, 2100], [5, 2450]];
+  var NEED = [[1, 300], [1.5, 520], [2, 780], [2.5, 1100], [3, 1450], [3.5, 1850], [4, 2350], [4.5, 2850], [5, 3300]];
   function need(p) { for (var i = NEED.length - 1; i >= 0; i--) if (p >= NEED[i][0]) return NEED[i][1]; return NEED[0][1]; }
 
   var BLUE = {5: 'Alabama|Georgia|Ohio State|Texas|Oregon|Michigan|Notre Dame',
@@ -173,7 +176,7 @@
     s.log.push({lv: 'HS', opp: g.opp, win: win, score: g.score});
     var wins = s.log.filter(function (l) { return l.lv === 'HS' && l.win; }).length;
     addXp(s, 20 + Math.max(0, g.score) / 12);
-    var stars = s.tape >= 2300 ? 5 : s.tape >= 1650 ? 4 : s.tape >= 1000 ? 3 : s.tape >= 500 ? 2 : 1;
+    var stars = s.tape >= 2900 ? 5 : s.tape >= 2150 ? 4 : s.tape >= 1350 ? 3 : s.tape >= 650 ? 2 : 1;
     stars = clamp(stars, s.startStars - 1, s.startStars + 2);
     if (s.week < 4) stars = Math.max(stars, s.stars); /* no drop until the season is done */
     if (stars !== s.stars) news(s, stars > s.stars ? 'You climbed to ' + stars + ' stars.' : 'Your rating slipped to ' + stars + ' stars.');
@@ -182,7 +185,7 @@
     var watching = s.targets.map(function (id) { return colleges[id]; });
     for (var i = 0; i < 3; i++) { var c = pickOne(s, colleges); if (c.p <= s.stars + 0.5 && c.p >= s.stars - 1.5) watching.push(c); }
     watching.forEach(function (c) {
-      if (s.offers.indexOf(c.id) < 0 && s.tape >= assessed(s, c) && wins >= winsNeeded(s, c)) { s.offers.push(c.id); news(s, c.n + ' offered you a scholarship.'); }
+      if (s.offers.indexOf(c.id) < 0 && inReach(s, c) && s.tape >= assessed(s, c) && wins >= winsNeeded(s, c) && s.stars >= starsNeeded(c)) { s.offers.push(c.id); news(s, c.n + ' offered you a scholarship.'); }
     });
     if (s.week >= 5) {
       s.phase = 'signing';
@@ -196,7 +199,7 @@
     return {win: win};
   }
   /* what this school needs from you: home-state schools are a bit easier */
-  function assessed(s, c) { return Math.round(need(c.p) * (c.st === s.state ? 0.92 : 1)); }
+  function assessed(s, c) { return Math.round(need(c.p) * (c.st === s.state ? 0.95 : 1) * (inReach(s, c) ? 1 : 1.6)); }
 
   /* ----- college ----- */
   function rivals(s, p) {
@@ -204,58 +207,68 @@
     for (var i = 0; i < n; i++) {
       var star = i < POS[s.pos].n;
       list.push({name: pickOne(s, ['J.', 'D.', 'M.', 'T.', 'C.', 'A.', 'K.', 'R.']) + ' ' + pickOne(s, ['Carter', 'Brooks', 'Nguyen', 'Alvarez', 'Hayes', 'Okafor', 'Bishop', 'Ramsey', 'Tate', 'Vaughn', 'Mercer', 'Solis']),
-        ovr: Math.round(57 + p * 5.6 + int(s, -3, 3) + (star ? 3 : -5 - i)), yr: int(s, star ? 2 : 1, 4)});
+        ovr: Math.round(57 + p * 5.6 + int(s, -3, 3) + (star ? 5 : -4 - i)), yr: int(s, star ? 2 : 1, 4)});
     }
     return list;
   }
   function enroll(s, c) {
     s.school = c.id; s.prest = c.p; s.phase = 'college'; s.year = s.year || 1; s.week = 1;
-    s.trust = s.school === s.walkOn ? 15 : 28 + s.stars * 3;
+    s.trust = s.school === s.walkOn ? 8 : 18 + s.stars * 3;
     s.gpa = s.gpa || 3.0; s.leader = 40; s.health = 90; s.fit = 60; s.brand = s.brand || 5 + s.stars * 4; s.money = s.money || 0;
     s.rivals = rivals(s, c.p); s.record = [0, 0]; s.event = null; s.plan = {acad: 20, lead: 20, health: 20, fit: 30, brand: 10};
     s.season = {games: 0, score: 0, big: 0, bad: 0}; s.career = s.career || {games: 0, score: 0, big: 0, seasons: []};
     news(s, 'You enrolled at ' + c.n + '.');
-    s.battle = null; s.lock = null; s.verdict = null; checkBattle(s, true);
+    s.battle = null; s.lock = null; s.verdict = null; s.spot = ratingSpot(s); checkBattle(s, true);
   }
   function standing(s) { return s.ovr + (s.trust - 50) / 8; }
+  /* the other players at your spot, best first. You sit at s.spot (1 = top) and only move by winning battles. */
+  function ladder(s) { return s.rivals.slice().sort(function (a, b) { return b.ovr - a.ovr; }); }
+  function ratingSpot(s) { var me = standing(s); return 1 + s.rivals.filter(function (r) { return r.ovr >= me; }).length; }
+  function spotOf(s) { if (!s.spot) s.spot = s.lock && s.lock.starter ? 1 : ratingSpot(s); return clamp(s.spot, 1, s.rivals.length + 1); }
   function depth(s) {
-    var me = standing(s), n = POS[s.pos].n;
-    var rank = 1 + s.rivals.filter(function (r) { return r.ovr >= me; }).length;
-    /* a battle, or the result of one, outranks the ratings */
-    if (s.battle) rank = s.battle.defending ? 1 : 2;
-    else if (s.lock) rank = s.lock.starter ? 1 : Math.max(2, rank);
+    var rank = spotOf(s), n = POS[s.pos].n;
     return {rank: rank, starters: n, role: rank <= n ? 'STARTER' : rank === n + 1 ? 'ROTATION' : 'BENCH'};
   }
 
-  /* ----- position battles: best of 3, one rep a week ----- */
-  var REACH = 9; /* how close you must be to the starter to force a battle */
-  function topRival(s) { return s.rivals.reduce(function (a, r) { return !a || r.ovr > a.ovr ? r : a; }, null); }
-  /* OVR you still need before the coach lets you challenge */
-  function battleNeed(s) { return Math.ceil(topRival(s).ovr - REACH - (s.trust - 50) / 8); }
+  /* ----- position battles: one spot at a time, three drills, one a week ----- */
+  var REACH = 9; /* how close you must be to the player above you to force a battle */
+  function above(s) { return ladder(s)[spotOf(s) - 2] || null; }
+  /* OVR you still need before the coach lets you challenge the next spot */
+  function battleNeed(s) { var r = above(s); return r ? Math.ceil(r.ovr - REACH - (s.trust - 50) / 8) : 0; }
   function checkBattle(s, camp) {
     if (s.battle || s.lock) return;
-    var r = topRival(s), gap = r.ovr - standing(s), defending = gap <= 0;
-    if (defending ? gap < -2.5 : gap > REACH || (!camp && s.trust < 30)) return;
-    s.battle = {name: r.name, ovr: r.ovr, yr: r.yr, w: 0, l: 0, defending: defending, done: false, boost: 0, last: null};
-    news(s, defending ? 'QB battle: ' + r.name + ' wants your job.' : 'QB battle: you vs ' + r.name + '.');
+    var up = above(s), down = ladder(s)[spotOf(s) - 1], me = standing(s), r = null, defending = false;
+    if (up && up.ovr - me <= REACH && (camp || s.trust >= 30)) r = up;
+    else if (down && down.ovr >= me - 2.5) { r = down; defending = true; }
+    if (!r) return;
+    s.battle = {name: r.name, ovr: r.ovr, yr: r.yr, spot: spotOf(s), w: 0, l: 0, defending: defending, done: false, boost: 0, last: null};
+    news(s, defending ? s.pos + ' battle: ' + r.name + ' wants your spot.' : s.pos + ' battle: you vs ' + r.name + ' for #' + (spotOf(s) - 1) + '.');
   }
-  /* rep score 0-99 from your grade and drive goals; his comes from his rating */
-  function battleRep(s, grade, goals) {
+  /* the score you have to beat this week; it is set once so it cannot be rerolled */
+  function battleTarget(s) {
+    var b = s.battle;
+    if (!b.him) b.him = clamp(Math.round(62 + (b.ovr - s.ovr) * 2 + int(s, -8, 8) + (hardness(s).level === 4 ? 10 : hardness(s).level === 3 ? 5 : 0)), 40, 85);
+    return b.him;
+  }
+  /* one finished rep, scored 0-100 */
+  function scoreRep(s, score) {
     var b = s.battle; if (!b || b.done) return null;
-    var you = clamp(Math.round(grade * 6 + goals * 10 + (s.trust - 50) / 10 + b.boost), 5, 99);
-    var him = clamp(Math.round(52 + (b.ovr - s.ovr) * 2 + int(s, -10, 10) + (hardness(s).level === 4 ? 4 : hardness(s).level === 3 ? 2 : 0)), 20, 95);
-    var won = you > him;
+    var him = battleTarget(s), you = clamp(Math.round(score + b.boost), 0, 100), won = you > him;
     if (won) b.w++; else b.l++;
-    b.last = {you: you, him: him, won: won}; b.done = true; b.boost = 0;
-    if (b.w >= 2 || b.l >= 2) endBattle(s, b.w >= 2);
+    b.last = {you: you, him: him, won: won}; b.done = true; b.boost = 0; b.him = 0; b.live = null;
+    if (b.w + b.l >= 3) endBattle(s, b.w >= 2); /* all three drills get played */
     return b;
   }
+  /* a rep you did not play is graded from practice film */
+  function battleRep(s, grade, goals) { return scoreRep(s, clamp(Math.round(grade * 6 + goals * 10 + (s.trust - 50) / 10), 5, 99)); }
   function endBattle(s, won) {
     var b = s.battle;
-    s.lock = {starter: won, weeks: won ? 5 : 4};
-    s.trust = clamp(s.trust + (won ? 12 : -6), 0, 100);
-    news(s, won ? (b.defending ? 'You kept the starting job.' : 'You won the starting job.') : b.name + ' wins the starting job.');
-    s.verdict = {won: won, name: b.name, w: b.w, l: b.l, defending: b.defending, last: b.last};
+    if (!b.defending && won) s.spot = spotOf(s) - 1;
+    if (b.defending && !won) s.spot = spotOf(s) + 1;
+    s.lock = {weeks: b.defending ? (won ? 4 : 2) : won ? 2 : 3};
+    s.trust = clamp(s.trust + (won ? 10 : -6), 0, 100);
+    news(s, won ? (b.defending ? 'You held on to #' + s.spot + '.' : 'You moved up to #' + s.spot + '.') : b.name + (b.defending ? ' takes your spot.' : ' keeps the spot.'));
+    s.verdict = {won: won, name: b.name, w: b.w, l: b.l, defending: b.defending, last: b.last, spot: s.spot};
     s.battle = null;
   }
   var ENERGY = 100;
@@ -324,7 +337,7 @@
     var film = n ? sc / n : 0;
     return clamp(Math.round((s.ovr - 79) * 3.4 + clamp(film, -100, 420) / 16 + Math.min(n, 30) * 0.3 + (s.prest - 3) * 3), 0, 100);
   }
-  function round(st) { return st >= 82 ? 1 : st >= 74 ? 2 : st >= 67 ? 3 : st >= 60 ? 4 : st >= 54 ? 5 : st >= 48 ? 6 : st >= 42 ? 7 : 0; }
+  function round(st) { return st >= 86 ? 1 : st >= 79 ? 2 : st >= 72 ? 3 : st >= 65 ? 4 : st >= 59 ? 5 : st >= 53 ? 6 : st >= 47 ? 7 : 0; }
   function seasonEnd(s) {
     var c = s.career;
     c.games += s.season.games; c.score += s.season.score; c.big += s.season.big;
@@ -336,14 +349,14 @@
     if (transferTo != null) { var c = colleges[transferTo]; var keepYear = s.year; s.walkOn = null; enroll(s, c); s.year = keepYear; s.trust = 30; return; }
     s.phase = 'college'; s.week = 1; s.record = [0, 0]; s.season = {games: 0, score: 0, big: 0, bad: 0}; s.health = 90;
     /* seniors leave, the rest improve, a new blue-chip arrives */
-    var fresh = rivals(s, s.prest);
+    var fresh = rivals(s, s.prest), was = spotOf(s), gone = ladder(s).slice(0, was - 1).filter(function (r) { return r.yr >= 4; }).length;
     s.rivals = s.rivals.map(function (r, i) { return r.yr >= 4 ? fresh[i] : {name: r.name, yr: r.yr + 1, ovr: Math.min(96, r.ovr + int(s, 0, 3))}; });
-    s.battle = null; s.lock = null; s.verdict = null; checkBattle(s, true);
+    s.spot = Math.max(1, was - gone); s.battle = null; s.lock = null; s.verdict = null; checkBattle(s, true);
   }
   /* schools that would take you in the portal */
   function portal(s, colleges) {
-    var value = stock(s) / 20 + (s.ovr - 60) / 12;
-    var pool = colleges.filter(function (c) { return c.id !== s.school && c.p <= value + 1 && c.p >= value - 1; });
+    var value = stock(s) / 24 + (s.ovr - 60) / 14;
+    var pool = colleges.filter(function (c) { return c.id !== s.school && inReach(s, c) && c.p <= value + 0.5 && c.p >= value - 1.5 && (c.p < 4 || s.ovr >= 51 + c.p * 5.6); });
     var out = [];
     while (pool.length && out.length < 6) out.push(pool.splice(Math.floor(rnd(s) * pool.length), 1)[0].id);
     return out;
@@ -374,8 +387,8 @@
     if (fx.xp) addXp(s, fx.xp * 0.5);
   }
 
-  var api = {hardness: hardness, winsNeeded: winsNeeded, dilemma: dilemma, choose: choose, STARS: STARS, POS: POS, APPROACH: APPROACH, ENERGY: ENERGY, prepare: prepare, create: create, hsGame: hsGame, moment: moment, odds: odds, toggleTarget: toggleTarget,
-    hsFinish: hsFinish, assessed: assessed, enroll: enroll, depth: depth, setPlan: setPlan, practice: practice, upgrade: upgrade, XPN: XPN, ATTRS: ATTRS, TIERS: TIERS, ABILITIES: ABILITIES, ensure: ensure, attrCost: attrCost, blocked: blocked, archetype: archetype, tier: tier, activeTier: activeTier, buyAbility: buyAbility, goalRewards: goalRewards, battleNeed: battleNeed, checkBattle: checkBattle, battleRep: battleRep, topRival: topRival,
+  var api = {hardness: hardness, winsNeeded: winsNeeded, starsNeeded: starsNeeded, inReach: inReach, dilemma: dilemma, choose: choose, STARS: STARS, POS: POS, APPROACH: APPROACH, ENERGY: ENERGY, prepare: prepare, create: create, hsGame: hsGame, moment: moment, odds: odds, toggleTarget: toggleTarget,
+    hsFinish: hsFinish, assessed: assessed, enroll: enroll, depth: depth, battleTarget: battleTarget, scoreRep: scoreRep, ladder: ladder, setPlan: setPlan, practice: practice, upgrade: upgrade, XPN: XPN, ATTRS: ATTRS, TIERS: TIERS, ABILITIES: ABILITIES, ensure: ensure, attrCost: attrCost, blocked: blocked, archetype: archetype, tier: tier, activeTier: activeTier, buyAbility: buyAbility, goalRewards: goalRewards, battleNeed: battleNeed, checkBattle: checkBattle, battleRep: battleRep,
     startWeek: startWeek, finishWeek: finishWeek, stock: stock, round: round, nextYear: nextYear, portal: portal, declare: declare, rnd: rnd};
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.RTG = api;
 })(this);

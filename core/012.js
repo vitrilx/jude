@@ -192,7 +192,7 @@ var RBSaveStorage = (function () {
       // prefix varies by build, so match only recognized save filenames.
       var legacy = [];
       try {
-        for (var j = 0; j < window.localStorage.length; j++) {
+        for (var j = 0; DB_NAME === 'RBC27_DynastySaves' && j < window.localStorage.length; j++) {
           var key = window.localStorage.key(j);
           var match = /((?:backup_)?savedata(?:[2-5])?\.ini)$/i.exec(key);
           if (match) legacy.push([key, match[1]]);
@@ -79801,6 +79801,7 @@ window.RBC27DragStep = function (ball, c, mx, my) {
   window.RBC27DragSteer = {x: dx, y: dy};
 };
 window.RBC27ThrowOnRun = function (ball, cont, mx, my) {
+  if (window.RBC27Opt && !window.RBC27Opt.tor) return;
   if (window.RBC27 && window.RBC27.online && window.RBC27.online()) return;
   var list = ball.gmlholder && ball.gmlholder !== -4 ? GetWithArray(ball.gmlholder) : null;
   var qb = list && list[0], c = GetWithArray(cont)[0];
@@ -108172,6 +108173,7 @@ function gml_Object_obj_controller_Draw_64(_inst, _other) {
 function gml_Object_obj_controller_Draw_72(_inst, _other) {
   gml_Script_s_obj_controller_draw_begin(_inst, _other);
   RBDefense.drawIndicators();
+  if (window.RBC27DrillZones) window.RBC27DrillZones();
 }
 function gml_Object_obj_controller_Draw_0(_inst, _other) {
   // The field and all selection markers are drawn before any player body.
@@ -109395,7 +109397,7 @@ function gml_Object_obj_player_Draw_0(_inst, _other) {
   if (yyGetBool(_inst.gmlpmap) && yyGetBool(yyfnotequal(yyInst(_inst, _other, YYASSET_REF(0x00000069)).gmlstate, 10))) {
     {
       var gmla = yyfdivide(__yy_gml_errCheck(yyfplus(__yy_gml_errCheck(sin(yyfdivide(__yy_gml_errCheck(g_pBuiltIn.get_current_time()), 200))), 1)), 2);
-      var gmlcol = !!_inst.gmloffense === !!RBDefense.playing(yyInst(_inst,_other,YYASSET_REF(0x00000069))) ? 255 : 65535;
+      var gmlcol = !!_inst.gmloffense === !!RBDefense.playing(yyInst(_inst,_other,YYASSET_REF(0x00000069))) && RBC27Opt.stars ? 255 : 65535;
       if (yyGetBool(yyfequal(yyInst(_inst, _other, gmlball).gmlstate, 0)) && yyGetBool(yyGetBool(yyfequal(_inst.sprite_index, YYASSET_REF(0x01000025))) || yyGetBool(yyfequal(_inst.sprite_index, YYASSET_REF(0x01000010))) || yyGetBool(yyfequal(_inst.sprite_index, YYASSET_REF(0x0100013b))))) {
         {
           draw_sprite_ext(_inst, gml_Script_s_spr_from_bt(_inst, _other, YYASSET_REF(0x01000024), _inst.gmlbody_type), _inst.image_index, _inst.x, yyfminus(__yy_gml_errCheck(_inst.y), __yy_gml_errCheck(_inst.gmlz)), _inst.image_xscale, _inst.image_yscale, 0, gmlcol, gmla);
@@ -117532,6 +117534,54 @@ function rb_toggle_scorebug_option(_inst, _other) {
 // Uses only GameMaker's own buttons/text; no custom stadium sound system.
 // ============================================================================
 var rb_options_page=0;
+/* page 2 = gameplay, page 3 = game day. Saved on this device. */
+var RBC27Opt = (function () {
+  var o = {drag: 1, tor: 1, stars: 1, goals: 1};
+  try { var s = JSON.parse(localStorage.getItem('jude_game_options')); for (var k in o) if (s && (s[k] === 0 || s[k] === 1)) o[k] = s[k]; } catch (e) {}
+  window.RBC27Opt = o;
+  window.RBC27DragRun = !!o.drag;
+  return o;
+})();
+var rb_options_extra = [[], []];
+function rb_options_toggle(key) {
+  return function () {
+    RBC27Opt[key] = RBC27Opt[key] ? 0 : 1;
+    if (key === 'drag') window.RBC27DragRun = !!RBC27Opt.drag;
+    try { localStorage.setItem('jude_game_options', JSON.stringify(RBC27Opt)); } catch (e) {}
+    rb_options_extra.forEach(function (page) { page.forEach(function (r) { if (r.key === key) r.button.gmltext = r.words[RBC27Opt[key]]; }); });
+  };
+}
+function rb_options_build_extra() {
+  var btn = rb_options_get(100305), lab = rb_options_get(100314);
+  if (!btn || !lab) return;
+  function make(t, x, y) {
+    var i = yyInst(null, null, instance_create_layer(x, y, t.layer, t.object_index));
+    i.image_xscale = t.image_xscale; i.image_yscale = t.image_yscale;
+    i.gmlhalign = t.gmlhalign; i.gmlfont = t.gmlfont; i.gmlcolour = t.gmlcolour;
+    return i;
+  }
+  var rows = [
+    [['drag', 'DRAG TO RUN', ['OFF', 'ON']], ['tor', 'THROW ON RUN', ['OFF', 'ON']]],
+    [['stars', 'RIVAL STARS', ['YELLOW', 'RED']], ['goals', 'DRIVE GOALS', ['HIDDEN', 'SHOWN']]]
+  ];
+  rb_options_extra = rows.map(function (page, p) {
+    return page.map(function (r, n) {
+      var y = 72 + (n + p) * 44; /* game day starts below the scorebug row */
+      var b = make(btn, 262, y), l = make(lab, 260, y + 16);
+      b.gmltext = r[2][RBC27Opt[r[0]]]; b.gmlonClickAction = rb_options_toggle(r[0]);
+      l.gmltext = r[1]; l.gmldraw_box = false;
+      return {key: r[0], words: r[2], button: b, label: l};
+    });
+  });
+}
+function rb_options_show_extra() {
+  rb_options_extra.forEach(function (page, p) {
+    var on = rb_options_page === p + 1;
+    page.forEach(function (r) {
+      r.button.visible = on; r.button.gmlactive = on; r.label.visible = on;
+    });
+  });
+}
 var rb_options_ready=false;
 var rb_options_baseline=null;
 var rb_options_regular_ids=[
@@ -117559,6 +117609,7 @@ function rb_options_apply_page() {
     rb_options_set(id,rb_options_page===0 && !!initial && initial.visible,initial && initial.active);
   });
   rb_options_scorebug_ids.forEach(function(id){rb_options_set(id,rb_options_page===2);});
+  rb_options_show_extra();
   // The room's MAIN MENU / EXHIBITION / HEAD 2 HEAD buttons stay hidden:
   // settings.js puts its own MAIN MENU under CREDITS on page 1, and the home
   // screen already has Exhibition and Head 2 Head.
@@ -117602,9 +117653,9 @@ function rb_options_init(_inst,_other) {
   rb_options_baseline=Object.create(null);
   // Position the mod controls in clear room space, not over stock settings.
   var placement={
-    100305:[372,56],100314:[370,72],
+    100305:[262,72],100314:[260,88],
     100279:[195,192],102982:[75,192],102983:[315,192],
-    102980:[8,13],102981:[440,13],102984:[236,34]
+    102980:[8,13],102981:[446,40],102984:[236,34]
   };
   Object.keys(placement).forEach(function(id){
     var obj=rb_options_get(Number(id));
@@ -117617,6 +117668,7 @@ function rb_options_init(_inst,_other) {
   });
   // Scorebug button is now on the mod page for all supported platforms.
   rb_refresh_scorebug_option_button();
+  rb_options_build_extra();
   rb_options_ready=true;
   rb_options_apply_page();
   console.info('[RBC27 Options]',rb_options_revision,'initialized; 3 pages');
@@ -171385,8 +171437,15 @@ Object.freeze(_9a);
           break;
         }
         case _d22: {
-          var depthMask = _FH.getParameter(_FH.DEPTH_WRITEMASK);
-          var colorMask = _FH.getParameter(_FH.COLOR_WRITEMASK);
+          var rbcGL = _FH;
+          if (!rbcGL.rbcMasks) {
+            var rbcM = rbcGL.rbcMasks = {d: rbcGL.getParameter(rbcGL.DEPTH_WRITEMASK), c: rbcGL.getParameter(rbcGL.COLOR_WRITEMASK)};
+            var rbcD = rbcGL.depthMask, rbcC = rbcGL.colorMask;
+            rbcGL.depthMask = function (v) { rbcM.d = !!v; return rbcD.call(this, v); };
+            rbcGL.colorMask = function (r, g, b, a) { rbcM.c = [!!r, !!g, !!b, !!a]; return rbcC.call(this, r, g, b, a); };
+          }
+          var depthMask = rbcGL.rbcMasks.d;
+          var colorMask = rbcGL.rbcMasks.c;
           _FH.depthMask(true);
           _FH.colorMask(true, true, true, true);
           _m4 = _C22[i + 2];
@@ -190548,7 +190607,7 @@ function _ON2() {
   return _9O2 + "." + g_pBuiltIn.game_id + ".";
 }
 function _hG(_Zq) {
-  return g_pBuiltIn._PN2 + _Zq;
+  return g_pBuiltIn._PN2 + (window.RBC27SlotTag ? window.RBC27SlotTag(_Zq) : '') + _Zq;
 }
 var _5B = 0;
 var _9B = 1;

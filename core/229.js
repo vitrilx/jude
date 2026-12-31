@@ -620,6 +620,12 @@
     .map(row => [row[uidCol].trim(), row]));
   const files = new Map(Array.from(rows, ([uid, row]) => [uid, row[fileCol]?.trim()])
     .filter(([uid, file]) => file && !window.RBC27D3?.isUid(uid)));
+  window.RBC27FieldImage = async name => {
+    const nameCol = headers.indexOf('name');
+    const row = Array.from(rows.values()).find(r => r[nameCol]?.trim() === name);
+    const tile = row && STANDALONE_FIELDS[row[fileCol]?.trim()];
+    return tile ? downloadFieldAtlas('tiles/' + tile) : null;
+  };
   // Prewarm the artwork actually needed by this fixture. Regular home
   // matches use one atlas, while bowls warm the venue and their much smaller
   // endzone/round overlays instead of two unrelated 2048px team atlases.

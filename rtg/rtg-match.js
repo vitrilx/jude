@@ -8,12 +8,11 @@
     var p = {len: 0, diff: 2, sound: 1, weather: 1, drag: 1, dir: 1};
     try { var saved = JSON.parse(localStorage.getItem('jude_rtg_settings')); for (var k in saved) if (k in p && typeof saved[k] === 'number') p[k] = saved[k]; } catch (e) {}
     if (!own) own = {len: m.gmlop_matchlength, diff: m.gmlop_difficulty, autorun: m.gmlop_autorun, dir: get(m.gmlmap_options, 'exh_op_drivedir'), sound: get(m.gmlmap_options, 'op_soundfx'), weather: get(m.gmlmap_options, 'op_weather')};
-    if (job.battle) p.len = -1; /* camp scrimmages are short */
     m.gmlop_matchlength = p.len; m.gmlop_difficulty = Math.max(p.diff, hard.level); m.gmlop_autorun = 1; root.RBC27DragRun = p.drag !== 0;
     set(m.gmlmap_options, 'exh_op_drivedir', p.dir);
     set(m.gmlmap_options, 'op_soundfx', p.sound); set(m.gmlmap_options, 'op_weather', p.weather);
     job.mins = 2 + p.len;
-    var st = root.JudeRTG.state(); if (st && st.pending) { st.pending.mins = job.mins; localStorage.setItem('jude_rtg', JSON.stringify(st)); }
+    var st = root.JudeRTG.state(); if (st && st.pending) { st.pending.mins = job.mins; localStorage.setItem(root.JudeRTGKey ? root.JudeRTGKey() : 'jude_rtg', JSON.stringify(st)); }
   }
   function restore() {
     if (!own) return;
@@ -22,7 +21,7 @@
     set(m.gmlmap_options, 'exh_op_drivedir', own.dir);
     set(m.gmlmap_options, 'op_soundfx', own.sound); set(m.gmlmap_options, 'op_weather', own.weather);
     own = null;
-    root.RBC27DragRun = true;
+    root.RBC27DragRun = !(root.RBC27Opt && !root.RBC27Opt.drag);
     stopTracking();
   }
   function bump(list, by, skip) {
@@ -56,10 +55,10 @@
     return null;
   }
   /* a plain cover while the game passes through its own exhibition screen */
-  function cover(on) {
+  function cover(on, title, sub) {
     var c = document.getElementById('rtgload');
     if (on && !c) {
-      c = document.createElement('div'); c.id = 'rtgload'; c.innerHTML = '<div style="text-align:center;line-height:1.8">GAME DAY<div style="font-size:14px;color:#fff">A NEW DRIVE GOAL EVERY TIME YOU GET THE BALL</div></div>';
+      c = document.createElement('div'); c.id = 'rtgload'; c.innerHTML = '<div style="text-align:center;line-height:1.8">' + (title || 'GAME DAY') + '<div style="font-size:14px;color:#fff">' + (sub || 'A NEW DRIVE GOAL EVERY TIME YOU GET THE BALL') + '</div></div>';
       c.style.cssText = 'position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;background:#17223f;color:#ffd23f;font:32px RTGP,monospace';
       document.body.appendChild(c);
     } else if (!on && c) c.remove();
@@ -105,6 +104,259 @@
       app.insertAdjacentHTML('afterbegin', '<div class="flash">Could not start the match. Use Sim game.</div>');
     }
   };
+  /* ---------- position battle drills: the game's own practice, your team only ---------- */
+  var DRILL = [
+    {name: 'ROUTE THROWS', mode: 3, reps: 8, tip: 'BEAT THE COVERAGE. DON\'T THROW IT TO THE WRONG JERSEY', unit: 'CAUGHT'},
+    {name: 'TARGET PRACTICE', mode: 4, reps: 0, tip: '20 ON THE CLOCK. HIT THE LIT ZONE: SHORT 1, MID 2, DEEP 3', unit: 'POINTS'},
+    {name: 'SCRAMBLE LANE', mode: 2, reps: 3, tip: 'DRAG FORWARD AND HOLD TO RUN. THE ZONE DEFENDERS WILL TACKLE YOU', unit: 'YARDS'}
+  ];
+  var dr = null, bar = null;
+  function room() { return Number(root.g_pBuiltIn.get_current_room()) % 0x1000000; }
+  function first(id) { var a = root.GetWithArray(id); return a && a[0]; }
+  function all(id) { var a = root.GetWithArray(id) || [], out = []; for (var k in a) if (a.hasOwnProperty(k) && a[k]) out.push(a[k]); return out; }
+  function score() {
+    /* against real coverage: 5 catches of 8, 6 target points or 10 yards a run all score in the 70s-80s */
+    var v = dr.d.mode === 3 ? dr.live.got * 16 : dr.d.mode === 4 ? dr.live.got * 12 : dr.live.got / dr.d.reps * 7.5;
+    return Math.max(0, Math.min(100, Math.round(v)));
+  }
+  /* Coverage: your own teammates in the other jersey. Distances are downfield from your QB (20 = one yard). */
+  function made(obj, make) {
+    var before = all(root.YYASSET_REF(obj));
+    make();
+    return all(root.YYASSET_REF(obj)).filter(function (d) { return before.indexOf(d) < 0; })[0] || null;
+  }
+  function offense(pos) { return all(root.YYASSET_REF(0x6c)).filter(function (p) { return !pos || Number(p.gmlposition) === pos; }); }
+  /* job: 'zone' guards its box, 'man' shadows your receiver, 'rush' comes after you */
+  function defender(c, other, job, z, speed) {
+    var p = made(0x6d, function () { root.instance_create_layer(0, 0, 'Players', root.YYASSET_REF(0x6d)); });
+    if (!p) return;
+    root.gml_Script_s_set_skills_and_skin(p, c);
+    p.gmlposition = job === 'rush' ? 6 : 9;
+    p.x = (z.x1 + z.x2) / 2; p.y = (z.y1 + z.y2) / 2;
+    p.rbDrill = {job: job, z: z, speed: Math.min(1, speed)};
+    return p;
+  }
+  function box(qb, way, from, to, top, bottom, lit) {
+    var a = qb.x + from * way, b = qb.x + to * way;
+    return {x1: Math.min(a, b), x2: Math.max(a, b), y1: top, y2: bottom, lit: !!lit};
+  }
+  function zones(c, other) {
+    var d = dr.d, hardBy = Math.max(0, dr.level - 2) * 0.08, qb = offense(1)[0], way = Number(c.gmldrivedir) || 1;
+    if (!qb) return;
+    dr.paint = [];
+    var cover = function (job, from, to, top, bottom, speed, hide) {
+      var z = box(qb, way, from, to, top, bottom);
+      if (!hide) dr.paint.push(z);
+      return defender(c, other, job, z, speed);
+    };
+    if (d.mode === 3) {
+      var sp = 0.55 + hardBy + dr.live.rep * 0.03, wr = offense(4)[0] || offense().filter(function (p) { return Number(p.gmlposition) !== 1 && Number(p.gmlposition) !== 5; })[0];
+      cover('zone', 90, 200, 150, 292, sp);
+      cover('zone', 90, 200, 308, 450, sp);
+      cover('zone', 220, 340, 200, 400, sp);
+      /* a corner lines up on your receiver and runs with him */
+      if (wr) { var k = cover('man', 60, 80, wr.y - 20, wr.y + 20, sp + 0.12, true); if (k) { k.x = wr.x + 50 * way; k.y = wr.y; } }
+      if (dr.live.rep >= 2) cover('rush', 110, 130, 330, 370, 1, true);
+    } else if (d.mode === 4) {
+      /* the bag is replaced by one in a lit zone, with coverage around it */
+      all(root.YYASSET_REF(0x6e)).forEach(function (old) { root.instance_destroy(old); });
+      var n = Math.floor(Math.random() * 3), depth = [[80, 160], [180, 260], [290, 370]][n];
+      var top = 160 + Math.floor(Math.random() * 3) * 60, sp2 = 0.45 + hardBy + dr.live.got * 0.03;
+      var lit = box(qb, way, depth[0], depth[1], top, top + 150, true);
+      dr.paint.push(lit);
+      var bag = made(0x6e, function () { root.gml_Script_s_create_dummy(c, other, (lit.x1 + lit.x2) / 2, top + 75, 1 + hardBy * 4, 0, 50); });
+      if (bag) bag.gmledge_pause = 80;
+      cover('zone', depth[0] - 25, depth[1] + 25, top - 10, top + 160, sp2);
+      if (n) cover('zone', depth[0] - 70, depth[0] - 20, 180, 420, sp2 + 0.1);
+      dr.value = n + 1;
+    } else {
+      var sp3 = 0.5 + hardBy + dr.live.rep * 0.07;
+      cover('zone', 90, 190, 180, 420, sp3);
+      cover('zone', 230, 330, 168, 300, sp3 + 0.05); cover('zone', 230, 330, 300, 432, sp3 + 0.05);
+      cover('zone', 370, 480, 168, 300, sp3 + 0.1); cover('zone', 370, 480, 300, 432, sp3 + 0.1);
+    }
+  }
+  /* where each coverage man heads, every frame */
+  function steer(p) {
+    var j = p.rbDrill, z = j.z, ball = first(root.global.gmlmaster_ball), c = first(root.YYASSET_REF(0x69));
+    if (j.job === 'rush' || !ball || !c) return;
+    var state = Number(ball.gmlstate), way = Number(c.gmldrivedir) || 1, force = j.speed;
+    var tx = (z.x1 + z.x2) / 2, ty = (z.y1 + z.y2) / 2;
+    var near = function (o, pad) { return o.x > z.x1 - pad && o.x < z.x2 + pad && o.y > z.y1 - pad && o.y < z.y2 + pad; };
+    var wr = offense().filter(function (o) { return Number(o.gmlposition) !== 1 && Number(o.gmlposition) !== 5; })[0];
+    var who = ball.gmlholder && ball.gmlholder !== -4 ? first(ball.gmlholder) : null;
+    if (state === 0) { p.gmljforce = 0; return; }
+    if (state === 3) {
+      var land = first(root.YYASSET_REF(0x70)), spot = land && land.gmlbounce_x ? {x: land.gmlbounce_x, y: land.gmlbounce_y} : ball;
+      if (j.job === 'man' && wr) { tx = wr.x; ty = wr.y; }
+      else if (near(spot, 45)) { tx = spot.x; ty = spot.y; }
+      force += 0.15;
+    } else if (state === 5 && who && who.gmloffense) {
+      if (near(who, 40) || j.job === 'man') { tx = who.x; ty = who.y; force += 0.1; }
+    } else if (j.job === 'man' && wr) {
+      tx = wr.x + 18 * way; ty = wr.y;
+    } else if (wr) {
+      tx = Math.max(z.x1, Math.min(z.x2, wr.x)); ty = Math.max(z.y1, Math.min(z.y2, wr.y));
+    }
+    var far = Math.hypot(tx - p.x, ty - p.y);
+    if (far < 4) { p.gmljforce = 0; return; }
+    p.gmljdir = root.point_direction(p.x, p.y, tx, ty);
+    p.gmljforce = Math.min(1, force, Math.max(0.3, far / 20));
+  }
+  if (typeof RBDefense !== 'undefined') {
+    var steerBase = RBDefense.steer;
+    RBDefense.steer = function (p) {
+      if (dr && !dr.done && p.rbDrill) return steer(p);
+      return steerBase.apply(this, arguments);
+    };
+  }
+  /* drawn by the game itself, over the field and under the players (see rtgbuild.py) */
+  root.RBC27DrillZones = function () {
+    if (!dr || dr.done || room() !== 17) return;
+    (dr.paint || []).forEach(function (z) {
+      root.draw_set_colour(z.lit ? 65535 : 16777215);
+      root.draw_set_alpha(z.lit ? 0.3 : 0.14); root.draw_rectangle(z.x1, z.y1, z.x2, z.y2, false);
+      root.draw_set_alpha(z.lit ? 1 : 0.65); root.draw_rectangle(z.x1, z.y1, z.x2, z.y2, true); root.draw_rectangle(z.x1 + 2, z.y1 + 2, z.x2 - 2, z.y2 - 2, true);
+    });
+    root.draw_set_alpha(1); root.draw_set_colour(16777215);
+  };
+  function saveState() { localStorage.setItem(root.JudeRTGKey ? root.JudeRTGKey() : 'jude_rtg', JSON.stringify(root.JudeRTG.state())); }
+  /* adds the play that just ended to the drill total */
+  function bank() {
+    if (!dr.open) return;
+    dr.open = false;
+    if (dr.d.mode === 3) dr.live.got += dr.caught ? 1 : 0;
+    if (dr.d.mode === 2) dr.live.got += Math.round(dr.yards);
+    dr.live.rep++;
+    saveState();
+  }
+  function drillBar() {
+    if (!dr || dr.done) return;
+    if (!bar) {
+      bar = document.createElement('div'); bar.id = 'rtgdrill';
+      bar.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:8px;text-align:center;z-index:99999;background:#16233f;color:#fff;border:3px solid #111;padding:5px 14px;font:14px/1.6 RTGP,monospace;white-space:nowrap';
+      bar.innerHTML = '<div></div><div style="font-size:11px;color:#ffd23f"></div><button style="position:absolute;left:100%;margin-left:8px;bottom:0;font:12px RTGP,monospace;background:#e9e9e4;border:3px solid #111;padding:6px 10px;cursor:pointer">END DRILL</button>';
+      bar.lastChild.onclick = function () { finish(); };
+      document.body.appendChild(bar);
+    }
+    var c = first(root.YYASSET_REF(0x69)), d = dr.d;
+    var where = d.reps ? 'REP ' + Math.min(d.reps, dr.live.rep + 1) + '/' + d.reps : 'TIME ' + Math.max(0, Math.ceil(c ? Number(c.gmlseconds) : 20));
+    var line = d.name + '  &middot;  ' + where + '  &middot;  ' + d.unit + ' ' + dr.live.got + '  &middot;  BEAT ' + dr.him;
+    if (bar.rbHtml !== line) bar.firstChild.innerHTML = bar.rbHtml = line;
+    bar.children[1].textContent = d.tip;
+  }
+  function watch() {
+    if (!dr || dr.done) return;
+    if (room() !== 17) { if (dr.entered) finish(); return; }
+    var c = first(root.YYASSET_REF(0x69)), ball = first(root.global.gmlmaster_ball);
+    if (!c || !ball) return;
+    dr.entered = true;
+    var who = ball.gmlholder && ball.gmlholder !== -4 ? first(ball.gmlholder) : null;
+    if (who && !who.gmloffense) { /* picked off: the rep is over */
+      ball.gmlholder = -4; ball.gmlstate = 17; who = null; dr.caught = false;
+    }
+    if (who && Number(who.gmlposition) !== 1) dr.caught = true;
+    if (who && dr.d.mode === 2) {
+      var yds = (Number(who.x) - Number(c.gmlx_scrim)) * (Number(c.gmldrivedir) || 1) / 20;
+      if (yds > dr.yards) dr.yards = Math.min(25, yds);
+    }
+    if (dr.d.mode === 4) {
+      var pts = Number(c.gmlpractice_score_qb_mode) || 0;
+      if (pts > dr.pts) { dr.live.got += dr.value || 1; dr.pts = pts; saveState(); }
+      if (Number(c.gmlseconds) < 1 && Number(ball.gmlstate) === 0) finish();
+    }
+    drillBar();
+  }
+  function finish() {
+    if (!dr || dr.done) return;
+    bank();
+    dr.done = true;
+    root.clearInterval(dr.timer);
+    if (bar) bar.remove();
+    var you = score(), st = root.JudeRTG.state(), b = root.RTG.scoreRep(st, you), last = b && b.last;
+    st.showBattle = true; saveState();
+    var o = document.createElement('div'); o.id = 'rtgdone';
+    o.style.cssText = 'position:fixed;inset:0;z-index:2147483647;display:flex;flex-direction:column;gap:22px;align-items:center;justify-content:center;background:rgba(14,22,44,.86);color:#fff;font:20px RTGP,monospace;text-align:center';
+    o.innerHTML = '<div style="color:#ffd23f;font-size:30px">' + dr.d.name + ' DONE</div><div>YOUR SCORE ' + (last ? last.you : you) + '  &middot;  TO BEAT ' + (last ? last.him : dr.him) + '</div>' +
+      '<div style="font-size:26px;color:' + (last && last.won ? '#6ee06e' : '#ff7a6a') + '">' + (last && last.won ? 'YOU WON THE REP' : 'HE WON THE REP') + '</div>' +
+      '<button style="font:18px RTGP,monospace;background:#ffd23f;border:4px solid #111;padding:12px 34px;cursor:pointer">CONTINUE</button>';
+    o.lastChild.onclick = function () { location.reload(); };
+    document.body.appendChild(o);
+  }
+  var setUp = root.gml_Script_s_set_up_practice;
+  root.gml_Script_s_set_up_practice = function (inst, other) {
+    if (!dr) return setUp.apply(this, arguments);
+    if (dr.done) return;
+    bank();
+    var d = dr.d, c = inst;
+    if (d.reps ? dr.live.rep >= d.reps : dr.open === false && Number(c.gmlpractice_count) > 0 && Number(c.gmlseconds) < 1) return finish();
+    dr.open = true; dr.caught = false; dr.yards = 0;
+    /* 0 keeps passing practice on passing; 1 lets the QB run himself; in target practice it moves the bag further out */
+    c.gmlpractice_success = d.mode === 3 ? 0 : d.mode === 2 ? 1 : Math.min(8, dr.live.got);
+    var message = root.gml_Script_s_create_message;
+    root.gml_Script_s_create_message = function () {}; /* no tutorial popups */
+    try { setUp.apply(this, arguments); } finally { root.gml_Script_s_create_message = message; }
+    if (d.mode === 4 && Number(c.gmlpractice_count) === 1) c.gmlseconds = 20;
+    c.gmltap_msg = '';
+    zones(c, other);
+  };
+  /* the stock practice hints ("throw the ball backwards") don't belong in a drill */
+  var str = root.gml_Script_s_str;
+  root.gml_Script_s_str = function (inst, other, key) { if (dr && /^training_/.test(key)) return '';
+    /* the stock practice calls plenty of dead plays "success": say what really happened */
+    if (dr && (key === 'match_Success' || key === 'match_Fail')) {
+      if (dr.d.mode === 3) return dr.caught ? 'Caught' : 'No catch';
+      if (dr.d.mode === 2) return Math.round(dr.yards) + ' yards';
+    }
+    return str.apply(this, arguments); };
+  var endQb = root.gml_Script_s_end_qb_mode_practice;
+  root.gml_Script_s_end_qb_mode_practice = function () { if (dr) return finish(); return endQb.apply(this, arguments); };
+  /* a drill never writes to any dynasty */
+  var saveGame = root.gml_Script_s_savegame;
+  root.gml_Script_s_savegame = function () { if (dr) return; return saveGame.apply(this, arguments); };
+
+  root.JudeDrill = function (school) {
+    var app = document.getElementById('rtg');
+    var fail = function (e) {
+      console.error('[RTG] could not start the drill', e);
+      dr = null; job = null; cover(false); app.style.display = 'flex';
+      app.insertAdjacentHTML('afterbegin', '<div class="flash">Could not start the drill. Use Sim rep.</div>');
+    };
+    try {
+      var st = root.JudeRTG.state(), b = st.battle, m = master();
+      var d = DRILL[(b.w + b.l) % 3];
+      if (!b.live || b.live.kind !== d.mode) b.live = {kind: d.mode, rep: 0, got: 0};
+      job = {pos: st.pos, name: st.name, battle: true};
+      hard = {level: root.RTG.hardness(st).level, opp: 0, mates: 0};
+      var him = root.RTG.battleTarget(st);
+      saveState();
+      root.rb_college_exh_begin(m, m);
+      var fx = root.global.gmlexh_fix, mine = uidByName(m, school);
+      if (mine === null) throw new Error('team not found: ' + school);
+      set(fx, 'away_team', mine); set(fx, 'home_team', mine);
+      m.gmlplayerteamindex = 1;
+      cover(true, d.name, d.tip);
+      app.style.display = 'none';
+      var tries = 0, wait = root.setInterval(function () {
+        if (++tries > 100) { root.clearInterval(wait); return fail('timeout'); }
+        if (room() !== ROOM_UNIFORMS) return;
+        root.clearInterval(wait);
+        try {
+          var mm = master();
+          mm.gmlplayerteamindex = 1;
+          apply(mm);
+          root.RBC27DragRun = true;
+          root.gml_Script_s_set_up_uniforms_exhibition(mm, mm);
+          mm.gmlgamepractice = d.mode; mm.gmlintro = 99;
+          dr = {d: d, him: him, level: hard.level, live: b.live, open: false, done: false, caught: false, yards: 0, pts: 0};
+          root.room_goto(root.YYASSET_REF(0x03000011));
+          dr.timer = root.setInterval(watch, 50);
+          root.setTimeout(function () { cover(false); }, 1800);
+        } catch (e) { fail(e); }
+      }, 100);
+    } catch (e) { fail(e); }
+  };
+
   /* your player takes the starting spot at your position */
   var rosters = root.rb_college_exh_rosters;
   root.rb_college_exh_rosters = function () {
@@ -180,6 +432,7 @@
     return pool[(t.seed + t.list.length) % pool.length];
   }
   function show(title, body, color) {
+    if (root.RBC27Opt && !root.RBC27Opt.goals) return hide();
     if (!hud) {
       hud = document.createElement('div'); hud.id = 'rtggoal';
       hud.style.cssText = 'position:fixed;right:8px;top:6px;text-align:center;z-index:99999;pointer-events:none;background:#16233f;color:#fff;border:3px solid #111;padding:5px 10px;font:14px/1.5 RTGP,monospace;white-space:nowrap';
@@ -218,7 +471,8 @@
     if (d && score > d.score) { d.points = score - d.score; if (d.points >= 6) d.td = true; }
     if (d && t.pmap) {
       var now = stats(t.pmap);
-      if (now.comp > d.last.comp) d.long = Math.max(d.long, now.yds - d.last.yds);
+      /* the completion is counted at the catch but its yards only when the play ends, so go by the yards */
+      if (now.yds > d.last.yds) d.long = Math.max(d.long, now.yds - d.last.yds);
       d.comp = now.comp - d.base.comp; d.yds = now.yds - d.base.yds; d.rush = now.rush - d.base.rush;
       d.turnover = now.lost > d.base.lost; if (now.td > d.base.td) d.td = d.points = true;
       d.last = now;
