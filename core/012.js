@@ -38286,7 +38286,7 @@ function gml_Script_btn_click_OptionsZoom(_inst, _other) {
         if (!__yy__v432.hasOwnProperty(__yy__v433)) continue;
         var __yy__v434 = __yy__v432[__yy__v433];
         {
-          ds_map_set(__yy__v434.gmlmap_options, "op_zoom", !yyGetBool(ds_map_find_value(__yy__v434.gmlmap_options, "op_zoom")));
+          rbZoomNext(__yy__v434.gmlmap_options);
           gml_Script_s_update_options(__yy__v434, _inst);
         }
       }
@@ -61435,7 +61435,7 @@ function gml_Script_s_update_options(_inst, _other) {
     }
     switch (___swc815___) {
       case 0: {
-        yyInst(_inst, _other, 100298).gmltext = gml_Script_s_str(_inst, _other, "ui_On");
+        yyInst(_inst, _other, 100298).gmltext = rbZoomLabel();
         break;
       }
       case 1: {
@@ -98136,7 +98136,7 @@ function gml_Script_s_pause_options_update_buttons(_inst, _other) {
             }
             switch (___swc1739___) {
               case 0: {
-                yyInst(_inst, _other, gmlbtn).gmltext = gml_Script_s_str(_inst, _other, "ui_On");
+                yyInst(_inst, _other, gmlbtn).gmltext = rbZoomLabel();
                 break;
               }
               case 1: {
@@ -98356,7 +98356,7 @@ function gml_Script_s_pause_options_button_action(_inst, _other) {
           for (var __yy__v2031 in __yy__v2030) {
             if (!__yy__v2030.hasOwnProperty(__yy__v2031)) continue;
             var __yy__v2032 = __yy__v2030[__yy__v2031];
-            ds_map_set(__yy__v2032.gmlmap_options, "op_zoom", !yyGetBool(ds_map_find_value(__yy__v2032.gmlmap_options, "op_zoom")));
+            rbZoomNext(__yy__v2032.gmlmap_options);
           }
         }
         break;
@@ -106883,15 +106883,14 @@ function gml_Object_obj_camera_Alarm_0(_inst, _other) {
     }
   }
 }
-/* camera zoom: a button, the mouse wheel or - and = while a game is on */
+/* camera zoom: picked in Options */
 var RB_ZOOMS = [['CLOSEST', 0.7], ['CLOSE', 0.85], ['NORMAL', 1], ['WIDE', 1.2]];
-var rbZoomAt = 2, rbZoomNow = 1, rbZoomSeen = 0, rbZoomBtn = null;
+var rbZoomAt = 2, rbZoomNow = 1, rbZoomSeen = 0;
 try { var rbZ = localStorage.getItem('rbc27_zoom'); if (rbZ !== null && RB_ZOOMS[+rbZ]) rbZoomAt = +rbZ; } catch (e) {}
 rbZoomNow = RB_ZOOMS[rbZoomAt][1];
 function rbSetZoom(i) {
   rbZoomAt = Math.max(0, Math.min(RB_ZOOMS.length - 1, i));
   try { localStorage.setItem('rbc27_zoom', rbZoomAt); } catch (e) {}
-  if (rbZoomBtn) rbZoomBtn.textContent = 'ZOOM: ' + RB_ZOOMS[rbZoomAt][0];
 }
 function rbUserZoom(base, most) {
   rbZoomSeen = Date.now();
@@ -106899,26 +106898,15 @@ function rbUserZoom(base, most) {
   /* never wider than the field art goes */
   return Math.min(Number(base) * rbZoomNow, Math.max(Number(base), Number(most) || Number(base)));
 }
-if (typeof window !== 'undefined' && window.document) {
-  setInterval(function () {
-    if (!document.body) return;
-    if (!rbZoomBtn) {
-      rbZoomBtn = document.createElement('button');
-      rbZoomBtn.id = 'rbzoom';
-      rbZoomBtn.style.cssText = 'position:fixed;right:8px;bottom:8px;z-index:9000;display:none;font:bold 11px monospace;padding:7px 9px;background:#f4f1e8;color:#16213a;border:3px solid #000;touch-action:manipulation;cursor:pointer';
-      ['pointerdown', 'pointerup', 'mousedown', 'mouseup', 'touchstart', 'touchend'].forEach(function (t) { rbZoomBtn.addEventListener(t, function (e) { e.stopPropagation(); }); });
-      rbZoomBtn.addEventListener('click', function (e) { e.stopPropagation(); rbSetZoom((rbZoomAt + 1) % RB_ZOOMS.length); rbZoomBtn.blur(); });
-      document.body.appendChild(rbZoomBtn);
-      rbSetZoom(rbZoomAt);
-    }
-    rbZoomBtn.style.display = Date.now() - rbZoomSeen < 500 ? 'block' : 'none';
-  }, 250);
-  window.addEventListener('wheel', function (e) { if (Date.now() - rbZoomSeen < 500 && e.deltaY) rbSetZoom(rbZoomAt + (e.deltaY > 0 ? 1 : -1)); }, {passive: true});
-  window.addEventListener('keydown', function (e) {
-    if (Date.now() - rbZoomSeen >= 500) return;
-    if (e.key === '-') rbSetZoom(rbZoomAt + 1); else if (e.key === '=' || e.key === '+') rbSetZoom(rbZoomAt - 1);
-  });
+/* the Zoom row in Options steps Normal, Close, Closest, Wide, Off */
+var RB_ZOOM_ORDER = [2, 1, 0, 3];
+function rbZoomNext(opts) {
+  var on = yyGetBool(ds_map_find_value(opts, "op_zoom")), k = RB_ZOOM_ORDER.indexOf(rbZoomAt);
+  if (!on) { ds_map_set(opts, "op_zoom", 1); rbSetZoom(2); }
+  else if (k === RB_ZOOM_ORDER.length - 1) { ds_map_set(opts, "op_zoom", 0); rbSetZoom(2); }
+  else rbSetZoom(RB_ZOOM_ORDER[k + 1]);
 }
+function rbZoomLabel() { var n = RB_ZOOMS[rbZoomAt][0]; return n.charAt(0) + n.slice(1).toLowerCase(); }
 function gml_Object_obj_camera_Step_2(_inst, _other) {
   if (yyGetBool(is_undefined(_inst.gmlzoom))) {
     {
