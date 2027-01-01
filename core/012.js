@@ -2764,6 +2764,7 @@ var RBDefense = {
       if(Number(p.gmlposition)===2 && down<=2 && required>4)score-=42;
       if(Number(p.gmlposition)!==2 && depth>=8)score+=10;
       if(extreme && depth>=17)score+=12;
+      if(window.RBC27IsMine && window.RBC27IsMine(p))score+=24;
       if(this.qbReadPersonality)score+=this.qbReadPersonality*(i%2?2:-2);
       if(score>bestScore){bestScore=score;best=p;bestRead=read;}
     }
@@ -64578,7 +64579,7 @@ function gml_Script_s_update_ball(_inst, _other) {
             }
           }
         } else {
-          if (yyfequal(yyInst(_inst, _other, YYASSET_REF(0x00000062)).gmlgamepractice, 3)) {
+          if (yyfequal(yyInst(_inst, _other, YYASSET_REF(0x00000062)).gmlgamepractice, 3) && !(window.RBC27SkillDrill && window.RBC27SkillDrill())) {
             {
               yyInst(_inst, _other, gmlcont).gmltap_msg = "";
               _inst.gmlstate = 16;
@@ -65230,6 +65231,37 @@ function rbAttackWay(p) {
   if (goal === rbGL()) return -1;
   return Number(p && p.gmlfacing);
 }
+function rbCpuReturnTD(cont, other) {
+  var g = GetWithArray(YYASSET_REF(0x62))[0], ball = RBDefense.ball();
+  if (!cont || !ball || (g && g.gmlgamepractice) || RBDefense.playing(cont)) return false;
+  if (Number(ball.gmlstate) !== 5 || !ball.gmlholder || ball.gmlholder === -4) return false;
+  if (Number(cont.gmldown) >= 6 && Number(cont.gmldown) !== 99) return false;
+  if (Number(cont.gmlkicking) !== 0) return false;
+  var h = GetWithArray(ball.gmlholder)[0];
+  if (!h || h.gmldead || h.gmloffense) return false;
+  var y = Number(h.y);
+  if (y < 132 || y > 468) return false;
+  var way = Number(cont.gmldrivedir) === -1 ? -1 : 1;
+  var x = way === 1 ? Math.min(Number(h.x), Number(ball.x)) : Math.max(Number(h.x), Number(ball.x));
+  if (way === 1 ? x > rbGL() : x < rbGR()) return false;
+  var scorer = Number(cont.gmlpossession) ? 0 : 1;
+  gml_Script_s_destroy_match_objects(cont, other);
+  cont.gmlteam_score[scorer] = Number(cont.gmlteam_score[scorer] || 0) + 6;
+  cont.gmlscored_by = scorer;
+  cont.gmlpossession = scorer;
+  RBDefense.syncBothDirection(cont);
+  RBDefense.liveSnap = false;
+  RBDefense.clearScoringTransition();
+  if (cont.gmlcollege_overtime) {
+    gml_Script_s_college_overtime_one_team_won(cont, other);
+  } else {
+    cont.gmldown = 6;
+    cont.gmlcomm_stage = 10; /* the CPU takes its own extra point */
+  }
+  cont.gmlstate = 1;
+  cont.gmlcomm_proceed = true;
+  return true;
+}
 function gml_GlobalScript_s_check_ball_position(_inst, _other) {
   _inst.gmls_check_ball_position = __yy_method(_inst, gml_Script_s_check_ball_position);
 }
@@ -65237,6 +65269,7 @@ function gml_Script_s_check_ball_position(_inst, _other) {
   {
     var rbBallController = yyInst(_inst, _other, YYASSET_REF(0x00000069));
     if (RBDefense.enforceLiveTouchdown(_inst, rbBallController)) return;
+    if (rbCpuReturnTD(rbBallController, _other)) return;
     if (RBDefense.updateLiveLateral(_inst, rbBallController)) return;
     if (!yyGetBool(gml_Script_s_is_ball_dead(_inst, _other))) {
       {
@@ -69904,7 +69937,7 @@ function gml_Script_s_check_human_control(_inst, _other) {
       return;
     }
     window.RBC27RunnerAt = Date.now();
-    if (window.RBC27Rolling || window.RBC27DragSteer || Date.now() - (window.RBC27DragEndedAt || 0) < 150) { global.gmlflickVelX = 0; global.gmlflickVelY = 0; return; }
+    if ((window.RBC27NotMine && window.RBC27NotMine()) || window.RBC27Rolling || window.RBC27DragSteer || Date.now() - (window.RBC27DragEndedAt || 0) < 150) { global.gmlflickVelX = 0; global.gmlflickVelY = 0; return; }
     // On-screen joystick: once he's past the line a push is one move, like a swipe.
     var push = window.RBC27StickPush;
     if (push) {
@@ -79790,7 +79823,7 @@ window.RBC27DragStep = function (ball, c, mx, my) {
   if (!rbcDrag) rbcDrag = {x: mx, y: my, at: Date.now(), steering: false};
   var d = rbcDrag, list = ball.gmlholder && ball.gmlholder !== -4 ? GetWithArray(ball.gmlholder) : null, p = list && list[0];
   var k = GetWithArray(c)[0];
-  if (Number(ball.gmlstate) !== 5 || !p || !k || !p.gmloffense || p.gmldead || (window.RBDefense && window.RBDefense.playing(k))) return;
+  if ((window.RBC27NotMine && window.RBC27NotMine()) || Number(ball.gmlstate) !== 5 || !p || !k || !p.gmloffense || p.gmldead || (window.RBDefense && window.RBDefense.playing(k))) return;
   var dx = mx - d.x, dy = my - d.y, len = Math.hypot(dx, dy);
   if (len < 20 || Date.now() - d.at < 200) return; /* a quick swipe is still a juke or a dive */
   var dir = Number(k.gmldrivedir) === -1 ? -1 : 1;
@@ -79801,6 +79834,7 @@ window.RBC27DragStep = function (ball, c, mx, my) {
   window.RBC27DragSteer = {x: dx, y: dy};
 };
 window.RBC27ThrowOnRun = function (ball, cont, mx, my) {
+  if (window.RBC27NotMine && window.RBC27NotMine()) return;
   if (window.RBC27Opt && !window.RBC27Opt.tor) return;
   if (window.RBC27 && window.RBC27.online && window.RBC27.online()) return;
   var list = ball.gmlholder && ball.gmlholder !== -4 ? GetWithArray(ball.gmlholder) : null;
@@ -106849,6 +106883,42 @@ function gml_Object_obj_camera_Alarm_0(_inst, _other) {
     }
   }
 }
+/* camera zoom: a button, the mouse wheel or - and = while a game is on */
+var RB_ZOOMS = [['CLOSEST', 0.7], ['CLOSE', 0.85], ['NORMAL', 1], ['WIDE', 1.2]];
+var rbZoomAt = 2, rbZoomNow = 1, rbZoomSeen = 0, rbZoomBtn = null;
+try { var rbZ = localStorage.getItem('rbc27_zoom'); if (rbZ !== null && RB_ZOOMS[+rbZ]) rbZoomAt = +rbZ; } catch (e) {}
+rbZoomNow = RB_ZOOMS[rbZoomAt][1];
+function rbSetZoom(i) {
+  rbZoomAt = Math.max(0, Math.min(RB_ZOOMS.length - 1, i));
+  try { localStorage.setItem('rbc27_zoom', rbZoomAt); } catch (e) {}
+  if (rbZoomBtn) rbZoomBtn.textContent = 'ZOOM: ' + RB_ZOOMS[rbZoomAt][0];
+}
+function rbUserZoom(base, most) {
+  rbZoomSeen = Date.now();
+  rbZoomNow += (RB_ZOOMS[rbZoomAt][1] - rbZoomNow) * 0.15;
+  /* never wider than the field art goes */
+  return Math.min(Number(base) * rbZoomNow, Math.max(Number(base), Number(most) || Number(base)));
+}
+if (typeof window !== 'undefined' && window.document) {
+  setInterval(function () {
+    if (!document.body) return;
+    if (!rbZoomBtn) {
+      rbZoomBtn = document.createElement('button');
+      rbZoomBtn.id = 'rbzoom';
+      rbZoomBtn.style.cssText = 'position:fixed;right:8px;bottom:8px;z-index:9000;display:none;font:bold 11px monospace;padding:7px 9px;background:#f4f1e8;color:#16213a;border:3px solid #000;touch-action:manipulation;cursor:pointer';
+      ['pointerdown', 'pointerup', 'mousedown', 'mouseup', 'touchstart', 'touchend'].forEach(function (t) { rbZoomBtn.addEventListener(t, function (e) { e.stopPropagation(); }); });
+      rbZoomBtn.addEventListener('click', function (e) { e.stopPropagation(); rbSetZoom((rbZoomAt + 1) % RB_ZOOMS.length); rbZoomBtn.blur(); });
+      document.body.appendChild(rbZoomBtn);
+      rbSetZoom(rbZoomAt);
+    }
+    rbZoomBtn.style.display = Date.now() - rbZoomSeen < 500 ? 'block' : 'none';
+  }, 250);
+  window.addEventListener('wheel', function (e) { if (Date.now() - rbZoomSeen < 500 && e.deltaY) rbSetZoom(rbZoomAt + (e.deltaY > 0 ? 1 : -1)); }, {passive: true});
+  window.addEventListener('keydown', function (e) {
+    if (Date.now() - rbZoomSeen >= 500) return;
+    if (e.key === '-') rbSetZoom(rbZoomAt + 1); else if (e.key === '=' || e.key === '+') rbSetZoom(rbZoomAt - 1);
+  });
+}
 function gml_Object_obj_camera_Step_2(_inst, _other) {
   if (yyGetBool(is_undefined(_inst.gmlzoom))) {
     {
@@ -106869,7 +106939,7 @@ function gml_Object_obj_camera_Step_2(_inst, _other) {
   var gml_y = gml_cur_y;
   var gmldes_zoom = 1.2;
   var gml_spd = 0.03;
-  var gml_pan = yyftime(__yy_gml_errCheck(_inst.gmlview_width), __yy_gml_errCheck(_inst.gmlzoom));
+  var gml_pan = _inst.gmlview_width * _inst.gmlzoom * rbZoomNow;
   {
     var __yy__v2276 = GetWithArray(YYASSET_REF(0x00000069));
     for (var __yy__v2277 in __yy__v2276) {
@@ -106980,7 +107050,7 @@ function gml_Object_obj_camera_Step_2(_inst, _other) {
           gmlby = 280;
         }
         gml_x = yyfminus(__yy_gml_errCheck(__yy__v2281.x), __yy_gml_errCheck(yyftime(__yy_gml_errCheck(gml_pan), 0.5)));
-        gml_y = yyfminus(__yy_gml_errCheck(gmlby), __yy_gml_errCheck(yyftime(yyftime(__yy_gml_errCheck(_inst.gmlview_height), __yy_gml_errCheck(_inst.gmlzoom)), 0.5)));
+        gml_y = yyfminus(__yy_gml_errCheck(gmlby), __yy_gml_errCheck((_inst.gmlview_height * _inst.gmlzoom * rbZoomNow * 0.5)));
         if (yyGetBool(__yy__v2281.gmlholder) && yyGetBool(gml_Script_s_aiming(__yy__v2281, _inst))) {
           {
             var gmldist = gml_Script_s_get_distance_to_furthest_teammate(__yy__v2281, _inst, __yy__v2281.gmlholder);
@@ -107007,7 +107077,8 @@ function gml_Object_obj_camera_Step_2(_inst, _other) {
   } else {
     _inst.gmlzoom = lerp(_inst.gmlzoom, gmldes_zoom, 0.02);
   }
-  camera_set_view_size(g_pBuiltIn.view_camera[__yy_gml_array_check_index(0, g_pBuiltIn.view_camera)], yyftime(__yy_gml_errCheck(_inst.gmlview_width), __yy_gml_errCheck(_inst.gmlzoom)), yyftime(__yy_gml_errCheck(_inst.gmlview_height), __yy_gml_errCheck(_inst.gmlzoom)));
+  var rbZ = rbUserZoom(_inst.gmlzoom, Math.min(g_pBuiltIn.room_width / _inst.gmlview_width, g_pBuiltIn.room_height / _inst.gmlview_height));
+  camera_set_view_size(g_pBuiltIn.view_camera[__yy_gml_array_check_index(0, g_pBuiltIn.view_camera)], _inst.gmlview_width * rbZ, _inst.gmlview_height * rbZ);
   var gmlcam_w = camera_get_view_width(g_pBuiltIn.view_camera[__yy_gml_array_check_index(0, g_pBuiltIn.view_camera)]);
   var gmlcam_h = camera_get_view_height(g_pBuiltIn.view_camera[__yy_gml_array_check_index(0, g_pBuiltIn.view_camera)]);
   gml_x = clamp(lerp(gml_cur_x, gml_x, gml_spd), 0, yyfminus(__yy_gml_errCheck(g_pBuiltIn.room_width), __yy_gml_errCheck(gmlcam_w)));
@@ -108482,6 +108553,12 @@ function gml_Object_obj_player_Step_0(_inst, _other) {
       _inst.gmljdir = point_direction(_inst.x, _inst.y, thief.x, thief.y);
       _inst.gmljforce = 1;
     }
+  }
+  var mySteer = window.RBC27SkillSteer;
+  if (mySteer && _inst.gmloffense && window.RBC27IsMine(_inst) && !(_inst.gmltackling && _inst.gmltackling !== -4)) {
+    if (path_exists(_inst.gmlmy_route)) path_delete(_inst.gmlmy_route);
+    _inst.gmljdir = point_direction(0, 0, mySteer.x, mySteer.y);
+    _inst.gmljforce = 1;
   }
   var rbSteer = window.RBC27DragSteer;
   if (rbSteer && _inst.gmloffense && yyInst(_inst, _other, gmlball).gmlholder == _inst.id &&
