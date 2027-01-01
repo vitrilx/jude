@@ -9,6 +9,8 @@
     try { var saved = JSON.parse(localStorage.getItem('jude_rtg_settings')); for (var k in saved) if (k in p && typeof saved[k] === 'number') p[k] = saved[k]; } catch (e) {}
     if (!own) own = {len: m.gmlop_matchlength, diff: m.gmlop_difficulty, autorun: m.gmlop_autorun, dir: get(m.gmlmap_options, 'exh_op_drivedir'), sound: get(m.gmlmap_options, 'op_soundfx'), weather: get(m.gmlmap_options, 'op_weather')};
     m.gmlop_matchlength = p.len; m.gmlop_difficulty = Math.max(p.diff, hard.level); m.gmlop_autorun = 1; root.RBC27DragRun = p.drag !== 0;
+    /* an RB or WR never plays defense: the other team's drives are simulated */
+    if (typeof RBDefense !== 'undefined') { if (own.def === undefined) own.def = RBDefense.enabled; RBDefense.enabled = job.pos === 'QB' || job.battle ? own.def : false; }
     set(m.gmlmap_options, 'exh_op_drivedir', p.dir);
     set(m.gmlmap_options, 'op_soundfx', p.sound); set(m.gmlmap_options, 'op_weather', p.weather);
     job.mins = 2 + p.len;
@@ -17,6 +19,8 @@
   function restore() {
     if (!own) return;
     var m = master();
+    if (own.def !== undefined) RBDefense.enabled = own.def;
+    root.RBC27SkillSteer = null;
     m.gmlop_matchlength = own.len; m.gmlop_difficulty = own.diff; m.gmlop_autorun = own.autorun;
     set(m.gmlmap_options, 'exh_op_drivedir', own.dir);
     set(m.gmlmap_options, 'op_soundfx', own.sound); set(m.gmlmap_options, 'op_weather', own.weather);
@@ -116,7 +120,7 @@
   function all(id) { var a = root.GetWithArray(id) || [], out = []; for (var k in a) if (a.hasOwnProperty(k) && a[k]) out.push(a[k]); return out; }
   function score() {
     /* against real coverage: 5 catches of 8, 6 target points or 10 yards a run all score in the 70s-80s */
-    var v = dr.d.mode === 3 ? dr.live.got * 16 : dr.d.mode === 4 ? dr.live.got * 12 : dr.live.got / dr.d.reps * 7.5;
+    var v = dr.d.mode === 3 ? dr.live.got * 13 : dr.d.mode === 4 ? dr.live.got * 8 : dr.live.got / dr.d.reps * 5;
     return Math.max(0, Math.min(100, Math.round(v)));
   }
   /* Coverage: your own teammates in the other jersey. Distances are downfield from your QB (20 = one yard). */
@@ -150,18 +154,18 @@
       return defender(c, other, job, z, speed);
     };
     if (d.mode === 3) {
-      var sp = 0.55 + hardBy + dr.live.rep * 0.03, wr = offense(4)[0] || offense().filter(function (p) { return Number(p.gmlposition) !== 1 && Number(p.gmlposition) !== 5; })[0];
+      var sp = 0.76 + hardBy + dr.live.rep * 0.03, wr = offense(4)[0] || offense().filter(function (p) { return Number(p.gmlposition) !== 1 && Number(p.gmlposition) !== 5; })[0];
       cover('zone', 90, 200, 150, 292, sp);
       cover('zone', 90, 200, 308, 450, sp);
       cover('zone', 220, 340, 200, 400, sp);
       /* a corner lines up on your receiver and runs with him */
       if (wr) { var k = cover('man', 60, 80, wr.y - 20, wr.y + 20, sp + 0.12, true); if (k) { k.x = wr.x + 50 * way; k.y = wr.y; } }
-      if (dr.live.rep >= 2) cover('rush', 110, 130, 330, 370, 1, true);
+      cover('rush', 110, 130, 330, 370, 1, true);
     } else if (d.mode === 4) {
       /* the bag is replaced by one in a lit zone, with coverage around it */
       all(root.YYASSET_REF(0x6e)).forEach(function (old) { root.instance_destroy(old); });
       var n = Math.floor(Math.random() * 3), depth = [[80, 160], [180, 260], [290, 370]][n];
-      var top = 160 + Math.floor(Math.random() * 3) * 60, sp2 = 0.45 + hardBy + dr.live.got * 0.03;
+      var top = 160 + Math.floor(Math.random() * 3) * 60, sp2 = 0.68 + hardBy + dr.live.got * 0.03;
       var lit = box(qb, way, depth[0], depth[1], top, top + 150, true);
       dr.paint.push(lit);
       var bag = made(0x6e, function () { root.gml_Script_s_create_dummy(c, other, (lit.x1 + lit.x2) / 2, top + 75, 1 + hardBy * 4, 0, 50); });
@@ -170,7 +174,7 @@
       if (n) cover('zone', depth[0] - 70, depth[0] - 20, 180, 420, sp2 + 0.1);
       dr.value = n + 1;
     } else {
-      var sp3 = 0.5 + hardBy + dr.live.rep * 0.07;
+      var sp3 = 0.72 + hardBy + dr.live.rep * 0.07;
       cover('zone', 90, 190, 180, 420, sp3);
       cover('zone', 230, 330, 168, 300, sp3 + 0.05); cover('zone', 230, 330, 300, 432, sp3 + 0.05);
       cover('zone', 370, 480, 168, 300, sp3 + 0.1); cover('zone', 370, 480, 300, 432, sp3 + 0.1);
@@ -213,10 +217,10 @@
   /* drawn by the game itself, over the field and under the players (see rtgbuild.py) */
   root.RBC27DrillZones = function () {
     if (!dr || dr.done || room() !== 17) return;
-    (dr.paint || []).forEach(function (z) {
+    (dr.paint || []).filter(function (z) { return z.lit; }).forEach(function (z) {
       root.draw_set_colour(z.lit ? 65535 : 16777215);
       root.draw_set_alpha(z.lit ? 0.3 : 0.14); root.draw_rectangle(z.x1, z.y1, z.x2, z.y2, false);
-      root.draw_set_alpha(z.lit ? 1 : 0.65); root.draw_rectangle(z.x1, z.y1, z.x2, z.y2, true); root.draw_rectangle(z.x1 + 2, z.y1 + 2, z.x2 - 2, z.y2 - 2, true);
+      root.draw_set_alpha(z.lit ? 1 : 0.65); root.draw_rectangle(z.x1, z.y1, z.x2, z.y2, true); 
     });
     root.draw_set_alpha(1); root.draw_set_colour(16777215);
   };
@@ -243,7 +247,7 @@
     var where = d.reps ? 'REP ' + Math.min(d.reps, dr.live.rep + 1) + '/' + d.reps : 'TIME ' + Math.max(0, Math.ceil(c ? Number(c.gmlseconds) : 20));
     var line = d.name + '  &middot;  ' + where + '  &middot;  ' + d.unit + ' ' + dr.live.got + '  &middot;  BEAT ' + dr.him;
     if (bar.rbHtml !== line) bar.firstChild.innerHTML = bar.rbHtml = line;
-    bar.children[1].textContent = d.tip;
+    bar.children[1].textContent = dr.note && Date.now() - dr.noteAt < 2200 ? dr.note : d.tip;
   }
   function watch() {
     if (!dr || dr.done) return;
@@ -283,6 +287,19 @@
     o.lastChild.onclick = function () { location.reload(); };
     document.body.appendChild(o);
   }
+  var hudName = root.rb_hud_draw_player;
+  root.rb_hud_draw_player = function () { if (dr) return; return hudName.apply(this, arguments); };
+  var banner = root.gml_Script_s_create_match_message;
+  root.gml_Script_s_create_match_message = function () {
+    if (!dr) return banner.apply(this, arguments);
+    var before = all(root.YYASSET_REF(0x71)), out = banner.apply(this, arguments);
+    all(root.YYASSET_REF(0x71)).forEach(function (m) {
+      if (before.indexOf(m) >= 0) return;
+      m.visible = false;
+      dr.note = String(m.gmltext || ''); dr.noteAt = Date.now();
+    });
+    return out;
+  };
   var setUp = root.gml_Script_s_set_up_practice;
   root.gml_Script_s_set_up_practice = function (inst, other) {
     if (!dr) return setUp.apply(this, arguments);
@@ -370,7 +387,8 @@
       set(p, 'fname', names.length > 1 ? names[0] : ''); set(p, 'lname', names[names.length - 1]);
       var q = root.RTG.ensure(root.JudeRTG.state()).attr;
       var lvl = function (r) { return Math.max(1, Math.min(10, Math.round((r - 48) / 5))); };
-      set(p, 'skill', lvl((q.sac + q.mac + q.dac) / 3)); set(p, 'speed', lvl(q.spd)); set(p, 'strength', lvl(q.thp)); set(p, 'stamina', lvl(q.sta));
+      var skl = job.pos === 'QB' ? (q.sac + q.mac + q.dac) / 3 : job.pos === 'RB' ? (q.car + q.awr) / 2 : (q.cat + q.rte) / 2;
+      set(p, 'skill', lvl(skl)); set(p, 'speed', lvl(q.spd)); set(p, 'strength', lvl(job.pos === 'QB' ? q.thp : q.btk)); set(p, 'stamina', lvl(q.sta));
       set(p, 'rb_rtg', 1);
       /* your face and number: sheets 0-2 are light (skin 2), 3 is mix (skin 1), 4-11 are dark (skin 0) */
       var st = root.JudeRTG.state(), L = st && st.look;
@@ -409,6 +427,65 @@
     ball.gmlvelocity *= 1 + (Math.random() * 2 - 1) * spread / 150;
   };
 
+  /* ---------- RB and WR: the computer plays quarterback, you are your man ---------- */
+  var stick = null, snapAt = 0;
+  function skill() { return !!(job && !job.battle && job.pos !== 'QB'); }
+  function holderOf(ball) { return ball && ball.gmlholder && ball.gmlholder !== -4 ? first(ball.gmlholder) : null; }
+  root.RBC27IsMine = function (p) { return skill() && isMine(p); };
+  /* someone else has the ball: your finger does nothing to him */
+  root.RBC27NotMine = function () {
+    if (!skill()) return false;
+    var who = holderOf(first(root.global.gmlmaster_ball));
+    return !!(who && who.gmloffense && !isMine(who));
+  };
+  /* the computer quarterback's own code, borrowed for your side of the ball */
+  function asCpu(fn) {
+    var R = RBDefense, was = R.playing;
+    R.playing = function () { return true; };
+    try { return fn(); } finally { R.playing = was; }
+  }
+  function snap(ball, cont) {
+    var pass = Math.random() < (job.pos === 'WR' ? 0.85 : 0.35), R = RBDefense, chance = R.clockPassChance;
+    R.clockPassChance = function () { return pass ? 1 : 0; };
+    try { asCpu(function () { R.startOffense(ball, cont); }); } finally { R.clockPassChance = chance; }
+    R.qbRolloutPlanned = false;
+    snapAt = Date.now();
+  }
+  /* before the throw, drag to run your own route */
+  function steerMine(down, mx, my) {
+    root.RBC27SkillSteer = null;
+    if (!down) { stick = null; return; }
+    if (!stick) { stick = {x: mx, y: my}; return; }
+    var dx = mx - stick.x, dy = my - stick.y, len = Math.hypot(dx, dy);
+    if (len < 18) return;
+    if (len > 60) { stick.x = mx - dx * 60 / len; stick.y = my - dy * 60 / len; }
+    root.RBC27SkillSteer = {x: dx, y: dy};
+  }
+  var updateBall = root.gml_Script_s_update_ball;
+  root.gml_Script_s_update_ball = function (inst, other) {
+    if (!skill()) { root.RBC27SkillSteer = null; return updateBall.apply(this, arguments); }
+    var cont = first(root.YYASSET_REF(0x69)), state = Number(inst.gmlstate), qb = holderOf(inst);
+    var mine = cont && Number(cont.gmlpossession) === Number(cont.gmlhuman_team);
+    var scrimmage = mine && !Number(cont.gmlkicking) && state <= 2 && qb && qb.gmloffense && Number(qb.gmlposition) === 1;
+    var down = root.mouse_check_button(1), mx = root.device_mouse_x_to_gui(0), my = root.device_mouse_y_to_gui(0);
+    if (!scrimmage) {
+      if (state === 3) steerMine(down, mx, my); else steerMine(false);
+      return updateBall.apply(this, arguments);
+    }
+    if (state === 0) {
+      steerMine(false);
+      if (root.mouse_check_button_pressed(1) && my > 60 && root.gml_Script_s_is_touch_allowed(inst, other)) snap(inst, cont);
+      return;
+    }
+    if (state === 2) {
+      root.gml_Script_s_update_ball_offset(inst, other);
+      steerMine(down && Date.now() - snapAt > 120, mx, my);
+      var now = root.g_pBuiltIn.get_current_time();
+      asCpu(function () { RBDefense.updatePassAI(inst, cont, now); });
+    }
+  };
+  var SKILL_GOALS = {RB: ['carry', 'rush', 'firsts', 'rush'], WR: ['catch2', 'recyds', 'bigcatch', 'catch2']};
+
   /* ---------- drive goals: one clear job every time you get the ball ---------- */
   var GOALS = {
     td: {text: 'SCORE A TOUCHDOWN', need: 1, of: function (d) { return d.td ? 1 : 0; }},
@@ -416,6 +493,12 @@
     first2: {text: 'GET 2 FIRST DOWNS', need: 2, of: function (d) { return d.firsts; }},
     comp2: {text: 'COMPLETE 2 PASSES', need: 2, of: function (d) { return d.comp; }},
     yards: {text: 'THROW FOR 30 YARDS', need: 30, of: function (d) { return d.yds; }},
+    carry: {text: 'BREAK ONE RUN OF 8+ YARDS', need: 1, of: function (d) { return d.burst >= 8 ? 1 : 0; }},
+    rush: {text: 'RUN FOR 20 YARDS', need: 20, of: function (d) { return d.rush; }},
+    firsts: {text: 'HELP GET 2 FIRST DOWNS', need: 2, of: function (d) { return d.firsts; }},
+    catch2: {text: 'CATCH 2 PASSES', need: 2, of: function (d) { return d.rec; }},
+    recyds: {text: '30 RECEIVING YARDS', need: 30, of: function (d) { return d.yds; }},
+    bigcatch: {text: 'ONE CATCH OF 15+ YARDS', need: 1, of: function (d) { return d.long >= 15 ? 1 : 0; }},
     deep: {text: 'HIT ONE PASS OF 15+ YARDS', need: 1, of: function (d) { return d.long >= 15 ? 1 : 0; }},
     legs: {text: 'RUN FOR 8 YARDS', need: 8, of: function (d) { return d.rush; }},
     safe: {text: 'MOVE THE CHAINS, NO TURNOVER', need: 1, of: function (d) { return d.turnover ? 0 : d.firsts; }}
@@ -428,7 +511,7 @@
     if (togo <= 25) return 'td';
     if (q >= 4 && us < them) return 'points';
     if (q >= 4 && us > them) return 'safe';
-    var pool = BY_TYPE[root.RTG.archetype(root.JudeRTG.state())];
+    var pool = job && job.pos !== 'QB' ? SKILL_GOALS[job.pos] : BY_TYPE[root.RTG.archetype(root.JudeRTG.state())];
     return pool[(t.seed + t.list.length) % pool.length];
   }
   function show(title, body, color) {
@@ -454,7 +537,7 @@
   }
   function stats(pmap) {
     var n = function (k) { return Number(get(pmap, 'stat_' + k)) || 0; };
-    return {comp: n('complete'), yds: n('yards'), rush: n('rush_yards'), lost: n('int') + n('fumbles'), td: n('touchdowns') + n('rush_touchdowns')};
+    return {rec: n('attempts'), comp: n('complete'), yds: n('yards'), rush: n('rush_yards'), lost: n('int') + n('fumbles'), td: n('touchdowns') + n('rush_touchdowns')};
   }
   function tick(t) {
     var cont = root.GetWithArray(root.YYASSET_REF(0x69)), c = cont && cont[0];
@@ -473,7 +556,8 @@
       var now = stats(t.pmap);
       /* the completion is counted at the catch but its yards only when the play ends, so go by the yards */
       if (now.yds > d.last.yds) d.long = Math.max(d.long, now.yds - d.last.yds);
-      d.comp = now.comp - d.base.comp; d.yds = now.yds - d.base.yds; d.rush = now.rush - d.base.rush;
+      if (now.rush > d.last.rush) d.burst = Math.max(d.burst, now.rush - d.last.rush);
+      d.rec = now.rec - d.base.rec; d.comp = now.comp - d.base.comp; d.yds = now.yds - d.base.yds; d.rush = now.rush - d.base.rush;
       d.turnover = now.lost > d.base.lost; if (now.td > d.base.td) d.td = d.points = true;
       d.last = now;
     }
@@ -492,7 +576,7 @@
     if (!mine || down > 4) t.scored = false; /* no new goal while a touchdown is being celebrated */
     if (!t.drive && mine && t.pmap && Number(c.gmlstate) === 2 && down >= 1 && down <= 4 && !t.scored) {
       var base = stats(t.pmap);
-      t.drive = {id: pickGoal(c, side, t), score: score, half: half, from: scrim, firsts: 0, comp: 0, yds: 0, rush: 0, long: 0, base: base, last: base};
+      t.drive = {id: pickGoal(c, side, t), score: score, half: half, from: scrim, firsts: 0, comp: 0, rec: 0, yds: 0, rush: 0, burst: 0, long: 0, base: base, last: base};
     }
     d = t.drive;
     if (Date.now() < t.flash) return show(t.done ? 'DRIVE GOAL COMPLETE' : 'DRIVE GOAL MISSED', t.label, t.done ? '#6ee06e' : '#ff7a6a');
