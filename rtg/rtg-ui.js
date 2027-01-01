@@ -186,24 +186,30 @@
     ['sound', 'SOUND', [[1, 'ON'], [0, 'OFF']]],
     ['weather', 'WEATHER', [[1, 'ON'], [0, 'OFF']]],
     ['drag', 'DRAG TO RUN', [[1, 'ON'], [0, 'OFF']]],
-    ['dir', 'DRIVE DIRECTION', [[-1, 'LEFT'], [1, 'RIGHT'], [0, 'BOTH']]]
+    ['dir', 'DRIVE DIRECTION', [[-1, 'LEFT'], [1, 'RIGHT'], [0, 'BOTH']]],
+    ['zoom', 'CAM ZOOM', [[2, 'NORMAL'], [1, 'CLOSE'], [0, 'CLOSEST'], [3, 'WIDE']]]
   ];
   function prefs() {
     var p = {len: 0, diff: 2, sound: 1, weather: 1, drag: 1, dir: 1}, saved = null;
     try { saved = JSON.parse(localStorage.getItem('jude_rtg_settings')); } catch (e) {}
     CHOICES.forEach(function (c) { if (saved && c[2].some(function (o) { return o[0] === saved[c[0]]; })) p[c[0]] = saved[c[0]]; });
+    /* the zoom is one setting for the whole game, shared with Cam Zoom in Options */
+    p.zoom = 2;
+    try { var z = localStorage.getItem('rbc27_zoom'); if (z !== null && +z >= 0 && +z <= 3) p.zoom = +z; } catch (e) {}
     return p;
   }
-  function setPref(key, value) { var p = prefs(); p[key] = value; try { localStorage.setItem('jude_rtg_settings', JSON.stringify(p)); } catch (e) {} }
+  function setPref(key, value) {
+    if (key === 'zoom') { try { localStorage.setItem('rbc27_zoom', value); } catch (e) {} if (window.rbSetZoom) window.rbSetZoom(value); return; }
+    var p = prefs(); p[key] = value; try { localStorage.setItem('jude_rtg_settings', JSON.stringify(p)); } catch (e) {} }
   function settings() {
     var p = prefs(), floor = S ? R.hardness(S).level : R.hardness({startStars: form.stars, phase: 'hs'}).level;
     var h = field() + top('SETTINGS', 'ROAD TO GLORY MATCHES', '', mark(S ? mySchool() : form.hs, 16, 6, 50)) + panel(20, 84, 920, 378, 'MATCH OPTIONS');
     CHOICES.forEach(function (c, i) {
-      var y = 126 + i * 54, w = Math.floor(600 / c[2].length);
+      var y = 124 + i * 46, w = Math.floor(600 / c[2].length);
       h += T(44, y + 12, 270, c[1], 16);
       c[2].forEach(function (o, k) {
         var locked = c[0] === 'diff' && floor && o[0] < floor, on = c[0] === 'diff' && floor ? o[0] === Math.max(floor, p.diff) : p[c[0]] === o[0];
-        h += B(o[1], 'opt', c[0] + ':' + o[0], 316 + k * w, y, w - 10, 42, on ? GOLD : PAPER, INK, 14, locked);
+        h += B(o[1], 'opt', c[0] + ':' + o[0], 316 + k * w, y, w - 10, 38, on ? GOLD : PAPER, INK, 14, locked);
       });
       if (c[0] === 'diff' && floor) h += T(44, y + 32, 270, 'YOUR STARS SET A MINIMUM', 9, BAD);
     });
