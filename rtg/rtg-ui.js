@@ -183,14 +183,29 @@
   var CHOICES = [
     ['len', 'QUARTERS', [[-1, '1 MIN'], [0, '2 MIN'], [1, '3 MIN'], [3, '5 MIN']]],
     ['diff', 'DIFFICULTY', [[1, 'EASY'], [2, 'MEDIUM'], [3, 'HARD'], [4, 'EXTREME']]],
-    ['sound', 'SOUND', [[1, 'ON'], [0, 'OFF']]],
+    ['sound', 'SOUND', [[0, 'OFF'], [1, 'EFFECTS'], [2, '+ MUSIC']]],
     ['weather', 'WEATHER', [[1, 'ON'], [0, 'OFF']]],
+    ['replays', 'REPLAYS', [[1, 'ON'], [0, 'OFF']]],
+    ['aim', 'AIMING', [[0, 'NORMAL'], [1, 'INVERTED']]],
     ['drag', 'DRAG TO RUN', [[1, 'ON'], [0, 'OFF']]],
     ['dir', 'DRIVE DIRECTION', [[-1, 'LEFT'], [1, 'RIGHT'], [0, 'BOTH']]],
-    ['zoom', 'CAM ZOOM', [[2, 'NORMAL'], [1, 'CLOSE'], [0, 'CLOSEST'], [3, 'WIDE']]]
+    ['zoom', 'CAM ZOOM', [[2, 'NORMAL'], [1, 'CLOSE'], [0, 'CLOSEST'], [3, 'WIDE']]],
+    ['guides', 'GAMEPAD GUIDES', [[1, 'ON'], [0, 'OFF']]],
+    ['lines', 'SCANLINES', [[1, 'ON'], [0, 'OFF']]]
   ];
+  /* until you pick one here, these show what the game's own Options say */
+  var GAME = {replays: 'op_replays', aim: 'op_invert_throw', guides: 'op_gamepad_guides', lines: 'op_scanlines'};
+  function gameOption(key, fallback) {
+    try {
+      var v = window.ds_map_find_value(window.GetWithArray(window.YYASSET_REF(0x62))[0].gmlmap_options, GAME[key]);
+      if (v === undefined) return fallback;
+      return key === 'aim' ? (Number(v) === 1 ? 1 : 0) : Number(v) ? 1 : 0;
+    } catch (e) { return fallback; }
+  }
   function prefs() {
     var p = {len: 0, diff: 2, sound: 1, weather: 1, drag: 1, dir: 1}, saved = null;
+    var start = {replays: 1, aim: 0, guides: 1, lines: 0};
+    for (var key in start) p[key] = gameOption(key, start[key]);
     try { saved = JSON.parse(localStorage.getItem('jude_rtg_settings')); } catch (e) {}
     CHOICES.forEach(function (c) { if (saved && c[2].some(function (o) { return o[0] === saved[c[0]]; })) p[c[0]] = saved[c[0]]; });
     /* the zoom is one setting for the whole game, shared with Cam Zoom in Options */
@@ -200,18 +215,19 @@
   }
   function setPref(key, value) {
     if (key === 'zoom') { try { localStorage.setItem('rbc27_zoom', value); } catch (e) {} if (window.rbSetZoom) window.rbSetZoom(value); return; }
-    var p = prefs(); p[key] = value; try { localStorage.setItem('jude_rtg_settings', JSON.stringify(p)); } catch (e) {} }
+    var p = {}; try { p = JSON.parse(localStorage.getItem('jude_rtg_settings')) || {}; } catch (e) {}
+    p[key] = value; try { localStorage.setItem('jude_rtg_settings', JSON.stringify(p)); } catch (e) {} }
   function settings() {
     var p = prefs(), floor = S ? R.hardness(S).level : R.hardness({startStars: form.stars, phase: 'hs'}).level;
     var h = field() + top('SETTINGS', 'ROAD TO GLORY MATCHES', '', mark(S ? mySchool() : form.hs, 16, 6, 50)) + panel(20, 84, 920, 378, 'MATCH OPTIONS');
     CHOICES.forEach(function (c, i) {
-      var y = 124 + i * 46, w = Math.floor(600 / c[2].length);
-      h += T(44, y + 12, 270, c[1], 16);
+      var x = i < 6 ? 40 : 488, y = 120 + (i % 6) * 56, w = Math.floor(432 / c[2].length);
+      h += T(x, y, 270, c[1], 12);
       c[2].forEach(function (o, k) {
         var locked = c[0] === 'diff' && floor && o[0] < floor, on = c[0] === 'diff' && floor ? o[0] === Math.max(floor, p.diff) : p[c[0]] === o[0];
-        h += B(o[1], 'opt', c[0] + ':' + o[0], 316 + k * w, y, w - 10, 38, on ? GOLD : PAPER, INK, 14, locked);
+        h += B(o[1], 'opt', c[0] + ':' + o[0], x + k * w, y + 15, w - 8, 32, on ? GOLD : PAPER, INK, 12, locked);
       });
-      if (c[0] === 'diff' && floor) h += T(44, y + 32, 270, 'YOUR STARS SET A MINIMUM', 9, BAD);
+      if (c[0] === 'diff' && floor) h += T(x + 150, y + 2, 282, 'YOUR STARS SET A MINIMUM', 9, BAD);
     });
     return h + BACK('tab', S ? 'player' : 'home');
   }
