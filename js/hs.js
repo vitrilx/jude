@@ -144,6 +144,7 @@
   /* ---------- school letters ---------- */
   function lum(c) { var n = parseInt(c.slice(1), 16); return ((n >> 16) * 299 + ((n >> 8) & 255) * 587 + (n & 255) * 114) / 1000; }
   function initials(t) {
+    if (t.letters) return t.letters;
     var w = t.school.split(/[^A-Za-z]+/).filter(Boolean);
     return (w.length > 1 ? w[0][0] + w[1][0] : (w[0] || 'H')[0]).toUpperCase();
   }
@@ -301,7 +302,19 @@
     d.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
     document.body.appendChild(d);
   }
-  window.JudeStart = function (boot) {
+  /* the matchup screen centres each team's name in its own half: shrink a name that would run off */
+  function fitNames() {
+    var plain = window.draw_text;
+    window.draw_text = function (x, y, text) {
+      if (typeof text === 'string' && text.length > 11 && room_get_name(g_pBuiltIn.get_current_room()) === 'rm_pre_match') {
+        var max = display_get_gui_width() * 0.45, w = string_width(text);
+        if (w > max) return draw_text_transformed(x, y, text, max / w, max / w, 0);
+      }
+      return plain.apply(this, arguments);
+    };
+  }
+  window.JudeStart = function (start) {
+    var boot = function () { fitNames(); start(); };
     if (st) return fetch(H + st + '/teams.json').then(function (r) { if (!r.ok) throw 0; return r.json(); })
       .then(function (t) { teams = t; boot(); }).catch(function () { location.search = ''; });
     if (q.has('college')) return boot();

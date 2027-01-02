@@ -1,0 +1,18 @@
+﻿uid	name	tla	div_0_name	div_1_name	tier	divisions	active	real_life_tier_name	real_life_name	prestige	completion
+2	TX Region 0	R0	A	C	1	2	0	HS	TX Region 0	3	champ
+3	TX Region 1	R1	American	Not Used	1	1	1	HS	TX Region 1	2	champ
+4	TX Region 2	R2	C12	Not Used	1	1	1	HS	TX Region 2	3	champ
+5	TX Region 0	R0	West	East	1	2	0	HS	TX Region 0	3	champ
+6	TX Region 3	R3	East	West	1	1	1	HS	TX Region 3	2	champ
+7	TX Region 4	R4	Independents	Not Used	1	1	1	HS	TX Region 4	0	no_completion
+8	TX Region 0	R0	East	West	1	2	0	HS	TX Region 0	2	champ
+9	TX Region 0	R0	East	West	1	2	0	HS	TX Region 0	2	champ
+10	TX Region 5	R5	Pacific	Not Used	1	1	1	HS	TX Region 5	2	champ
+11	TX Region 0	R0	East	West	1	2	0	HS	TX Region 0	3	champ
+12	TX Region 6	R6	East	West	1	2	1	HS	TX Region 6	2	champ
+13	TX Region 7	R7	Mountain	Not Used	1	1	1	HS	TX Region 7	2	champ
+14	TX Region 8	R8	Atlantic	Not Used	1	1	1	HS	TX Region 8	3	champ
+15	TX Region 9	R9	Midwest	Not Used	1	1	1	HS	TX Region 9	2	champ
+16	TX Region 10	R10	Large X	Not Used	1	1	1	HS	TX Region 10	3	champ
+17	TX Region 11	R11	East South	Not Used	1	1	1	HS	TX Region 11	3	champ
+//18	TX Region 0	R0	Pacific	Not Used	1	1	1	HS	TX Region 0	0	no_completion

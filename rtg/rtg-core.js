@@ -25,7 +25,13 @@
     4: {level: 3, opp: 0, mates: 0, tape: 0.90, pick: 20},
     5: {level: 3, opp: 0, mates: 0, tape: 1, pick: 15}
   };
-  function hardness(s) { return HARD[clamp((s.startStars || 3) + (s.phase === 'hs' ? 0 : (s.year || 1) - 1), 1, 5)]; }
+  function hardness(s) {
+    var st = s.startStars || 3;
+    /* the league: extreme for every rookie, and stays extreme for the low-star starts */
+    if (s.pro) return {level: s.pro.n === 1 || st <= 2 ? 4 : 3, opp: st <= 2 ? 2 : 1, mates: st <= 2 ? 1 : 0, tape: 1, pick: 15};
+    return HARD[clamp(st + (s.phase === 'hs' ? 0 : (s.year || 1) - 1), 1, 5)];
+  }
+  function isPro(s) { return s.phase === 'nfl' || s.phase === 'nfloff'; }
   /* HS wins and star rating a program wants before it offers. 1-2 star starts need one more win. */
   function winsNeeded(s, c) { var w = c.p >= 4 ? 4 : c.p >= 3 ? 3 : c.p >= 2.5 ? 2 : 0; return w && (s.startStars || 3) <= 2 ? Math.min(5, w + 1) : w; }
   function starsNeeded(c) { return c.p >= 5 ? 5 : c.p >= 4 ? 4 : c.p >= 3 ? 3 : 0; }
@@ -39,7 +45,8 @@
     EDGE: {n: 2, moments: ['Beat the tackle around the corner', 'Set the edge against the run', 'Collapse the pocket on 3rd down', 'Chase down the screen', 'Strip the quarterback', 'Read the option keeper']},
     LB: {n: 3, moments: ['Fill the A gap', 'Cover the back out of the backfield', 'Blitz and get home', 'Wrap up in open field', 'Drop into the passing lane', 'Stuff 4th and 1']},
     CB: {n: 2, moments: ['Stay in phase on the go route', 'Jump the out', 'Tackle the bubble screen', 'Win at the catch point', 'Press and reroute', 'Pick off the underthrow']},
-    S: {n: 2, moments: ['Range over to the post', 'Come down and hit the run', 'Disguise, then rotate', 'Cover the tight end', 'Break on the dig', 'Save a touchdown in the open field']}
+    S: {n: 2, moments: ['Range over to the post', 'Come down and hit the run', 'Disguise, then rotate', 'Cover the tight end', 'Break on the dig', 'Save a touchdown in the open field']},
+    K: {n: 1, moments: ['Drill the 45 yarder', 'Boot the kickoff deep', 'Nail the extra point', 'Beat the crosswind', 'Hit the game winner', 'Pin them inside the 10']}
   };
   var APPROACH = {
     safe: {label: 'Play it safe', odds: 0.10, gain: 0.7, big: 0.04, mistake: 0.03},
@@ -100,16 +107,40 @@
     ['extender', 'EXTENDER', 'btk', 'extra stiff arm'],
     ['general', 'FIELD GENERAL', 'awr', 'bright route lines']
   ];
+  /* the other positions keep the same shape: key, name, what it does, weight, starting offset */
+  var SKILLS = {
+    QB: ATTRS,
+    RB: [['spd', 'SPEED', 'run faster', 0.22, 2], ['btk', 'BREAK TACKLE', 'stiff arm your way through', 0.18, 0], ['agi', 'AGILITY', 'hurdle and cut away from tacklers', 0.18, 1],
+      ['car', 'BALL SECURITY', 'hang on to the football', 0.16, -2], ['cat', 'CATCHING', 'checkdowns and screens', 0.08, -6], ['sta', 'STAMINA', 'tire out slower', 0.08, 2], ['awr', 'AWARENESS', 'find the lane', 0.10, -3]],
+    WR: [['spd', 'SPEED', 'run away from corners', 0.22, 2], ['cat', 'CATCHING', 'hang on to tough ones', 0.22, 0], ['rte', 'ROUTE RUNNING', 'get open more often', 0.20, -2],
+      ['agi', 'AGILITY', 'hurdle and cut after the catch', 0.12, 1], ['btk', 'BREAK TACKLE', 'yards after contact', 0.08, -4], ['sta', 'STAMINA', 'tire out slower', 0.06, 2], ['awr', 'AWARENESS', 'read the coverage', 0.10, -3]]
+  };
+  SKILLS.TE = [['cat', 'CATCHING', 'hang on to tough ones', 0.22, 0], ['btk', 'BREAK TACKLE', 'yards after contact', 0.18, 1], ['rte', 'ROUTE RUNNING', 'get open more often', 0.16, -3],
+    ['spd', 'SPEED', 'run away from linebackers', 0.14, -1], ['agi', 'AGILITY', 'hurdle and cut after the catch', 0.10, -2], ['sta', 'STAMINA', 'tire out slower', 0.08, 2], ['awr', 'AWARENESS', 'read the coverage', 0.12, -3]];
+  var DEFS = function (names) { return names.map(function (k) { var D = {spd: ['SPEED', 'run faster'], str: ['STRENGTH', 'shed blocks and bring them down'], tak: ['TACKLING', 'finish the tackle'],
+    cov: ['COVERAGE', 'stick to receivers'], agi: ['AGILITY', 'change direction'], sta: ['STAMINA', 'tire out slower'], awr: ['AWARENESS', 'read the play']}[k[0]]; return [k[0], D[0], D[1], k[1], k[2]]; }); };
+  SKILLS.K = [['kpw', 'KICK POWER', 'make the long ones', 0.34, 1], ['kac', 'KICK ACCURACY', 'split the uprights', 0.40, 1], ['awr', 'AWARENESS', 'read the wind', 0.16, -2], ['sta', 'STAMINA', 'tire out slower', 0.10, 0]];
+  SKILLS.EDGE = DEFS([['str', 0.26, 2], ['spd', 0.20, 0], ['tak', 0.20, 0], ['agi', 0.14, -2], ['sta', 0.08, 2], ['awr', 0.12, -3]]);
+  SKILLS.LB = DEFS([['tak', 0.24, 2], ['str', 0.18, 0], ['spd', 0.18, 0], ['cov', 0.12, -4], ['agi', 0.08, -2], ['sta', 0.08, 2], ['awr', 0.12, -2]]);
+  SKILLS.CB = DEFS([['cov', 0.28, 1], ['spd', 0.24, 3], ['agi', 0.18, 1], ['tak', 0.08, -6], ['str', 0.04, -6], ['sta', 0.06, 2], ['awr', 0.12, -3]]);
+  SKILLS.S = DEFS([['cov', 0.22, 0], ['spd', 0.20, 1], ['tak', 0.18, 0], ['awr', 0.18, 0], ['agi', 0.12, -1], ['str', 0.04, -4], ['sta', 0.06, 2]]);
+  var MOVES = [
+    ['downhill', 'DOWNHILL', 'spd', 'extra burst as a runner'],
+    ['magician', 'MAGICIAN', 'agi', 'extra hurdle'],
+    ['extender', 'EXTENDER', 'btk', 'extra stiff arm']
+  ];
+  function attrsOf(s) { return SKILLS[s.pos] || ATTRS; }
+  function abilitiesOf(s) { return s.pos === 'QB' ? ABILITIES : s.pos === 'RB' || s.pos === 'WR' || s.pos === 'TE' ? MOVES : []; }
   function ensure(s) {
     if (!s.attr) {
       s.attr = {};
-      ATTRS.forEach(function (a) { s.attr[a[0]] = clamp(s.ovr + a[4], 40, 99); });
+      attrsOf(s).forEach(function (a) { s.attr[a[0]] = clamp(s.ovr + a[4], 40, 99); });
       s.abil = {}; s.points = (s.points || 0) + 6; s.xp = Math.min(s.xp || 0, XPN - 1);
       s.off = s.ovr - rawOvr(s);
     }
     return s;
   }
-  function rawOvr(s) { return ATTRS.reduce(function (t, a) { return t + s.attr[a[0]] * a[3]; }, 0); }
+  function rawOvr(s) { return attrsOf(s).reduce(function (t, a) { return t + s.attr[a[0]] * a[3]; }, 0); }
   function attrCost(v) { return v >= 90 ? 4 : v >= 80 ? 3 : v >= 70 ? 2 : 1; }
   /* why an attribute cannot go up, or '' */
   function blocked(s, k) { return s.attr[k] >= 99 ? 'MAX' : s.ovr >= s.cap || s.attr[k] >= s.cap + 6 ? 'CEILING' : ''; }
@@ -121,17 +152,26 @@
     return true;
   }
   function archetype(s) {
-    var a = s.attr, pass = (a.thp + a.sac + a.mac + a.dac) / 4, run = (a.spd + a.agi + a.btk) / 3, d = run - pass;
+    var a = s.attr;
+    if (s.pos === 'RB') return a.btk >= a.spd + 3 ? 'POWER BACK' : a.cat >= a.btk + 3 ? 'RECEIVING BACK' : 'ELUSIVE BACK';
+    if (s.pos === 'WR') return a.spd >= a.cat + 5 ? 'DEEP THREAT' : a.agi >= a.cat + 3 ? 'SLOT WEAPON' : 'POSSESSION';
+    if (s.pos === 'TE') return a.cat >= a.btk + 3 ? 'RECEIVING TE' : 'IN-LINE TE';
+    if (s.pos === 'K') return a.kpw >= a.kac + 2 ? 'BIG LEG' : 'AUTOMATIC';
+    if (s.pos === 'EDGE') return a.spd >= a.str + 2 ? 'SPEED RUSHER' : 'POWER RUSHER';
+    if (s.pos === 'LB') return a.cov >= a.tak ? 'COVER BACKER' : 'THUMPER';
+    if (s.pos === 'CB') return a.spd >= a.cov + 3 ? 'SPEED CORNER' : 'LOCKDOWN';
+    if (s.pos === 'S') return a.tak >= a.cov + 2 ? 'BOX SAFETY' : 'BALL HAWK';
+    var pass = (a.thp + a.sac + a.mac + a.dac) / 4, run = (a.spd + a.agi + a.btk) / 3, d = run - pass;
     return d >= 9 ? 'PURE RUNNER' : d >= 2.5 ? 'DUAL THREAT' : d > -6 && a.tor >= pass - 1 ? 'BACKFIELD CREATOR' : 'POCKET PASSER';
   }
   function tier(s, id) { return (s.abil && s.abil[id]) || 0; }
   function buyAbility(s, id) {
-    var ab = ABILITIES.filter(function (x) { return x[0] === id; })[0], t = TIERS[tier(s, id)];
+    var ab = abilitiesOf(s).filter(function (x) { return x[0] === id; })[0], t = TIERS[tier(s, id)];
     if (!ab || !t || s.attr[ab[2]] < t[1] || s.points < t[2]) return false;
     s.points -= t[2]; s.abil[id] = tier(s, id) + 1; return true;
   }
   /* Field General is a mental ability: in college it switches off under a 2.8 GPA */
-  function activeTier(s, id) { return id === 'general' && s.phase !== 'hs' && s.phase !== 'signing' && s.gpa < 2.8 ? 0 : tier(s, id); }
+  function activeTier(s, id) { return id === 'general' && s.phase === 'college' && s.gpa < 2.8 ? 0 : tier(s, id); }
   /* drive goals pay out here, played or simulated */
   function goalRewards(s, goals) {
     var done = goals.filter(function (g) { return g.done; }).length, miss = goals.length - done;
@@ -147,7 +187,7 @@
     return {opp: opp, rating: oppRating, moments: list, i: 0, score: 0, made: 0, big: 0, bad: 0, results: []};
   }
   function odds(s, g, how) {
-    var tired = s.phase === 'college' && s.health < 40 ? (40 - s.health) / 200 : 0;
+    var tired = (s.phase === 'college' || s.phase === 'nfl') && s.health < 40 ? (40 - s.health) / 200 : 0;
     return clamp(0.47 + (s.ovr - g.rating) * 0.018 + APPROACH[how].odds - tired, 0.08, 0.88);
   }
   /* outcome: optional {success, big, mistake} from your own gameplay. */
@@ -206,8 +246,10 @@
     var list = [], n = POS[s.pos].n + 3;
     for (var i = 0; i < n; i++) {
       var star = i < POS[s.pos].n;
-      list.push({name: pickOne(s, ['J.', 'D.', 'M.', 'T.', 'C.', 'A.', 'K.', 'R.']) + ' ' + pickOne(s, ['Carter', 'Brooks', 'Nguyen', 'Alvarez', 'Hayes', 'Okafor', 'Bishop', 'Ramsey', 'Tate', 'Vaughn', 'Mercer', 'Solis']),
-        ovr: Math.round(57 + p * 5.6 + int(s, -3, 3) + (star ? 5 : -4 - i)), yr: int(s, star ? 2 : 1, 4)});
+      var name;
+      do { name = pickOne(s, ['J.', 'D.', 'M.', 'T.', 'C.', 'A.', 'K.', 'R.']) + ' ' + pickOne(s, ['Carter', 'Brooks', 'Nguyen', 'Alvarez', 'Hayes', 'Okafor', 'Bishop', 'Ramsey', 'Tate', 'Vaughn', 'Mercer', 'Solis']); }
+      while (list.some(function (r) { return r.name === name; }));
+      list.push({name: name, ovr: Math.min(97, Math.round((s.pro ? 66 + p * 4 : 57 + p * 5.6) + int(s, -3, 3) + (star ? (s.pro ? 6 : 5) : -4 - i))), yr: int(s, star ? 2 : 1, 4)});
     }
     return list;
   }
@@ -335,7 +377,7 @@
     var c = s.career, n = c.games + s.season.games * (s.phase === 'college' ? 1 : 0);
     var sc = c.score + (s.phase === 'college' ? s.season.score : 0);
     var film = n ? sc / n : 0;
-    return clamp(Math.round((s.ovr - 79) * 3.4 + clamp(film, -100, 420) / 16 + Math.min(n, 30) * 0.3 + (s.prest - 3) * 3), 0, 100);
+    return clamp(Math.round((s.ovr - 74) * 3.2 + clamp(film, -100, 420) / 16 + Math.min(n, 30) * 0.3 + (s.prest - 3) * 3), 0, 100);
   }
   function round(st) { return st >= 86 ? 1 : st >= 79 ? 2 : st >= 72 ? 3 : st >= 65 ? 4 : st >= 59 ? 5 : st >= 53 ? 6 : st >= 47 ? 7 : 0; }
   function seasonEnd(s) {
@@ -363,6 +405,217 @@
   }
   function declare(s) { s.phase = 'done'; var r = round(clamp(stock(s) + int(s, -14, 14), 0, 100)); s.drafted = r; return r; }
 
+  /* ================= the league ================= */
+  /* teams: [{n,tla,conf,div,k,p}] ; p is team strength on the same 1-5 scale as colleges */
+  var GAMES = 17, ROUNDS = ['WILD CARD', 'DIVISIONAL ROUND', 'CONFERENCE TITLE', 'SUPER BOWL'];
+  var PAY = [0.9, 9.5, 3.4, 1.8, 1.4, 1.2, 1.1, 1.0]; /* rookie salary in millions, by round; 0 = undrafted */
+  /* who called your name: weak teams pick early. Undrafted players get three camp invites. */
+  function draftDay(s, teams) {
+    if (s.draft) return s.draft;
+    var order = teams.map(function (t, i) { return {i: i, v: t.p + rnd(s) * 0.6}; }).sort(function (a, b) { return a.v - b.v; }).map(function (x) { return x.i; });
+    var r = s.drafted || 0;
+    if (r) { var n = int(s, 1, 32); s.draft = {team: order[n - 1], pick: (r - 1) * 32 + n, invites: []}; }
+    else { var pool = order.slice(), inv = []; while (inv.length < 3) inv.push(pool.splice(Math.floor(rnd(s) * pool.length), 1)[0]); s.draft = {team: null, pick: 0, invites: inv}; }
+    return s.draft;
+  }
+  function turnPro(s, teams, team) {
+    ensure(s);
+    var r = s.drafted || 0;
+    s.pro = {n: 1, team: team, age: 18 + (s.year || 3), years: r ? 4 : 2, salary: PAY[r], rings: 0, honors: [], seasons: [], released: false, offers: null};
+    s.cap = Math.min(99, s.cap + 3); /* pro coaching finds a little more */
+    s.trust = r === 1 ? 45 : r && r <= 3 ? 32 : r ? 22 : 12;
+    s.leader = 40; s.health = 90; s.fit = 60; s.hurtWeeks = 0; s.event = null; s.money = s.money || 0;
+    s.plan = {acad: 20, lead: 20, health: 20, fit: 30, brand: 10};
+    news(s, r ? 'Round ' + r + ': ' + teams[team].n + ' took you.' : 'Undrafted. ' + teams[team].n + ' signed you.');
+    proSeason(s, teams, true);
+  }
+  function proSchedule(s, teams) {
+    var me = s.pro.team, t = teams[me];
+    var div = [], rest = [];
+    teams.forEach(function (o, i) { if (i === me) return; (o.div === t.div ? div : rest).push(i); });
+    var list = div.concat(div);
+    while (list.length < GAMES) list.push(rest.splice(Math.floor(rnd(s) * rest.length), 1)[0]);
+    for (var i = list.length - 1; i > 0; i--) { var j = Math.floor(rnd(s) * (i + 1)), x = list[i]; list[i] = list[j]; list[j] = x; }
+    return list;
+  }
+  /* the men ahead of and behind you in the pros are the club's real players at your spot */
+  function nameRivals(s, teams) {
+    if (!s.pro || !s.rivals || s.pro.named === s.pro.team) return;
+    var all = (root.RTG_NFL_PLAYERS || {})[teams[s.pro.team].n];
+    if (!all) return;
+    var at = s.pos === 'EDGE' ? 'DL' : s.pos;
+    var real = all.filter(function (x) { return x[2] === at && x[4] === 0; }).concat(all.filter(function (x) { return x[2] === at && x[4] !== 0; }));
+    ladder(s).forEach(function (r, i) {
+      if (!real[i]) return;
+      var name = real[i][0].charAt(0) + '. ' + real[i][1];
+      if (s.battle && s.battle.name === r.name) s.battle.name = name;
+      r.name = name;
+    });
+    s.pro.named = s.pro.team;
+  }
+  function proSeason(s, teams, newRoom) {
+    var p = s.pro, t = teams[p.team];
+    s.phase = 'nfl'; s.week = 1; s.record = [0, 0]; s.season = {games: 0, score: 0, big: 0, bad: 0};
+    s.health = 90; s.prest = t.p; s.hurtWeeks = 0;
+    p.sched = proSchedule(s, teams); p.playoff = null; p.over = null; p.offers = null;
+    p.table = teams.map(function () { return [0, 0]; });
+    if (newRoom) s.rivals = rivals(s, t.p);
+    else {
+      var fresh = rivals(s, t.p);
+      s.rivals = s.rivals.map(function (r, i) { return r.yr >= 9 || rnd(s) < 0.2 ? fresh[i] : {name: r.name, yr: r.yr + 1, ovr: clamp(r.ovr + int(s, -2, 2), 55, 97)}; });
+    }
+    p.named = null; nameRivals(s, teams);
+    s.spot = ratingSpot(s); s.battle = null; s.lock = null; s.verdict = null; checkBattle(s, true);
+  }
+  function proName(s) { return s.pro.playoff ? ROUNDS[s.pro.playoff.round] : 'WEEK ' + s.week; }
+  function proOpp(s) { return s.pro.playoff ? s.pro.playoff.opp : s.pro.sched[s.week - 1]; }
+  function proStartWeek(s, teams) {
+    var p = s.plan, opp = proOpp(s);
+    s.trust = clamp(s.trust + (p.acad - 20) * 0.08 + (s.leader - 50) / 40 + (s.fit - 55) / 40 - 0.8, 0, 100);
+    s.leader = clamp(s.leader + p.lead * 0.25 - 5, 0, 100);
+    s.health = clamp(s.health + p.health * 0.5 - 8, 0, 100);
+    s.fit = clamp(s.fit + p.fit * 0.3 - 8, 0, 100);
+    s.brand = clamp(s.brand + p.brand * 0.15 - 1.5, 0, 100);
+    s.money += Math.round(s.pro.salary * 1e6 / GAMES + s.brand * s.brand * 2);
+    addXp(s, 8 + s.fit / 8);
+    s.hurtWeeks = s.hurtWeeks || 0;
+    if (!s.hurtWeeks && rnd(s) < 0.015 + Math.max(0, 55 - s.health) / 260 + Math.max(0, s.pro.age - 31) * 0.004) { s.hurtWeeks = int(s, 1, 4); news(s, 'Injury: out ' + s.hurtWeeks + ' week(s).'); }
+    var d = depth(s), why = s.hurtWeeks ? 'Injured' : d.role === 'BENCH' ? 'Buried on the depth chart' : '';
+    if (why) s.game = {opp: teams[opp].n, out: why, moments: [], i: 0, score: 0, made: 0, big: 0, bad: 0, results: []};
+    else s.game = newGame(s, teams[opp].n, Math.round(66 + teams[opp].p * 4.2) + int(s, -3, 4), d.role === 'STARTER' ? 4 : 1);
+    return s.game;
+  }
+  function pct(r) { var n = r[0] + r[1]; return n ? r[0] / n : 0; }
+  /* one conference, best first */
+  function standings(s, teams, conf) {
+    var me = s.pro.team;
+    return teams.map(function (t, i) { return i; }).filter(function (i) { return teams[i].conf === conf; }).sort(function (a, b) {
+      var ra = a === me ? s.record : s.pro.table[a], rb = b === me ? s.record : s.pro.table[b];
+      return pct(rb) - pct(ra) || teams[b].p - teams[a].p;
+    });
+  }
+  function simLeague(s, teams, opp, win) {
+    teams.forEach(function (t, i) {
+      if (i === s.pro.team) return;
+      var w = i === opp ? !win : rnd(s) < clamp(0.5 + (t.p - 4.25) * 0.35, 0.15, 0.85);
+      s.pro.table[i][w ? 0 : 1]++;
+    });
+  }
+  /* the next playoff opponent, by seed: you meet the other survivors */
+  function playoffOpp(s, teams, round) {
+    var conf = teams[s.pro.team].conf, pool;
+    if (round === 3) pool = standings(s, teams, conf === 'AFC' ? 'NFC' : 'AFC').slice(0, 3);
+    else pool = standings(s, teams, conf).slice(0, 7).filter(function (i) { return i !== s.pro.team && (s.pro.playoff ? s.pro.playoff.beaten.indexOf(i) < 0 : true); });
+    return round === 2 ? pool[0] : pickOne(s, pool);
+  }
+  function proFinishWeek(s, teams) {
+    var g = s.game, p = s.pro, opp = proOpp(s), post = !!p.playoff, played = !g.out;
+    var win = won(s, g, (teams[p.team].p - teams[opp].p) * 0.12);
+    if (!post) { s.record[win ? 0 : 1]++; simLeague(s, teams, opp, win); }
+    if (played) {
+      if (!post) { s.season.games++; s.season.score += g.score; s.season.big += g.big; s.season.bad += g.bad; }
+      var per = g.score / Math.max(1, g.moments.length);
+      s.trust = clamp(s.trust + clamp(per / 14, -7, 6), 0, 100);
+      s.brand = clamp(s.brand + g.big * 2 + (g.score > 350 ? 2 : 0), 0, 100);
+      addXp(s, Math.max(0, g.score) / 9);
+    }
+    if (s.hurtWeeks) s.hurtWeeks--;
+    s.log.push({lv: (post ? 'P' : 'N') + p.n, opp: g.opp, win: win, score: g.score, out: g.out});
+    s.game = null; s.practiced = false; s.week++;
+    if (s.battle && !s.battle.done && !s.hurtWeeks) battleRep(s, 8 + (s.ovr - s.battle.ovr) / 4, 0);
+    if (s.battle) s.battle.done = false;
+    if (s.lock && --s.lock.weeks <= 0) s.lock = null;
+    if (!post && s.week <= GAMES) { checkBattle(s); return {win: win}; }
+    if (post) {
+      if (!win) endSeason(s, teams, 'Out in the ' + ROUNDS[p.playoff.round].toLowerCase() + '.');
+      else if (p.playoff.round === 3) { p.rings++; endSeason(s, teams, 'SUPER BOWL CHAMPIONS'); }
+      else { p.playoff.beaten.push(opp); p.playoff.round++; p.playoff.opp = playoffOpp(s, teams, p.playoff.round); news(s, 'On to the ' + ROUNDS[p.playoff.round].toLowerCase() + '.'); }
+    } else {
+      var seed = standings(s, teams, teams[p.team].conf).indexOf(p.team) + 1;
+      if (seed <= 7) {
+        var start = seed === 1 ? 1 : 0;
+        p.playoff = {round: start, seed: seed, beaten: [], opp: null};
+        p.playoff.opp = playoffOpp(s, teams, start);
+        news(s, 'Playoffs: you are the #' + seed + ' seed.' + (seed === 1 ? ' First round bye.' : ''));
+      } else endSeason(s, teams, 'Missed the playoffs.');
+    }
+    return {win: win};
+  }
+  function endSeason(s, teams, how) {
+    var p = s.pro;
+    p.over = how; p.playoff = null;
+    p.seasons.push({n: p.n, team: p.team, games: s.season.games, score: s.season.score, rec: s.record.slice(), ovr: s.ovr, how: how});
+    var g = s.season.games, avg = g ? s.season.score / g : 0, got = [];
+    if (g >= 14 && avg >= 300 && s.record[0] >= 12) got.push('MVP');
+    if (g >= 13 && avg >= 250) got.push('ALL-PRO');
+    else if (g >= 12 && avg >= 170) got.push('PRO BOWL');
+    if (p.n === 1 && g >= 12 && avg >= 170) got.push('ROOKIE OF THE YEAR');
+    if (how === 'SUPER BOWL CHAMPIONS') { var last = s.log[s.log.length - 1]; if (last && !last.out && last.score >= 150) got.push('SUPER BOWL MVP'); }
+    got.forEach(function (x) { p.honors.push({n: p.n, name: x}); });
+    news(s, 'Season ' + p.n + ': ' + s.record[0] + '-' + s.record[1] + '. ' + how);
+    s.battle = null; s.lock = null; s.verdict = null; s.game = null; s.phase = 'nfloff';
+    p.released = p.n > 1 && depth(s).role === 'BENCH' && (s.trust < 30 || p.n >= 3);
+  }
+  /* age takes the legs first */
+  function decline(s) {
+    if (s.pro.age < 31) return;
+    var before = s.ovr;
+    attrsOf(s).forEach(function (a) {
+      var legs = a[0] === 'spd' || a[0] === 'agi' || a[0] === 'sta';
+      if (a[0] !== 'awr') s.attr[a[0]] = Math.max(40, s.attr[a[0]] - int(s, legs ? 1 : 0, legs ? 3 : 2));
+    });
+    s.ovr = clamp(Math.round(rawOvr(s) + s.off), 40, s.cap);
+    s.cap = Math.max(s.ovr, s.cap - 2);
+    if (s.ovr < before) news(s, 'Father time: ' + before + ' to ' + s.ovr + ' overall.');
+  }
+  /* the offseason happens once: a year older, a year off the deal, then free agency if it is up */
+  function offseason(s, teams) {
+    var p = s.pro;
+    if (p.offers !== null) return p;
+    p.age++; p.years--; decline(s);
+    p.mustRetire = p.age >= 38 || (p.n >= 2 && s.ovr < 62);
+    p.offers = [];
+    if (p.mustRetire) return p;
+    if (p.years <= 0 || p.released) {
+      var last = p.seasons[p.seasons.length - 1], film = last && last.games ? last.score / last.games : 0;
+      var value = Math.max(0, s.ovr - 68) * 0.9 + Math.max(0, film) / 40 - Math.max(0, p.age - 30) * 1.5;
+      /* fringe players are never sure of a job */
+      var count = value >= 12 ? 3 : value >= 4 ? 2 : p.age < 25 || (s.ovr >= 74 && p.age < 32) ? 1 : p.age < 31 && rnd(s) < 0.4 ? 1 : 0;
+      var pool = teams.map(function (t, i) { return i; }).filter(function (i) { return i !== p.team; });
+      for (var i = 0; i < count; i++) {
+        var team = pool.splice(Math.floor(rnd(s) * pool.length), 1)[0];
+        p.offers.push({team: team, salary: Math.round(Math.max(1, value * 1.6 + int(s, -2, 3)) * 10) / 10, years: p.age >= 32 ? 1 : int(s, 2, 4)});
+      }
+      /* your own team keeps a starter it trusts */
+      if (!p.released && s.trust >= 45) p.offers.unshift({team: p.team, salary: Math.round(Math.max(1, value * 1.5) * 10) / 10, years: p.age >= 32 ? 1 : 3});
+      p.offers = p.offers.slice(0, 3);
+      if (!p.offers.length) p.mustRetire = true;
+    }
+    return p;
+  }
+  function proNext(s, teams, pick) {
+    var p = s.pro, moved = false;
+    if (p.mustRetire) return;
+    if (p.years <= 0 || p.released) {
+      var o = p.offers[pick]; if (!o) return;
+      moved = o.team !== p.team;
+      p.team = o.team; p.years = o.years; p.salary = o.salary; p.released = false;
+      if (moved) { s.trust = 30; news(s, 'You signed with ' + teams[o.team].n + '.'); } else news(s, 'You re-signed with ' + teams[o.team].n + '.');
+    }
+    p.n++; p.over = null;
+    proSeason(s, teams, moved);
+  }
+  /* Hall of Fame points: years, rings, honors */
+  function legacyScore(s) {
+    var p = s.pro; if (!p) return 0;
+    var h = p.honors.reduce(function (t, x) { return t + (x.name === 'MVP' ? 25 : x.name === 'ALL-PRO' ? 12 : x.name === 'SUPER BOWL MVP' ? 15 : 6); }, 0);
+    /* standing on the sideline is not a legacy: seasons and rings count in full only if you played */
+    var played = p.seasons.filter(function (x) { return x.games >= 8; });
+    var rings = p.seasons.reduce(function (t, x) { return t + (x.how === 'SUPER BOWL CHAMPIONS' ? (x.games >= 8 ? 14 : 2) : 0); }, 0);
+    return Math.min(100, Math.round(h + rings + played.length * 3));
+  }
+  function retire(s) { s.phase = 'retired'; s.battle = null; s.game = null; news(s, 'You retired.'); }
+
   /* weekly dilemma from your events file; only ones with no story prerequisites */
   function dilemma(s, events) {
     if (s.event !== null || rnd(s) > 0.6) return;
@@ -387,8 +640,8 @@
     if (fx.xp) addXp(s, fx.xp * 0.5);
   }
 
-  var api = {hardness: hardness, winsNeeded: winsNeeded, starsNeeded: starsNeeded, inReach: inReach, dilemma: dilemma, choose: choose, STARS: STARS, POS: POS, APPROACH: APPROACH, ENERGY: ENERGY, prepare: prepare, create: create, hsGame: hsGame, moment: moment, odds: odds, toggleTarget: toggleTarget,
-    hsFinish: hsFinish, assessed: assessed, enroll: enroll, depth: depth, battleTarget: battleTarget, scoreRep: scoreRep, ladder: ladder, setPlan: setPlan, practice: practice, upgrade: upgrade, XPN: XPN, ATTRS: ATTRS, TIERS: TIERS, ABILITIES: ABILITIES, ensure: ensure, attrCost: attrCost, blocked: blocked, archetype: archetype, tier: tier, activeTier: activeTier, buyAbility: buyAbility, goalRewards: goalRewards, battleNeed: battleNeed, checkBattle: checkBattle, battleRep: battleRep,
+  var api = {GAMES: GAMES, ROUNDS: ROUNDS, isPro: isPro, draftDay: draftDay, turnPro: turnPro, proOpp: proOpp, proName: proName, proStartWeek: proStartWeek, proFinishWeek: proFinishWeek, standings: standings, offseason: offseason, proNext: proNext, legacyScore: legacyScore, retire: retire, attrs: attrsOf, abilities: abilitiesOf, hardness: hardness, winsNeeded: winsNeeded, starsNeeded: starsNeeded, inReach: inReach, dilemma: dilemma, choose: choose, STARS: STARS, POS: POS, APPROACH: APPROACH, ENERGY: ENERGY, prepare: prepare, create: create, hsGame: hsGame, moment: moment, odds: odds, toggleTarget: toggleTarget,
+    hsFinish: hsFinish, assessed: assessed, enroll: enroll, depth: depth, battleTarget: battleTarget, scoreRep: scoreRep, ladder: ladder, nameRivals: nameRivals, setPlan: setPlan, practice: practice, upgrade: upgrade, XPN: XPN, ATTRS: ATTRS, TIERS: TIERS, ABILITIES: ABILITIES, ensure: ensure, attrCost: attrCost, blocked: blocked, archetype: archetype, tier: tier, activeTier: activeTier, buyAbility: buyAbility, goalRewards: goalRewards, battleNeed: battleNeed, checkBattle: checkBattle, battleRep: battleRep,
     startWeek: startWeek, finishWeek: finishWeek, stock: stock, round: round, nextYear: nextYear, portal: portal, declare: declare, rnd: rnd};
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.RTG = api;
 })(this);
