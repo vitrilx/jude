@@ -1,0 +1,18 @@
+﻿uid	name	tla	div_0_name	div_1_name	tier	divisions	active	real_life_tier_name	real_life_name	prestige	completion
+2	ND Region 0	R0	A	C	1	2	0	HS	ND Region 0	3	champ
+3	ND Region 1	R1	American	Not Used	1	1	1	HS	ND Region 1	2	champ
+4	ND Region 2	R2	C12	Not Used	1	1	1	HS	ND Region 2	3	champ
+5	ND Region 0	R0	West	East	1	2	0	HS	ND Region 0	3	champ
+6	ND Region 3	R3	East	West	1	1	1	HS	ND Region 3	2	champ
+7	ND Region 4	R4	Independents	Not Used	1	1	1	HS	ND Region 4	0	no_completion
+8	ND Region 0	R0	East	West	1	2	0	HS	ND Region 0	2	champ
+9	ND Region 0	R0	East	West	1	2	0	HS	ND Region 0	2	champ
+10	ND Region 5	R5	Pacific	Not Used	1	1	1	HS	ND Region 5	2	champ
+11	ND Region 0	R0	East	West	1	2	0	HS	ND Region 0	3	champ
+12	ND Region 6	R6	East	West	1	2	1	HS	ND Region 6	2	champ
+13	ND Region 7	R7	Mountain	Not Used	1	1	1	HS	ND Region 7	2	champ
+14	ND Region 8	R8	Atlantic	Not Used	1	1	1	HS	ND Region 8	3	champ
+15	ND Region 9	R9	Midwest	Not Used	1	1	1	HS	ND Region 9	2	champ
+16	ND Region 10	R10	Large X	Not Used	1	1	1	HS	ND Region 10	3	champ
+17	ND Region 11	R11	East South	Not Used	1	1	1	HS	ND Region 11	3	champ
+//18	ND Region 0	R0	Pacific	Not Used	1	1	1	HS	ND Region 0	0	no_completion

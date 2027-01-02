@@ -1,0 +1,139 @@
+﻿uid	name	tla	conference	division	active	starting	colhelmet	colshirt	colpants	coltertiary	defense	offense	wins	losses	ties	roof	rainfall	snowfall	helmet	rival	academics	type	state	reputation
+32	Cobre	Cobr	14	0	1	0	$c8102e	$c8102e	$ffffff	$ffffff	5	1	0	0	0	0	40	89	0	33	1	0	NM	y:1:0000
+33	Estancia	Esta	14	0	1	0	$c8102e	$c8102e	$ffffff	$ffffff	6	6	0	0	0	0	44	2	0	148	0	0	NM	y:1:0000
+34	Legacy Academy	Lega	14	0	1	0	$0033a0	$0033a0	$000000	$000000	7	2	0	0	0	0	44	2	0	40	2	0	NM	y:1:0000
+35	Tularosa	Tula	14	0	1	0	$800000	$800000	$ffffff	$ffffff	8	7	0	0	0	0	50	0	0	38	0	0	NM	y:1:0000
+36	Dexter	Dext	14	0	1	0	$003da5	$003da5	$ffffff	$ffffff	9	3	0	0	0	0	51	1	0	142	1	0	NM	y:1:0000
+37	Eunice	Euni	14	0	1	0	$c8102e	$c8102e	$ffffff	$ffffff	6	8	0	0	0	0	30	0	0	143	0	0	NM	y:1:0000
+38	Jal	Jal	14	0	1	0	$0033a0	$0033a0	$ffd700	$ffd700	6	9	0	0	0	0	59	0	0	35	0	0	NM	y:1:0000
+39	Loving	Lovi	14	0	1	0	$c8102e	$c8102e	$ffffff	$ffffff	6	3	0	0	0	0	44	2	0	40	0	0	NM	y:1:0000
+40	Texico	Texi	14	0	1	0	$00843d	$00843d	$ffffff	$ffffff	3	7	0	0	0	0	44	2	0	34	0	0	NM	y:1:0000
+41	Cuba	Cuba	14	0	1	0	$003da5	$003da5	$ffd700	$ffd700	5	7	0	0	0	0	38	27	0	77	1	0	NM	y:1:0000
+42	Navajo Prep	Nava	14	0	1	0	$30d5c8	$30d5c8	$000000	$000000	2	1	0	0	0	2	40	65	0	217	0	0	NM	y:1:0000
+43	Newcomb	Newc	14	0	1	0	$00843d	$00843d	$ffd700	$ffd700	5	7	0	0	0	0	43	1	0	44	1	0	NM	y:1:0000
+44	Santa Fe Indi.	SFI	14	0	1	0	$73000a	$73000a	$ffd700	$ffd700	5	3	0	0	0	0	38	1	0	43	0	0	NM	y:1:0000
+45	Shiprock	Ship	14	0	1	0	$800000	$800000	$ffffff	$ffffff	6	8	0	0	0	0	44	1	0	40	1	0	NM	y:1:0000
+46	Bloomfield	Bloo	4	0	1	0	$0033a0	$0033a0	$ffd700	$ffd700	9	4	0	0	0	0	42	14	0	109	0	0	NM	y:1:0001
+47	Crownpoint	Crow	3	0	1	0	$c8102e	$c8102e	$000000	$000000	6	6	0	0	0	0	50	0	0	79	0	0	NM	y:1:0000
+48	Del Norte	Del	4	0	1	0	$30d5c8	$30d5c8	$000000	$000000	6	6	0	0	0	0	51	0	0	89	0	0	NM	y:1:0000
+49	Hozho Academy	Hozh	3	0	1	0	$002d62	$002d62	$ffffff	$ffffff	6	5	0	0	0	0	46	1	0	91	0	0	NM	y:1:0000
+50	Laguna Acoma	Lagu	3	0	1	0	$0033a0	$0033a0	$c0c0c0	$c0c0c0	8	4	0	0	0	0	43	13	0	96	2	Military	NM	y:1:0000
+51	Brophy Colleg.	BCP	14	0	1	0	$c8102e	$c8102e	$ffffff	$ffffff	8	6	0	0	0	0	31	1	0	101	0	Religious	NM	y:1:0000
+52	Tohatchi	Toha	3	0	1	0	$800000	$800000	$ffd700	$ffd700	9	6	0	0	0	0	50	0	0	56	0	0	NM	y:1:0000
+53	Zuni	Zuni	3	0	1	0	$003da5	$003da5	$ffd700	$ffd700	4	2	0	0	0	0	47	15	0	55	1	0	NM	y:1:0000
+54	Aztec	Azte	3	0	1	0	$f56600	$f56600	$000000	$000000	7	5	0	0	0	0	50	0	0	144	2	0	NM	y:1:0010
+55	Gallup	Gall	3	0	1	0	$f56600	$f56600	$000000	$000000	4	5	0	0	0	0	35	1	0	53	0	Religious	NM	y:1:0000
+56	Espanola Vall.	Espa	4	0	1	0	$c8102e	$c8102e	$ffd700	$ffd700	5	6	0	0	0	0	50	0	0	52	0	0	NM	y:1:0000
+57	Grants	Gran	4	0	1	0	$c8102e	$c8102e	$000000	$000000	6	4	0	0	0	0	43	0	0	63	0	Religious	NM	y:1:0001
+58	Manzano	Manz	4	0	1	0	$582c83	$582c83	$c0c0c0	$c0c0c0	5	4	0	0	0	0	36	29	0	69	0	0	NM	y:1:0000
+59	Rio Grande	Rio	4	0	1	0	$c8102e	$c8102e	$000000	$000000	6	3	0	0	0	0	36	15	0	60	0	0	NM	y:1:0000
+60	Taos	Taos	4	0	1	0	$f56600	$f56600	$000000	$000000	6	6	0	0	0	0	36	15	0	59	0	0	NM	y:1:0000
+61	Andy Dekaney	Andy	17	0	1	0	$003da5	$003da5	$c0c0c0	$c0c0c0	4	10	0	0	0	0	33	4	0	64	0	0	NM	y:1:0000
+62	Valley	Vall	4	0	1	0	$800000	$800000	$ffd700	$ffd700	2	2	0	0	0	0	34	4	0	61	0	0	NM	y:1:0001
+63	Capital	Capi	4	0	1	0	$008c95	$008c95	$000000	$000000	6	5	0	0	0	0	31	1	0	57	0	Religious	NM	y:1:0000
+64	Benjamin O. D.	BODJ	17	0	1	0	$c8102e	$c8102e	$ffffff	$ffffff	6	8	0	0	0	0	30	0	0	61	0	0	NM	y:1:1100
+65	Cibola	Cibo	4	0	1	0	$ffd700	$ffd700	$5c4033	$5c4033	6	10	0	0	0	0	24	1	0	64	0	0	NM	y:1:0010
+66	Highland	High	4	0	1	0	$002d62	$002d62	$ffcd00	$ffcd00	3	4	0	0	0	0	45	15	0	41	0	0	NM	y:1:0000
+67	Mesa	Mesa	16	0	1	0	$582c83	$582c83	$ffd700	$ffd700	6	5	0	0	0	0	38	31	0	75	0	0	NM	y:1:0000
+68	Brighton	Brig	16	0	1	0	$c8102e	$c8102e	$ffffff	$ffffff	9	9	0	0	0	0	38	31	0	78	0	0	NM	y:1:0000
+69	Denver East	Denv	16	0	1	0	$c8102e	$c8102e	$ffffff	$ffffff	5	8	0	0	0	0	36	29	0	58	0	0	NM	y:1:0000
+70	Denver South	Denv	16	0	1	0	$582c83	$582c83	$ffffff	$ffffff	5	5	0	0	0	0	47	17	0	74	0	0	NM	y:1:0000
+71	Boulder	Boul	16	0	1	0	$582c83	$582c83	$ffcd00	$ffcd00	7	7	0	0	0	0	40	50	0	76	1	0	NM	y:1:0111
+72	Chaparral Par	Chap	16	0	1	0	$c8102e	$c8102e	$ffffff	$ffffff	4	3	0	0	0	0	40	50	0	71	0	0	NM	y:1:0001
+73	Arapahoe	Arap	16	0	1	0	$cfb53b	$cfb53b	$000000	$000000	3	5	0	0	0	0	50	50	0	80	1	0	NM	y:1:0000
+74	Cherokee Trail	Cher	16	0	1	0	$800020	$800020	$002d62	$002d62	5	5	0	0	0	0	32	30	0	70	0	0	NM	y:1:0000
+75	Cherry Creek	Cher	16	0	1	0	$cc0022	$cc0022	$ffffff	$ffffff	4	4	0	0	0	0	38	35	0	67	3	0	NM	y:1:0000
+76	Eaglecrest	Eagl	16	0	1	0	$cc0022	$cc0022	$000000	$000000	8	10	0	0	0	0	40	20	0	71	0	0	NM	y:1:1011
+77	Erie	Erie	16	0	1	0	$f56600	$f56600	$000000	$000000	6	6	0	0	0	0	45	45	2	41	1	0	NM	y:1:1010
+78	Fairview	Fair	16	0	1	0	$cc0022	$cc0022	$ffffff	$ffffff	5	1	0	0	0	0	38	31	0	68	0	0	NM	y:1:0000
+79	Fort Collins	Fort	16	0	1	0	$582c83	$582c83	$c5b358	$c5b358	5	1	0	0	0	0	47	25	0	47	0	0	NM	y:1:0000
+80	Fossil Ridge	Foss	16	0	1	0	$006341	$006341	$000000	$000000	2	6	0	0	0	0	33	48	0	73	1	0	NM	y:1:0000
+81	Kirtland Cent.	Kirt	3	0	1	0	$582c83	$582c83	$c5b358	$c5b358	1	2	0	0	0	0	44	2	0	87	0	0	NM	y:1:0000
+82	Albuquerque	Albu	6	0	1	0	$00843d	$00843d	$ffffff	$ffffff	6	4	0	0	0	0	50	0	0	83	0	0	NM	y:1:0000
+83	Pojoaque Vall.	Pojo	3	0	1	0	$00843d	$00843d	$ffffff	$ffffff	6	3	0	0	0	0	50	0	0	82	0	0	NM	y:1:0000
+84	Albuquerque A.	Albu	12	1	1	0	$c8102e	$c8102e	$000000	$000000	5	5	0	0	0	0	60	0	0	157	0	0	NM	y:1:0000
+85	Belen	Bele	12	0	1	0	$800000	$800000	$ffffff	$ffffff	6	3	0	0	0	0	40	13	0	88	0	0	NM	y:1:0000
+86	Atrisco Herit.	AHA	6	0	1	0	$002d62	$002d62	$c5b358	$c5b358	6	3	0	0	0	0	45	2	0	94	0	0	NM	y:1:0000
+87	Robertson	Robe	3	0	1	0	$c8102e	$c8102e	$ffffff	$ffffff	10	5	0	0	0	0	32	1	0	81	0	0	NM	y:1:0000
+88	Lovington	Lovi	12	0	1	0	$0033a0	$0033a0	$ffffff	$ffffff	8	8	0	0	0	0	39	1	0	85	0	0	NM	y:1:0000
+89	St. Michael's	SMs	3	0	1	0	$0033a0	$0033a0	$ffffff	$ffffff	2	2	0	0	0	0	51	0	0	48	2	0	NM	y:1:0000
+90	Portales	Port	12	1	1	0	$c8102e	$c8102e	$ffffff	$ffffff	6	6	0	0	0	0	55	0	0	153	0	0	NM	y:1:0000
+91	Thoreau	Thor	3	0	1	0	$006341	$006341	$ffd700	$ffd700	5	2	0	0	0	0	40	0	0	49	0	0	NM	y:1:0000
+92	Roswell	Rosw	13	0	1	0	$c8102e	$c8102e	$ffffff	$ffffff	3	6	0	0	0	0	10	1	0	98	0	0	NM	y:1:0000
+93	West Las Vegas	WLV	3	0	1	0	$006341	$006341	$ffcd00	$ffcd00	7	4	0	0	0	2	20	0	0	160	0	0	NM	y:1:0000
+94	Cleveland	Clev	6	0	1	0	$00b2a9	$00b2a9	$c0c0c0	$c0c0c0	6	4	0	0	0	0	35	2	0	86	0	0	NM	y:1:0000
+95	Farmington	Farm	6	0	1	0	$00843d	$00843d	$ffffff	$ffffff	6	4	0	0	0	0	35	2	0	166	0	Religious	NM	y:1:0000
+96	Bernalillo	Bern	3	0	1	0	$c8102e	$c8102e	$808080	$808080	4	4	0	0	0	0	40	25	0	50	2	Military	NM	y:1:0000
+97	Los Alamos	Los	4	0	1	0	$00843d	$00843d	$ffd700	$ffd700	6	6	0	0	0	0	30	35	0	135	2	Religious	NM	y:1:0000
+98	La Cueva	La	6	0	1	0	$002d62	$002d62	$c0c0c0	$c0c0c0	3	4	0	0	0	0	10	1	0	120	0	0	NM	y:1:0000
+99	Santa Rosa	Sant	7	0	1	0	$582c83	$582c83	$ffffff	$ffffff	10	8	0	0	0	0	38	35	0	100	2	Religious	NM	y:1:1000
+100	Tucumcari	Tucu	7	0	1	0	$582c83	$582c83	$ffd700	$ffd700	9	4	0	0	0	0	40	30	0	99	0	0	NM	y:1:0000
+101	Centenni. Peo	Cent	15	0	1	0	$cc0022	$cc0022	$002d62	$002d62	1	2	0	0	0	0	40	30	0	51	0	0	NM	y:1:0000
+102	Liberty	Libe	15	0	1	0	$c8102e	$c8102e	$000000	$000000	3	3	0	0	0	0	40	45	0	108	0	0	NM	y:1:0000
+103	Mountain Ridge	Moun	15	0	1	0	$800020	$800020	$006341	$006341	1	3	0	0	0	0	42	21	0	110	0	0	NM	y:1:0000
+104	Desert Ridge	Dese	15	0	1	0	$c8102e	$c8102e	$000000	$000000	4	4	0	0	0	0	38	29	0	112	0	0	NM	y:1:0000
+105	Highland Gil	High	15	0	1	0	$008c95	$008c95	$000000	$000000	4	7	0	0	0	0	40	89	0	178	0	0	NM	y:1:0000
+106	Cactus Canyon	Cact	15	0	1	0	$582c83	$582c83	$c0c0c0	$c0c0c0	4	5	0	0	0	0	40	35	0	113	0	0	NM	y:1:0000
+107	Chandler	Chan	15	0	1	0	$0033a0	$0033a0	$ffffff	$ffffff	6	3	0	0	0	0	39	32	0	106	0	0	NM	y:1:0000
+108	Hamilton	Hami	15	0	1	0	$800000	$800000	$c0c0c0	$c0c0c0	4	4	0	0	0	0	38	19	0	102	0	0	NM	y:1:0000
+109	ALA 	AQC	15	0	1	0	$c8102e	$c8102e	$ffffff	$ffffff	5	7	0	0	0	0	40	15	0	111	0	0	NM	y:1:0000
+110	Carlsbad	Carl	13	0	1	0	$0033a0	$0033a0	$ffffff	$ffffff	3	5	0	0	0	0	38	35	0	103	0	0	NM	y:1:0000
+111	Casteel	Cast	15	0	1	0	$002d62	$002d62	$ffd700	$ffd700	6	5	0	0	0	0	40	16	0	109	0	0	NM	y:1:0000
+112	Corona del Sol	CdS	15	0	1	0	$bf5700	$bf5700	$ffcd00	$ffcd00	7	9	0	0	0	0	38	29	0	104	0	0	NM	y:1:0000
+113	Desert Vista	Dese	15	0	1	0	$191970	$191970	$c5b358	$c5b358	4	7	0	0	0	0	41	35	0	106	0	0	NM	y:1:0000
+114	Centennial	Cent	13	0	1	0	$c8102e	$c8102e	$ffcd00	$ffcd00	6	1	0	0	0	0	14	67	0	116	0	Military	NM	y:1:0000
+115	Hatch Valley	Hatc	10	0	1	0	$cc0022	$cc0022	$000000	$000000	5	6	0	0	0	0	40	35	0	121	0	0	NM	y:1:1000
+116	Hope Christian	Hope	10	0	1	0	$154734	$154734	$cfb53b	$cfb53b	4	2	0	0	0	0	15	67	0	114	0	0	NM	y:1:0000
+117	Hot Springs	Hot	10	0	1	0	$003da5	$003da5	$c8102e	$c8102e	4	8	0	0	0	0	15	0	0	122	0	0	NM	y:1:0000
+118	Clovis	Clov	13	0	1	0	$582c83	$582c83	$ffffff	$ffffff	6	4	0	0	0	0	39	0	0	162	0	0	NM	y:1:0000
+119	Eldorado	Eldo	13	0	1	0	$bf5700	$bf5700	$ffffff	$ffffff	4	4	0	0	0	0	15	10	0	123	0	0	NM	y:1:0000
+120	Hobbs	Hobb	13	0	1	0	$ffd700	$ffd700	$000000	$000000	5	7	0	0	0	0	13	10	0	98	0	0	NM	y:1:0000
+121	Moriarty	Mori	10	0	1	0	$00843d	$00843d	$ffffff	$ffffff	5	9	0	0	0	0	16	0	0	115	0	0	NM	y:1:0000
+122	Las Cruces	Las	13	0	1	0	$c8102e	$c8102e	$ffffff	$ffffff	6	3	0	0	0	0	24	0	0	117	0	0	NM	y:1:0000
+123	Organ Mountain	Orga	13	0	1	0	$000000	$000000	$c0c0c0	$c0c0c0	9	3	0	0	0	2	5	0	0	119	0	0	NM	y:1:0000
+124	New Mexico Mi.	NMMI	10	0	1	0	$c8102e	$c8102e	$000000	$000000	6	3	0	0	0	0	35	30	0	135	0	0	NM	y:1:0000
+125	Volcano Vista	Volc	13	0	1	0	$e5e4e2	$e5e4e2	$000000	$000000	3	6	0	0	0	0	17	71	0	116	0	0	NM	y:1:0000
+126	Los Lunas	Los	4	0	1	0	$f56600	$f56600	$003da5	$003da5	6	8	0	0	0	0	4	0	0	127	1	0	NM	y:1:0000
+127	Miyamura	Miya	4	0	1	0	$582c83	$582c83	$c0c0c0	$c0c0c0	6	7	0	0	0	0	4	0	0	126	0	0	NM	y:1:1000
+128	Higley	Higl	14	0	1	0	$002d62	$002d62	$c0c0c0	$c0c0c0	4	4	0	0	0	0	20	0	0	132	2	0	NM	y:1:0000
+129	Piedra Vista	Pied	4	0	1	0	$002d62	$002d62	$c0c0c0	$c0c0c0	4	3	0	0	0	0	25	65	0	116	1	0	NM	y:1:0000
+130	Castle View	Cast	16	0	1	0	$c8102e	$c8102e	$000000	$000000	9	9	0	0	0	0	50	5	0	131	0	0	NM	y:1:1100
+131	Ruidoso	Ruid	10	0	1	0	$002d62	$002d62	$ffd700	$ffd700	3	3	0	0	0	0	50	5	0	130	0	0	NM	y:1:0000
+132	Boulder Creek	Boul	14	0	1	0	$c8102e	$c8102e	$000000	$000000	3	4	0	0	0	0	20	0	0	128	3	0	NM	y:1:0000
+133	Arvada West	Arva	16	0	1	0	$582c83	$582c83	$ffffff	$ffffff	4	3	0	0	0	0	16	0	0	134	1	0	NM	y:1:0000
+134	Chatfield	Chat	16	0	1	0	$800020	$800020	$c0c0c0	$c0c0c0	10	6	0	0	0	0	16	0	0	133	0	0	NM	y:1:0000
+135	Santa Fe	Sant	4	0	1	0	$002d62	$002d62	$c5b358	$c5b358	9	6	0	0	0	0	26	40	0	97	0	0	NM	y:1:0000
+136	Aldine	Aldi	16	0	1	0	$0033a0	$0033a0	$ffffff	$ffffff	7	8	0	0	0	0	67	1	0	137	1	0	NM	y:1:0100
+137	Silver	Silv	10	0	1	0	$c0c0c0	$c0c0c0	$002d62	$002d62	5	7	0	0	0	0	20	40	0	136	0	0	NM	y:1:0000
+138	Atascocita	Atas	17	0	1	0	$c8102e	$c8102e	$0033a0	$0033a0	5	7	0	0	0	0	45	3	0	140	0	0	NM	y:1:0111
+139	Barbers Hill	Barb	17	0	1	0	$0033a0	$0033a0	$a7a9ac	$a7a9ac	9	2	0	0	0	0	36	10	0	144	0	0	NM	y:1:0000
+140	Alvin	Alvi	17	0	1	0	$ce6a28	$ce6a28	$000000	$000000	4	7	0	0	0	0	41	1	0	138	0	0	NM	y:1:0000
+141	Bellaire	Bell	17	0	1	0	$c8102e	$c8102e	$ffffff	$ffffff	5	4	0	0	0	0	47	0	0	142	0	0	NM	y:1:0000
+142	Akins	Akin	17	0	1	0	$0033a0	$0033a0	$ffd700	$ffd700	6	7	0	0	0	0	45	2	0	141	0	0	NM	y:1:1111
+143	Austin	Aust	17	0	1	0	$800000	$800000	$ffffff	$ffffff	4	5	0	0	0	0	34	14	0	37	0	0	NM	y:1:0000
+144	Aledo	Aled	17	0	1	0	$f56600	$f56600	$000000	$000000	4	7	0	0	0	0	60	0	0	138	0	0	NM	y:1:0000
+145	Arlington	Arli	17	0	1	0	$00843d	$00843d	$ffffff	$ffffff	4	3	0	0	0	0	30	0	0	147	0	0	NM	y:1:0000
+146	Bowie	Bowi	17	0	1	0	$0033a0	$0033a0	$ffffff	$ffffff	6	9	0	0	0	0	34	8	0	139	0	0	NM	y:1:0100
+147	Alexander	Alex	17	0	1	0	$002148	$002148	$d2a545	$d2a545	9	6	0	0	0	0	30	0	0	145	0	0	NM	y:1:0100
+148	Boswell	Bosw	17	0	1	0	$ffd700	$ffd700	$ffffff	$ffffff	4	6	0	0	0	0	28	5	0	33	0	0	NM	y:1:0000
+149	Allen	Alle	17	0	1	0	$00205b	$00205b	$c8102e	$c8102e	8	5	0	0	0	0	43	3	0	151	0	0	NM	y:1:0010
+150	Berkner	Berk	17	0	1	0	$00843d	$00843d	$ffffff	$ffffff	8	7	0	0	0	0	41	0	0	64	0	0	NM	y:1:0000
+151	Bell	Bell	17	0	1	0	$c0c0c0	$c0c0c0	$0033a0	$0033a0	10	5	0	0	0	0	45	2	0	149	2	0	NM	y:1:0000
+152	Santa Teresa	Sant	12	0	1	0	$30d5c8	$30d5c8	$000000	$000000	4	4	0	0	0	0	40	25	0	155	0	0	NM	y:1:0000
+153	St. Pius X	SPX	12	1	1	0	$ffd700	$ffd700	$ffffff	$ffffff	4	3	0	0	0	0	40	10	0	90	0	0	NM	y:1:0000
+154	Valencia	Vale	12	0	1	0	$b01b2e	$b01b2e	$c0c0c0	$c0c0c0	3	2	0	0	0	0	27	1	0	156	0	0	NM	y:1:0000
+155	Alamogordo	Alam	12	0	1	0	$ffd700	$ffd700	$000000	$000000	6	1	0	0	0	0	48	1	0	152	0	0	NM	y:1:0000
+156	Artesia	Arte	12	0	1	0	$f56600	$f56600	$ffffff	$ffffff	4	1	0	0	0	0	51	1	0	154	0	0	NM	y:1:0000
+157	Chaparral	Chap	12	1	1	0	$000000	$000000	$c0c0c0	$c0c0c0	4	3	0	0	0	0	54	0	0	158	0	0	NM	y:1:0000
+158	Deming	Demi	12	1	1	0	$9d2235	$9d2235	$002d62	$002d62	4	4	0	0	0	0	44	0	0	157	0	0	NM	y:1:0000
+159	Gadsden	Gads	12	1	1	0	$800000	$800000	$ffffff	$ffffff	5	4	0	0	0	0	54	0	0	161	0	0	NM	y:1:0000
+160	Socorro	Soco	10	0	1	0	$003da5	$003da5	$ffffff	$ffffff	9	5	0	0	0	0	39	1	0	93	0	0	NM	y:1:0000
+161	Goddard	Godd	12	1	1	0	$002d62	$002d62	$9bcbeb	$9bcbeb	2	5	0	0	0	0	39	1	0	159	0	0	NM	y:1:0000
+162	Mayfield	Mayf	12	0	1	0	$00843d	$00843d	$ffcd00	$ffcd00	8	9	0	0	0	0	21	1	0	118	0	0	NM	y:1:0001
+166	Rio Rancho	Rio	6	0	1	0	$002d62	$002d62	$154734	$154734	6	4	0	0	0	0	24	0	0	95	0	0	NM	y:1:0000
+167	Sandia	Sand	6	0	1	0	$cc0022	$cc0022	$9bcbeb	$9bcbeb	6	4	0	0	0	0	24	0	0	188	0	0	NM	y:1:0000
+178	Basha	Bash	15	0	1	0	$154734	$154734	$c5b358	$c5b358	8	7	0	0	0	0	10	0	0	105	0	0	NM	y:1:0010
+188	West Mesa	West	6	0	1	0	$0033a0	$0033a0	$c8102e	$c8102e	6	3	0	0	0	0	29	2	0	167	1	0	NM	y:1:0000
+215	McCurdy	McCu	6	0	1	0	$c8102e	$c8102e	$003da5	$003da5	6	3	0	0	0	0	27	20	0	287	0	0	NM	y:1:0000
+217	Capitan/Carri.	CCH	13	0	1	0	$f56600	$f56600	$ffffff	$ffffff	10	10	0	0	0	2	24	0	0	42	0	0	NM	y:1:1111
+287	Raton	Rato	6	0	1	0	$c5b358	$c5b358	$000000	$000000	4	1	0	0	0	0	24	0	0	215	0	0	NM	y:1:0001
